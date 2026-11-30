@@ -61,7 +61,16 @@ STRIPPED_PLUGINS = {
     "disaggregatedset-rollout-screener": "it acts only during a rollout, and the simulated pods carry "
                                          "no DisaggregatedSet labels",
 }
-REFUSED_PLUGINS = {"utilization-filter": "blis-config-search#210"}
+# A plugin type BLIS's signal policy (sim/llmd/support.go) hosts only from this BLIS_REF on; an
+# older pin still refuses it, with no file in the router's own index to probe instead (blis-config-
+# search#210, inference-sim/inference-sim#2688). Checked against the pinned BLIS, not the router
+# module's version: hosting is BLIS's signal policy, not the fork's. The fork additionally gates
+# `utilization-filter` as StabilityAlpha, so an admitted config's deployment must add
+# `--allow-experimental-plugins` to `router.epp_flags` -- and because any non-empty epp_flags
+# replaces BLIS's defaults outright (llmd.DefaultEPPFlags applies only "when a deployment supplies
+# none"), it must restate `--endpoint-selector=llm-d.ai/inference-serving=true` and
+# `--endpoint-target-ports=8000` alongside it, not add the one flag to an empty list.
+HOSTED_SINCE = {"utilization-filter": "v0.19.1"}
 REFUSED_PARAMETERS = {("inflight-load-producer", "prefillCompletionFromKVEvents"):
                       "inference-sim/inference-sim#2206"}
 
@@ -321,16 +330,33 @@ def _plugin(doc, key):
     return typed[0] if typed else None
 
 
-def prepare_spec_file(doc):
+def _hosted(blis_ref, since):
+    """Whether `blis_ref` is a release pin at or after `since` (a HOSTED_SINCE value). A commit
+    pin, or none, cannot be ordered by semver and is conservatively not hosted: there is no
+    capability probe on the running binary, so an un-ordered pin is refused, never admitted by
+    guess."""
+    import blis_pin
+    cur = blis_pin.semver(blis_ref)
+    return bool(cur and cur >= blis_pin.semver(since))
+
+
+def prepare_spec_file(doc, blis_ref=None):
     """(doc, notes) for a file beside the spec: a copy without the parts STRIPPED_PLUGINS names (and
     the references to them), and one note per part removed. Raises RouterConfigsError naming a part
-    the embedded router refuses."""
+    the embedded router refuses, or a HOSTED_SINCE plugin the pinned BLIS does not host yet.
+    `blis_ref` is the BLIS_REF HOSTED_SINCE is checked against; None reads it from pins.env."""
+    if blis_ref is None:
+        import build_catalog
+        blis_ref = build_catalog.read_pins().get("BLIS_REF", "")
     plugins = doc.get("plugins") or []
     for p in plugins:
         label = f"plugin {p.get('name') or p.get('type')!r} (type {p.get('type')})"
-        if p.get("type") in REFUSED_PLUGINS:
-            raise RouterConfigsError(f"{label}: the router BLIS embeds refuses it as not audited for "
-                                     f"the hosting runtime ({REFUSED_PLUGINS[p['type']]}); remove it")
+        since = HOSTED_SINCE.get(p.get("type"))
+        if since is not None and not _hosted(blis_ref, since):
+            raise RouterConfigsError(f"{label}: the pinned BLIS ({blis_ref or 'unpinned'}) does not "
+                                     f"host it yet (hosted from {since}, "
+                                     f"inference-sim/inference-sim#2688); remove it, or move the pin "
+                                     f"to {since} or later")
         for (type_, param), issue in REFUSED_PARAMETERS.items():
             if p.get("type") == type_ and param in (p.get("parameters") or {}):
                 raise RouterConfigsError(f"{label}: parameters.{param} is not a parameter of the router "

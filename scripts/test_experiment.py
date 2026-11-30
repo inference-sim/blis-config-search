@@ -1182,17 +1182,32 @@ class RouterFileBesideTheSpec(unittest.TestCase):
 
     def test_a_part_the_embedded_router_refuses_is_refused_by_name_and_issue(self):
         doc = self.base()
-        doc["plugins"].append({"type": "utilization-filter", "name": "prefill-stall-guard",
-                               "parameters": {"conditions": [{"metric": "waiting-queue", "maxValue": 2}]}})
-        errs = self.errs(self.doc(), self.beside(doc))
-        self.assertTrue(any("'prefill-stall-guard' (type utilization-filter)" in e
-                            and "blis-config-search#210" in e for e in errs), errs)
-        doc = self.base()
         next(p for p in doc["plugins"] if p["type"] == "inflight-load-producer")["parameters"][
             "prefillCompletionFromKVEvents"] = True
         errs = self.errs(self.doc(), self.beside(doc))
         self.assertTrue(any("parameters.prefillCompletionFromKVEvents" in e
                             and "inference-sim/inference-sim#2206" in e for e in errs), errs)
+
+    def _with_utilization_filter(self):
+        doc = self.base()
+        doc["plugins"].append({"type": "utilization-filter", "name": "prefill-stall-guard",
+                               "parameters": {"conditions": [{"metric": "waiting-queue", "maxValue": 2}]}})
+        return doc
+
+    def test_a_hosted_since_plugin_validates_beside_the_spec_at_the_pin_that_hosts_it(self):
+        """utilization-filter (blis-config-search#210) is admitted once the pin hosts it
+        (inference-sim#2688, shipped v0.19.1): this checkout's own pins.env names that pin, so the
+        real validate() pipeline (which reads pins.env, not a test override) lets it through."""
+        self.assertEqual([], self.errs(self.doc(), self.beside(self._with_utilization_filter())))
+
+    def test_a_hosted_since_plugin_is_refused_by_name_and_issue_on_a_pin_that_predates_it(self):
+        doc = self._with_utilization_filter()
+        self.assertEqual((doc, []), RC.prepare_spec_file(doc, blis_ref="v0.19.1"))
+        for ref in ("v0.19.0", "v0.1.0", "deadbeefc0ffee", ""):
+            with self.assertRaises(RC.RouterConfigsError) as ctx:
+                RC.prepare_spec_file(doc, blis_ref=ref)
+            self.assertIn("'prefill-stall-guard' (type utilization-filter)", str(ctx.exception))
+            self.assertIn("inference-sim/inference-sim#2688", str(ctx.exception))
 
     def test_kv_event_sources_and_the_rollout_screener_are_stripped_with_a_note(self):
         doc = self.base()

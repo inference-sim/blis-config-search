@@ -1195,9 +1195,9 @@ class RouterFileBesideTheSpec(unittest.TestCase):
         return doc
 
     def test_a_hosted_since_plugin_validates_beside_the_spec_at_the_pin_that_hosts_it(self):
-        """utilization-filter (blis-config-search#210) is admitted once the pin hosts it
-        (inference-sim#2688, shipped v0.19.1): this checkout's own pins.env names that pin, so the
-        real validate() pipeline (which reads pins.env, not a test override) lets it through."""
+        """utilization-filter is admitted once the pin hosts it (inference-sim#2688, shipped
+        v0.19.1): this checkout's own pins.env names that pin, so the real validate() pipeline
+        (which reads pins.env, not a test override) lets it through."""
         self.assertEqual([], self.errs(self.doc(), self.beside(self._with_utilization_filter())))
 
     def test_a_hosted_since_plugin_is_refused_by_name_and_issue_on_a_pin_that_predates_it(self):

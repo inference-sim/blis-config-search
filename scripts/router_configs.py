@@ -36,6 +36,7 @@ import hashlib
 import itertools
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -62,8 +63,8 @@ STRIPPED_PLUGINS = {
                                          "no DisaggregatedSet labels",
 }
 # A plugin type BLIS's signal policy (sim/llmd/support.go) hosts only from this BLIS_REF on; an
-# older pin still refuses it, with no file in the router's own index to probe instead (blis-config-
-# search#210, inference-sim/inference-sim#2688). Checked against the pinned BLIS, not the router
+# older pin still refuses it, with no file in the router's own index to probe instead
+# (inference-sim/inference-sim#2688). Checked against the pinned BLIS, not the router
 # module's version: hosting is BLIS's signal policy, not the fork's. The fork additionally gates
 # `utilization-filter` as StabilityAlpha, so an admitted config's deployment must add
 # `--allow-experimental-plugins` to `router.epp_flags` -- and because any non-empty epp_flags
@@ -330,14 +331,25 @@ def _plugin(doc, key):
     return typed[0] if typed else None
 
 
+_TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
+
+
+def _semver(tag):
+    """(major, minor, patch) for a plain release tag, or None for anything else (a commit, a
+    branch, an rc). Mirrors blis_pin.semver without importing it: that module is pin-bump
+    automation with its own network and subprocess surface, out of place in the validator's
+    import closure for one tuple comparison."""
+    m = _TAG_RE.match(tag or "")
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
 def _hosted(blis_ref, since):
     """Whether `blis_ref` is a release pin at or after `since` (a HOSTED_SINCE value). A commit
     pin, or none, cannot be ordered by semver and is conservatively not hosted: there is no
     capability probe on the running binary, so an un-ordered pin is refused, never admitted by
     guess."""
-    import blis_pin
-    cur = blis_pin.semver(blis_ref)
-    return bool(cur and cur >= blis_pin.semver(since))
+    cur = _semver(blis_ref)
+    return bool(cur and cur >= _semver(since))
 
 
 def prepare_spec_file(doc, blis_ref=None):

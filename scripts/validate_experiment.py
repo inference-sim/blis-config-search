@@ -401,9 +401,13 @@ def spec_router_file(path):
 
 def _epp_flags_errors(router, where):
     """Errors in `router.epp_flags`: candidate complete flag sets (swept, not merged), each a
-    list of llm-d-router CLI flags. Mirrors blis-substrate's deployment validator: every flag
-    starts with "-", and one naming the configuration (--config-file/--config-text) conflicts
-    with endpoint_picker_config, which already does."""
+    list of llm-d-router CLI flags. Mirrors blis-substrate's deployment validator: every flag is
+    one `--name` or `--name=value` token (no embedded space, which a single-string flag can
+    never carry to the router's own CLI parser either), and one naming the configuration
+    (--config-file/--config-text) conflicts with endpoint_picker_config, which already does. A
+    non-empty set replaces BLIS's own default flags outright (llmd.DefaultEPPFlags applies only
+    when a deployment supplies none), so it must restate a pod selector (--pool-name or
+    --endpoint-selector) and --endpoint-target-ports, or the router selects no endpoint."""
     flag_sets = router.get("epp_flags")
     if flag_sets is None:
         return []
@@ -415,13 +419,25 @@ def _epp_flags_errors(router, where):
         if not _is_list(fs) or not fs:
             errs.append(f"{where}.epp_flags[{i}]: must be a non-empty list of flags")
             continue
+        names = set()
         for flag in fs:
-            if not isinstance(flag, str) or not flag.startswith("-"):
+            name_part = flag.partition("=")[0] if isinstance(flag, str) else flag
+            if not isinstance(flag, str) or not flag.startswith("-") or " " in name_part:
                 errs.append(f"{where}.epp_flags[{i}]: {flag!r} is not a flag; give each flag as "
                             f"--name=value")
-            elif has_epc and flag.split("=", 1)[0] in ("--config-file", "--config-text"):
+                continue
+            name = name_part.lstrip("-")
+            names.add(name)
+            if has_epc and name in ("config-file", "config-text"):
                 errs.append(f"{where}.epp_flags[{i}]: {flag!r} also names the configuration, "
                             f"which endpoint_picker_config already does; name it once")
+        if not names & {"pool-name", "endpoint-selector"}:
+            errs.append(f"{where}.epp_flags[{i}]: states no --pool-name or --endpoint-selector; "
+                        f"a non-empty epp_flags replaces BLIS's default selector, so it must "
+                        f"restate one")
+        if "endpoint-target-ports" not in names:
+            errs.append(f"{where}.epp_flags[{i}]: states no --endpoint-target-ports; a "
+                        f"non-empty epp_flags replaces BLIS's default, so it must restate one")
     return errs
 
 
@@ -479,12 +495,20 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
                     continue
                 try:
                     with open(os.path.join(spec_dir, name), encoding="utf-8") as f:
-                        list(yaml.safe_load_all(f))
+                        docs = list(yaml.safe_load_all(f))
                 except OSError:
                     errs.append(f"{where}.manifests: no such file {name} beside the spec ({spec_dir})")
+                    continue
                 except yaml.YAMLError as e:
                     errs.append(f"{where}.manifests: {name}: {e}")
-    uses_utilization_filter = False
+                    continue
+                if any(d is not None and not isinstance(d, dict) for d in docs):
+                    errs.append(f"{where}.manifests: {name}: every document must be a mapping "
+                               f"(a Kubernetes manifest); BLIS's router refuses any other document")
+    # "utilization-filter" by type is checked by name too: an override tree can introduce a
+    # plugin the base file lacks (router_configs.apply_overrides), so a base file silent on it
+    # does not clear a spec that names it as a key of router.plugins.
+    uses_utilization_filter = "utilization-filter" in (router.get("plugins") or {})
     for rel, (_src, path, _knobs) in resolved.items():
         if rel in beside:
             plugins = beside[rel].get("plugins") or []

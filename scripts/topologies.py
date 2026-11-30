@@ -47,6 +47,8 @@ KNOB_NAMES = {"offload_cpu_bytes": "CPU KV tier", "offload_eviction_policy": "ti
               "speculative": "speculative decoding",
               "router_config": "routing", "routing_policy": "routing",
               "routing_scorers": "scorers",
+              "epp_flags": "router flags", "manifests": "router manifests",
+              "pd_connector": "handoff connector",
               "max_num_batched_tokens": "batch tokens", "max_num_seqs": "max seqs",
               "block_size": "block size", "gpu_memory_utilization": "gpu mem util",
               "admission_policy": "admission",
@@ -140,7 +142,7 @@ def knob_phrase(key, value):
     if key == "cudagraph_mode":
         # The enum is SHOUTED (FULL_AND_PIECEWISE); spell it as words.
         return f"{name} {str(value).lower().replace('_and_', '+').replace('_', ' ')}"
-    if key == "cudagraph_capture_sizes" and isinstance(value, (list, tuple)):
+    if key in ("cudagraph_capture_sizes", "epp_flags", "manifests") and isinstance(value, (list, tuple)):
         return f"{name} {', '.join(str(v) for v in value)}"
     if isinstance(value, int) and not isinstance(value, bool) and key in (
             "max_num_batched_tokens", "max_num_seqs", "block_size", "max_model_len",

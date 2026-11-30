@@ -998,6 +998,19 @@ class GridExpansion(unittest.TestCase):
                          sorted((c["manifests"] for c in kept), key=len))
         self.assertTrue(all(c["epp_flags"] == ["--allow-experimental-plugins"] for c in kept))
 
+    def test_epp_flags_and_manifests_arms_are_told_apart_in_the_report(self):
+        """A 2x2 epp_flags x manifests sweep must not collide on the same (label, variant) report
+        key (jgchn's review on e16f225: it reproduced four identical ('2x TP8', '') arms)."""
+        self.assertIn("epp_flags", E.VARIANT_KEYS)
+        self.assertIn("manifests", E.VARIANT_KEYS)
+        sweep = {"name": "s", "num-instances": [2], "parallel": {"tp": [8]},
+                 "router": {"epp_flags": [["--a"], ["--b"]], "manifests": [["x.yaml"], ["y.yaml"]]}}
+        kept, _ = E.expand_sweep(sweep, 16)
+        self.assertEqual(4, len(kept))
+        base = E.sweep_baseline(kept)
+        variants = {E.variant_of(c, "", base) for c in kept}
+        self.assertEqual(4, len(variants), variants)
+
     def test_no_router_block_is_one_default_arm(self):
         sweep = {"name": "s", "num-instances": [2], "parallel": {"tp": [8]}}
         kept, _ = E.expand_sweep(sweep, 16)
@@ -1294,8 +1307,24 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
     def errs(self, router, spec_dir=None):
         return V.validate(self.doc(router), BLIS, ROUTING, spec_dir=spec_dir)
 
+    FULL_FLAGS = ["--allow-experimental-plugins", "--endpoint-selector=llm-d.ai/inference-serving=true",
+                 "--endpoint-target-ports=8000"]
+
     def test_epp_flags_with_no_base_file_validates(self):
-        self.assertEqual([], self.errs({"epp_flags": [["--allow-experimental-plugins"]]}))
+        self.assertEqual([], self.errs({"epp_flags": [self.FULL_FLAGS]}))
+
+    def test_epp_flags_with_no_selector_or_ports_is_refused(self):
+        """A non-empty epp_flags replaces BLIS's own defaults outright, so omitting them is
+        silently wrong -- the router would select no endpoint -- not a scenario to validate."""
+        errs = self.errs({"epp_flags": [["--allow-experimental-plugins"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "--pool-name or --endpoint-selector" in e
+                            for e in errs), errs)
+        self.assertTrue(any("epp_flags[0]" in e and "--endpoint-target-ports" in e
+                            for e in errs), errs)
+
+    def test_a_flag_with_an_embedded_space_is_refused(self):
+        errs = self.errs({"epp_flags": [["--config-file file.yaml"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "not a flag" in e for e in errs), errs)
 
     def test_a_flag_without_a_leading_dash_is_refused(self):
         errs = self.errs({"epp_flags": [["allow-experimental-plugins"]]})
@@ -1315,6 +1344,11 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
                           "epp_flags": [["--config-text=plugins: []"]]})
         self.assertTrue(any("epp_flags[0]" in e and "already does" in e for e in errs), errs)
 
+    def test_a_single_dash_config_file_flag_also_conflicts(self):
+        errs = self.errs({"endpoint_picker_config": ["queue.yaml"],
+                          "epp_flags": [["-config-file=other.yaml"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "already does" in e for e in errs), errs)
+
     def test_manifests_file_must_exist_beside_the_spec(self):
         with tempfile.TemporaryDirectory() as d:
             errs = self.errs({"manifests": [["node.yaml"]]}, spec_dir=d)
@@ -1329,6 +1363,24 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
     def test_manifests_with_no_spec_dir_is_refused(self):
         errs = self.errs({"manifests": [["node.yaml"]]})
         self.assertTrue(any("manifests" in e and "not known" in e for e in errs), errs)
+
+    def test_a_manifest_document_that_is_not_a_mapping_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "bad.yaml"), "w", encoding="utf-8") as f:
+                f.write("just a string\n")
+            errs = self.errs({"manifests": [["bad.yaml"]]}, spec_dir=d)
+            self.assertTrue(any("bad.yaml" in e and "mapping" in e for e in errs), errs)
+
+    def test_materialize_resolves_manifests_against_spec_dir_not_cwd(self):
+        """A relative manifest path is validated beside the spec; it must render the same way,
+        regardless of the process's current directory (jgchn's review on e16f225)."""
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "node.yaml"), "w", encoding="utf-8") as f:
+                f.write("apiVersion: v1\nkind: Node\nmetadata: {name: n1}\n")
+            cand = {"manifests": ["node.yaml"]}
+            with tempfile.TemporaryDirectory() as out:
+                resolved, _desc = E.materialize_router(cand, ROUTING, out, spec_dir=d)
+            self.assertEqual([os.path.join(d, "node.yaml")], resolved["manifests"])
 
 
 # --- labelling and ranking --------------------------------------------------------------------
@@ -3728,6 +3780,15 @@ class PdRunner(unittest.TestCase):
     def test_connector_is_not_emitted_as_a_cli_flag(self):
         _p, _e, cli, _r = run_blis.classify_config(self.cfg(pd_connector="NixlConnector"), V.knob_vocabulary(BLIS))
         self.assertNotIn("pd_connector", cli)
+
+    def test_the_connector_participates_in_the_scenario_hash(self):
+        """Two P/D arms differing only in pd_transfer.connector must not collide -- a shared name
+        would run the second arm with the first arm's handoff."""
+        names = set()
+        for conn in ("NixlConnector", "MultiConnector"):
+            par, eng, _c, _r = run_blis.classify_config(self.cfg(pd_connector=conn), V.knob_vocabulary(BLIS))
+            names.add(run_blis.scenario_name("qwen3-14b", "h100", "0.32.0", par, eng))
+        self.assertEqual(2, len(names))
 
     def test_per_pool_drafting_is_refused_with_the_real_reason(self):
         """BLIS applies ONE speculative config per run, so a per-pool drafting key is a

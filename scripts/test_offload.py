@@ -535,6 +535,15 @@ class PdTransferSweep(unittest.TestCase):
         self.assertTrue(any("pd_transfer.connector" in e and "LMCache" in e and "NIXL" in e
                             for e in errs), errs)
 
+    def test_arms_differing_only_in_connector_are_told_apart_in_the_report(self):
+        """Two arms with the same topology and different connectors must not collide on the
+        same (label, variant) report key (jgchn's review on e16f225)."""
+        self.assertIn("pd_connector", E.VARIANT_KEYS)
+        cands = [{"prefill_tp": 8, "decode_tp": 8, "pd_connector": "NixlConnector"},
+                 {"prefill_tp": 8, "decode_tp": 8, "pd_connector": "MultiConnector"}]
+        base = E.sweep_baseline(cands)
+        self.assertNotEqual(E.variant_of(cands[0], "", base), E.variant_of(cands[1], "", base))
+
 
 if __name__ == "__main__":
     unittest.main()

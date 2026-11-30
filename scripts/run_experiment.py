@@ -362,6 +362,12 @@ def materialize_router(cand, routing_dir, out_dir, router=None, spec_dir=None):
     """
     cand = dict(cand)
     overrides = cand.pop("router_overrides", None)
+    # manifests are plain files beside the spec (like router_config), passed through unedited: resolved
+    # to an absolute path here, the one choke point before run_blis.py renders it, so a candidate's
+    # relative name does not depend on the run's current directory.
+    if cand.get("manifests") and spec_dir:
+        cand["manifests"] = [m if os.path.isabs(m) else os.path.join(spec_dir, m)
+                             for m in cand["manifests"]]
     rel = cand.get("router_config")
     if not rel:
         return cand, ""
@@ -466,7 +472,7 @@ def label_of(cand):
 VARIANT_KEYS = ("num_speculative_tokens", "speculative_method", "speculative_draft_model",
                 # the drafter's other native fields (dict-valued; described by _nested_phrase)
                 "speculative",
-                "router_config",
+                "router_config", "epp_flags", "manifests", "pd_connector",
                 # simulator switches
                 "pd_transfer_contention",
                 # batching / admission

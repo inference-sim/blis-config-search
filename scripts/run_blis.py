@@ -64,9 +64,10 @@ CLI_FLAGS = {"num_instances": "--num-instances", "concurrency": "--concurrency"}
 # Simulator options that are bare switches (`--pd-transfer-contention`): passed when true, left off
 # when false, because the flag takes no value. A sweep states them under `simulator:`.
 CLI_SWITCHES = {"pd_transfer_contention": "--pd-transfer-contention"}
-# The llm-d EndpointPickerConfig this deployment routes with, as a path. Named by the scenario's
-# DEPLOYMENT-level `router:` block (blis-schemas spec/deployment/deployment.go, pinned in
-# pins.env) -- see ROUTING_MOVED below for why this replaced the former --routing-policy flag.
+# The DEPLOYMENT-level `router:` block's three fields (blis-schemas spec/deployment/deployment.go,
+# pinned in pins.env): router_config is the EndpointPickerConfig this deployment routes with, as a
+# path; epp_flags and manifests are each one candidate's resolved list. See ROUTING_MOVED below
+# for why router_config replaced the former --routing-policy flag.
 SCENARIO_ROUTER = ("router_config", "epp_flags", "manifests")
 PARALLEL_DEFAULTS = {"tp": 1, "pp": 1, "dp": 1, "enable_expert_parallel": False}
 

@@ -4191,6 +4191,17 @@ class DryRunPlan(unittest.TestCase):
         out = E._jsonable({"tp": 4, "num_instances": 2})
         self.assertEqual({"tp": 4, "num_instances": 2}, out)
 
+    def test_manifests_are_relativized_like_router_config(self):
+        """A ledger/pareto row must not depend on WHERE the sweep ran (jgchn's review on
+        093e8dc): an absolute manifest path is made relative to ROOT, same as router_config."""
+        abspath = os.path.join(E.ROOT, "experiments", "x", "m.yaml")
+        out = E._jsonable({"tp": 4, "num_instances": 2, "manifests": [abspath]})
+        self.assertEqual([os.path.join("experiments", "x", "m.yaml")], out["manifests"])
+
+    def test_a_relative_manifest_is_left_alone(self):
+        out = E._jsonable({"tp": 4, "num_instances": 2, "manifests": ["m.yaml"]})
+        self.assertEqual(["m.yaml"], out["manifests"])
+
     def test_winner_name_carries_the_variant(self):
         report = {"name": "x", "sweeps": [], "best_overall": {
             "label": "2x TP8", "variant": "max seqs 64", "sweep": "s", "concurrency": 8,

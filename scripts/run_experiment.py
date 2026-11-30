@@ -1300,6 +1300,8 @@ def _jsonable(cfg):
     for k, v in cfg.items():
         if k == "router_config" and isinstance(v, str):
             out[k] = os.path.relpath(v, ROOT) if os.path.isabs(v) else v
+        elif k == "manifests" and isinstance(v, list):
+            out[k] = [os.path.relpath(m, ROOT) if os.path.isabs(m) else m for m in v]
         else:
             out[k] = v
     if out.get("prefill_instances") is not None and "tp" not in out:

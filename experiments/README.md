@@ -524,16 +524,11 @@ when parts are stripped or overridden), and every row records the sha256 of both
 production config act only outside a simulation, so they are stripped, with a note in the
 validator's output, a comment in the file the run reads and `stripped` on the row: `kv-events-source`
 plugins and their `dataLayer.sources` entries (BLIS feeds the router KV events itself), and
-`disaggregatedset-rollout-screener` (it acts only during a rollout). `inflight-load-producer`'s
-`prefillCompletionFromKVEvents` parameter is refused by name before any run
-(inference-sim/inference-sim#2206). `utilization-filter` is admitted only once the pinned BLIS
-hosts it (`HOSTED_SINCE` in `router_configs.py`, `v0.19.1` on, inference-sim/inference-sim#2688);
-an older pin still refuses it by name, naming the release that would admit it. The router fork
-additionally gates `utilization-filter` as StabilityAlpha, so a deployment using it must add
-`--allow-experimental-plugins` to `router.epp_flags` -- and because that replaces BLIS's default
-flags outright, it must restate `--endpoint-selector=llm-d.ai/inference-serving=true` and
-`--endpoint-target-ports=8000` alongside it. BLIS also checks that the file's prefix producers cut
-at the engine's `block_size`.
+`disaggregatedset-rollout-screener` (it acts only during a rollout). Two parts the embedded router
+refuses are refused by name before any run: `inflight-load-producer`'s
+`prefillCompletionFromKVEvents` (inference-sim/inference-sim#2206), and `utilization-filter`,
+refused by name until a spec can set `router.epp_flags` (blis-config-search#144). BLIS also checks
+that the file's prefix producers cut at the engine's `block_size`.
 
 An override names a plugin by its `name`, or by its type when the file declares one plugin of that
 type. Besides the fields the file sets, a guard's parameters can be added to a guard the file

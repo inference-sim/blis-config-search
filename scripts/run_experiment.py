@@ -364,11 +364,11 @@ def materialize_router(cand, routing_dir, out_dir, router=None, spec_dir=None):
     overrides = cand.pop("router_overrides", None)
     # manifests are plain files beside the spec (like router_config), passed through unedited: resolved
     # to an absolute path here, the one choke point before run_blis.py renders it, so a candidate's
-    # relative name does not depend on the run's current directory. With no spec_dir there is
-    # nowhere to resolve a relative one against -- refuse rather than let run_blis.py resolve it
-    # against the process's CWD later (validate_experiment.py refuses this combination too).
+    # relative name does not depend on the run's current directory. A plain file name only --
+    # an absolute path or one escaping spec_dir is refused, matching endpoint_picker_config
+    # (validate_experiment.py refuses both before a run gets here too).
     manifests = cand.get("manifests")
-    if manifests and any(not os.path.isabs(m) for m in manifests):
+    if manifests:
         if not spec_dir:
             raise router_configs.RouterConfigsError(
                 "manifests: the spec's directory is not known")
@@ -376,8 +376,7 @@ def materialize_router(cand, routing_dir, out_dir, router=None, spec_dir=None):
         resolved_manifests = []
         for m in manifests:
             if os.path.isabs(m):
-                resolved_manifests.append(m)
-                continue
+                raise router_configs.RouterConfigsError(f"manifests: {m!r} must be a plain file name")
             path = os.path.realpath(os.path.join(top, m))
             if not path.startswith(top + os.sep):
                 raise router_configs.RouterConfigsError(

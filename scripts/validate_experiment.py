@@ -541,16 +541,16 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
             for name in (fs if _is_list(fs) else []):
                 if not isinstance(name, str):
                     continue
-                # A relative name stays inside the spec's own directory, the same containment
-                # router_configs.resolve enforces for a "./" router file; an absolute path is
-                # kept as-is (documented), so it is not subject to this check.
-                if not os.path.isabs(name):
-                    path = os.path.realpath(os.path.join(top, name))
-                    if not path.startswith(top + os.sep):
-                        errs.append(f"{where}.manifests: {name!r} is outside the spec's directory")
-                        continue
-                else:
-                    path = name
+                # A plain file name beside the spec, the same containment router_configs.resolve
+                # enforces for a "./" router file: an absolute path is refused outright, not
+                # kept as-is, matching endpoint_picker_config's own rule (qa-review G7).
+                if os.path.isabs(name):
+                    errs.append(f"{where}.manifests: {name!r} must be a plain file name")
+                    continue
+                path = os.path.realpath(os.path.join(top, name))
+                if not path.startswith(top + os.sep):
+                    errs.append(f"{where}.manifests: {name!r} is outside the spec's directory")
+                    continue
                 try:
                     with open(path, encoding="utf-8") as f:
                         docs = list(yaml.safe_load_all(f))

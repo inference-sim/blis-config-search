@@ -1440,6 +1440,20 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
                     E.materialize_router({"manifests": ["../outside.yaml"]}, ROUTING, out, spec_dir=d)
                 self.assertIn("outside the spec's directory", str(ctx.exception))
 
+    def test_an_absolute_manifest_path_is_refused_not_kept_as_is(self):
+        """Matches endpoint_picker_config's own rule: no absolute path, ever (namasl's review,
+        escalating qa-review G7 -- "kept as-is" was a design choice, not a required one)."""
+        with tempfile.TemporaryDirectory() as d:
+            with tempfile.NamedTemporaryFile(suffix=".yaml") as m:
+                m.write(b"apiVersion: v1\nkind: Node\nmetadata: {name: n1}\n")
+                m.flush()
+                errs = self.errs({"manifests": [[m.name]]}, spec_dir=d)
+                self.assertTrue(any(m.name in e and "plain file name" in e for e in errs), errs)
+                with tempfile.TemporaryDirectory() as out:
+                    with self.assertRaises(RC.RouterConfigsError) as ctx:
+                        E.materialize_router({"manifests": [m.name]}, ROUTING, out, spec_dir=d)
+                    self.assertIn("plain file name", str(ctx.exception))
+
     def test_materialize_resolves_manifests_against_spec_dir_not_cwd(self):
         """A relative manifest path is validated beside the spec; it must render the same way,
         regardless of the process's current directory (jgchn's review on e16f225)."""

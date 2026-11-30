@@ -412,17 +412,22 @@ def _flag_names(fs):
     return out
 
 
+# Go's strconv.ParseBool recognizes exactly these spellings (case folded): any other value,
+# including an unrecognized one, is not reliably ON, so _flag_enabled refuses it rather than
+# guess (jgchn's review on 8c8a332: matching only the literal "false" missed "0" and "f").
+_GO_BOOL_TRUE = frozenset({"1", "t", "true"})
+
+
 def _flag_enabled(fs, name):
     """Whether boolean flag --name is ON in a candidate's flag set: present bare, or with a
-    value that is not (case-insensitively) "false". Matching _flag_names alone would accept
-    --name=false as satisfying the flag, which it explicitly does not (jgchn's review on
-    f5582cf)."""
+    value Go's ParseBool reads as true. Matching _flag_names alone would accept --name=false
+    (or =0, =f) as satisfying the flag, which it explicitly does not."""
     for f in fs if _is_list(fs) else []:
         if not isinstance(f, str) or not f.startswith("-"):
             continue
-        n, _, v = f.partition("=")
+        n, has_value, v = f.partition("=")
         if not n.startswith("---") and " " not in n and n.lstrip("-") == name:
-            return v.lower() != "false"
+            return not has_value or v.lower() in _GO_BOOL_TRUE
     return False
 
 

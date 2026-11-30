@@ -1247,13 +1247,21 @@ class RouterFileBesideTheSpec(unittest.TestCase):
         self.assertEqual([], self.errs(self.doc({"epp_flags": [[
             "--allow-experimental-plugins=true", "--endpoint-selector=llm-d.ai/inference-serving=true",
             "--endpoint-target-ports=8000"]]}), beside))
-        # jgchn's review on f5582cf: matching by name alone would wrongly accept the flag
-        # explicitly turned off.
-        off = self.errs(self.doc({"epp_flags": [[
-            "--allow-experimental-plugins=false", "--endpoint-selector=llm-d.ai/inference-serving=true",
-            "--endpoint-target-ports=8000"]]}), beside)
-        self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
-                            for e in off), off)
+        # jgchn's review on f5582cf and 8c8a332: matching by name alone would wrongly accept the
+        # flag turned off, or a value Go's ParseBool does not read as true -- every spelling
+        # ParseBool recognizes as false, plus an unrecognized value, must still be refused.
+        for value in ("false", "0", "f", "F", "False", "FALSE", "yes", ""):
+            off = self.errs(self.doc({"epp_flags": [[
+                f"--allow-experimental-plugins={value}",
+                "--endpoint-selector=llm-d.ai/inference-serving=true",
+                "--endpoint-target-ports=8000"]]}), beside)
+            self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
+                                for e in off), (value, off))
+        for value in ("true", "1", "t", "T", "True", "TRUE"):
+            self.assertEqual([], self.errs(self.doc({"epp_flags": [[
+                f"--allow-experimental-plugins={value}",
+                "--endpoint-selector=llm-d.ai/inference-serving=true",
+                "--endpoint-target-ports=8000"]]}), beside), value)
 
     def test_kv_event_sources_and_the_rollout_screener_are_stripped_with_a_note(self):
         doc = self.base()

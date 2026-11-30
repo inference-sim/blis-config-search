@@ -132,6 +132,7 @@ A record keeps the run's inputs and outputs as written. The fields added with th
 | `measured.instances` | per-instance TTFT, end-to-end and TPOT figures for the window, and `interactivity_mean` (the mean of each request's 1000 / TPOT in ms), rebuilt from the per-request rows until the simulator emits them (inference-sim #2087) |
 | `whole_run` | the whole-run cluster aggregate, raw data only; nothing ranks or displays it |
 | `server_series` | the Result's per-engine diagnostic series (`reports.engine.cluster.server_series`), present only when the spec set `scenario.replay.server_series_interval_s`; nothing ranks or displays it |
+| `predicted_memory` | each pool's predicted GPU memory at start-up, keyed by pool role (`colocated`, or `prefill` and `decode`): the Result's `reports.kernel.<pool>.memory`, verbatim (BLIS's `poolMemory`, [`cmd/result_memory.go`](https://github.com/inference-sim/inference-sim/blob/b0376728deeddd49281c4f16b0d7b01e3368d9b8/cmd/result_memory.go) in inference-sim): `per_gpu` and `per_replica` byte splits (`device_total_bytes`, `budget_bytes`, `weights_bytes`, `kv_pool_bytes`, ...), `gpus_per_replica`, `block_size_tokens`, `kv_bytes_per_block`, `num_gpu_blocks`, `kv_blocks`. Absent when the Result has no such block (a simulator release that predates it); nothing ranks or displays it |
 | `config_key` | the hash of `config` with `concurrency` removed: the records of one configuration across loads share it |
 
 `config_hash` is unchanged: the hash of the whole `config`, so one run at one load. `measured` is

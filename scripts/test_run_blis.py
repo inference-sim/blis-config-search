@@ -1455,6 +1455,105 @@ class RoutingFromTheResult(unittest.TestCase):
         self.assertIsNone(run_blis.routing_record({}))
 
 
+def _memory_bytes(scale=1, kv=40_000_000_000):
+    return {"device_total_bytes": 85_029_158_912 * scale, "budget_bytes": 76_526_243_021 * scale,
+            "weights_bytes": 34_000_000_000 * scale, "activation_peak_bytes": 1_200_000_000 * scale,
+            "cuda_graph_bytes": 600_000_000 * scale, "eplb_redundant_bytes": 0,
+            "comm_buffers_bytes": 300_000_000 * scale, "non_torch_in_budget_bytes": 150_000_000 * scale,
+            "engine_buffers_bytes": 76_243_021 * scale, "lora_reserved_bytes": 0, "kv_pool_bytes": kv * scale}
+
+
+class PredictedMemory(unittest.TestCase):
+    """A row keeps each pool's predicted GPU memory, the Result's reports.kernel.<pool>.memory
+    (inference-sim cmd/result_memory.go, poolMemory), byte for byte, and leaves the field out when
+    the Result has none (#217)."""
+
+    # One pool of four GPUs per replica, with every per-GPU figure and its per-replica sum.
+    COLOCATED = {"colocated": {
+        "routing": {"source_layer": "scenario", "token_imbalance": 1.0},
+        "memory": {"per_gpu": _memory_bytes(), "per_replica": _memory_bytes(4),
+                   "cuda_graph_in_budget": True, "gpus_per_replica": 4, "block_size_tokens": 16,
+                   "kv_bytes_per_block": 327_680, "num_gpu_blocks": 122_070, "kv_blocks": 122_069}}}
+    # P/D: one entry per role. The prefill pool runs pipeline-parallel (no per_replica sum) and
+    # leaves the CUDA graphs out of its budget; the decode pool has no instance that ran (no kv_blocks).
+    PD = {"prefill": {"memory": {"per_gpu": _memory_bytes(kv=30_000_000_000), "cuda_graph_in_budget": False,
+                                 "gpus_per_replica": 2, "block_size_tokens": 64,
+                                 "kv_bytes_per_block": 1_310_720, "num_gpu_blocks": 22_888,
+                                 "kv_blocks": 22_887}},
+          "decode": {"memory": {"per_gpu": _memory_bytes(), "per_replica": _memory_bytes(8),
+                                "cuda_graph_in_budget": True, "gpus_per_replica": 8,
+                                "block_size_tokens": 64, "kv_bytes_per_block": 1_310_720,
+                                "num_gpu_blocks": 30_517}}}
+
+    def run_one(self, kernel):
+        doc = json.loads(RESULT_DOC)
+        if kernel is not None:
+            doc["reports"]["kernel"] = kernel
+        real = run_blis.subprocess.run
+
+        class Done:
+            returncode, stderr = 0, ""
+            stdout = json.dumps(doc)
+
+        def fake(cmd, **k):
+            return Done() if cmd[1:2] in (["run"], ["replay"]) else real(cmd, **k)
+        run_blis.subprocess.run = fake
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = run_blis.run_one(FIXTURE_BLIS, None, "/reg", d, "m", "h100", "0.32.0", None, None, 0,
+                                       None, {"tp": 8, "concurrency": 4}, replay=ServerSeries.REPLAY,
+                                       gpus_per_node=8)
+        finally:
+            run_blis.subprocess.run = real
+        self.assertIsNone(rec["error"])
+        return rec
+
+    def assert_verbatim(self, kernel, rec):
+        self.assertEqual(set(kernel), set(rec["predicted_memory"]))
+        for role, prov in kernel.items():
+            self.assertEqual(json.dumps(prov["memory"], sort_keys=True),
+                             json.dumps(rec["predicted_memory"][role], sort_keys=True))
+
+    def test_a_colocated_result_records_its_pool_verbatim(self):
+        rec = self.run_one(self.COLOCATED)
+        self.assert_verbatim(self.COLOCATED, rec)
+        self.assertNotIn("routing", rec["predicted_memory"]["colocated"])
+
+    def test_a_pd_result_records_one_entry_per_role_verbatim(self):
+        rec = self.run_one(self.PD)
+        self.assert_verbatim(self.PD, rec)
+        self.assertNotIn("per_replica", rec["predicted_memory"]["prefill"])
+        self.assertNotIn("kv_blocks", rec["predicted_memory"]["decode"])
+
+    def test_only_the_pools_that_state_memory_are_recorded(self):
+        kernel = {"prefill": {"routing": {"source_layer": "scenario"}}, "decode": self.PD["decode"]}
+        self.assertEqual({"decode"}, set(run_blis.predicted_memory_record({"reports": {"kernel": kernel}})))
+
+    def test_a_result_without_the_block_leaves_the_field_out(self):
+        """As at a pin that predates the block: no key, not an empty or null one."""
+        for kernel in (None, {"colocated": {"routing": {"source_layer": "scenario"}}}, {}):
+            self.assertNotIn("predicted_memory", self.run_one(kernel))
+        self.assertIsNone(run_blis.predicted_memory_record({}))
+        self.assertIsNone(run_blis.predicted_memory_record({"reports": {"kernel": None}}))
+
+    def test_recording_the_block_moves_nothing_else_in_the_row(self):
+        plain, with_memory = self.run_one(None), self.run_one(self.COLOCATED)
+        for key in ("metrics", "metrics_all_instances", "measured", "whole_run", "basis", "config"):
+            self.assertEqual(plain[key], with_memory[key], key)
+
+    def test_rows_with_and_without_the_field_load_from_one_ledger(self):
+        import report
+        old, new = self.run_one(None), self.run_one(self.PD)
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "runs.jsonl"), "w") as f:
+                for r in (old, new):
+                    f.write(json.dumps(r) + "\n")
+            _, _, runs, _, malformed = report.load_run_dir(d)
+        self.assertEqual((2, 0), (len(runs), malformed))
+        self.assertNotIn("predicted_memory", runs[0])
+        self.assertEqual(new["predicted_memory"], runs[1]["predicted_memory"])
+
+
 class GeneratedScenario(unittest.TestCase):
     def test_names_the_engine_by_kind_and_no_version(self):
         """A generated scenario names its engine as engine: {kind} (SIM-1); the build fixes the release

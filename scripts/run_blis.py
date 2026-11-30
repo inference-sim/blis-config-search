@@ -739,6 +739,19 @@ def routing_record(doc):
     return out or None
 
 
+def predicted_memory_record(doc):
+    """Each pool's GPU memory prediction, reports.kernel.<pool>.memory verbatim, or None when no pool has one.
+
+    The block is inference-sim's poolMemory (cmd/result_memory.go, from b0376728); copied unchanged, never recomputed.
+    """
+    kernel = (doc.get("reports") or {}).get("kernel")
+    if not isinstance(kernel, dict):
+        return None
+    out = {role: prov["memory"] for role, prov in kernel.items()
+           if isinstance(prov, dict) and isinstance(prov.get("memory"), dict)}
+    return out or None
+
+
 def draft_depth(run):
     """The draft depth a recorded run actually ran at, 0 when drafting was off.
 
@@ -2131,6 +2144,10 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
         "metrics": metrics, "metrics_all_instances": parse_all_instances(stdout) if rc == 0 else [],
         "error": error, "stdout_tail": stdout[-2000:], "stderr_tail": stderr[-2000:],
     })
+    memory = predicted_memory_record(doc) if doc is not None else None
+    if memory:
+        # Each pool's predicted GPU memory at start-up; absent when the Result has no such block.
+        rec["predicted_memory"] = memory
     if finite_grace(replay) and metrics:
         # Requests the grace cutoff ended mid-flight: not in any figure, and not an overload.
         rec["in_flight_at_cutoff"] = metrics.get("still_running") or 0

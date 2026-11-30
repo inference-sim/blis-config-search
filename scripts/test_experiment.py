@@ -1242,6 +1242,11 @@ class RouterFileBesideTheSpec(unittest.TestCase):
         self.assertEqual([], self.errs(self.doc({"epp_flags": [[
             "--allow-experimental-plugins", "--endpoint-selector=llm-d.ai/inference-serving=true",
             "--endpoint-target-ports=8000"]]}), beside))
+        # G2 (qa-review on 57ff6cf): matched by the parsed flag NAME, not the exact string, so
+        # an explicit =value still satisfies it.
+        self.assertEqual([], self.errs(self.doc({"epp_flags": [[
+            "--allow-experimental-plugins=true", "--endpoint-selector=llm-d.ai/inference-serving=true",
+            "--endpoint-target-ports=8000"]]}), beside))
 
     def test_kv_event_sources_and_the_rollout_screener_are_stripped_with_a_note(self):
         doc = self.base()
@@ -1333,6 +1338,14 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
     def test_an_empty_flag_set_is_refused(self):
         errs = self.errs({"epp_flags": [[]]})
         self.assertTrue(any("epp_flags[0]" in e and "non-empty list of flags" in e for e in errs), errs)
+
+    def test_no_candidates_at_all_is_refused(self):
+        errs = self.errs({"epp_flags": []})
+        self.assertTrue(any("epp_flags" in e and "non-empty list of flag sets" in e for e in errs), errs)
+
+    def test_a_flag_with_three_leading_dashes_is_refused(self):
+        errs = self.errs({"epp_flags": [["---allow-experimental-plugins"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "not a flag" in e for e in errs), errs)
 
     def test_config_file_flag_conflicts_with_endpoint_picker_config(self):
         errs = self.errs({"endpoint_picker_config": ["queue.yaml"],

@@ -560,10 +560,10 @@ router:
 
 A non-empty `epp_flags` replaces BLIS's own default flags outright, so restate
 `--endpoint-selector` and `--endpoint-target-ports` alongside any flag it adds, as above.
-`manifests` is a list of Kubernetes manifest files (resolved beside the spec, like a router file's
-`./` form but with no prefix), read and joined into one YAML stream for the router's
-InferencePool/InferenceObjective/InferenceModelRewrite objects -- it affects simulated node
-topology and model-rewrite routing, so it is a real knob:
+`manifests` is a list of Kubernetes manifest files, read and joined into one YAML stream for the
+router's InferencePool/InferenceObjective/InferenceModelRewrite objects -- it affects simulated
+node topology and model-rewrite routing, so it is a real knob. A relative name is resolved beside
+the spec, like a router file's `./` form but with no prefix; an absolute path is kept as-is:
 
 ```yaml
 router:

@@ -399,6 +399,19 @@ def spec_router_file(path):
     return router_configs.prepare_spec_file(doc)
 
 
+def _flag_names(fs):
+    """The --name of each well-formed flag in a candidate's epp_flags set (before "="), lower
+    than the dashes; a malformed entry (reported by _epp_flags_errors) contributes none."""
+    out = set()
+    for f in fs if _is_list(fs) else []:
+        if not isinstance(f, str):
+            continue
+        name_part = f.partition("=")[0]
+        if f.startswith("-") and not name_part.startswith("---") and " " not in name_part:
+            out.add(name_part.lstrip("-"))
+    return out
+
+
 def _epp_flags_errors(router, where):
     """Errors in `router.epp_flags`: candidate complete flag sets (swept, not merged), each a
     list of llm-d-router CLI flags. Mirrors blis-substrate's deployment validator: every flag is
@@ -419,18 +432,17 @@ def _epp_flags_errors(router, where):
         if not _is_list(fs) or not fs:
             errs.append(f"{where}.epp_flags[{i}]: must be a non-empty list of flags")
             continue
-        names = set()
         for flag in fs:
             name_part = flag.partition("=")[0] if isinstance(flag, str) else flag
-            if not isinstance(flag, str) or not flag.startswith("-") or " " in name_part:
+            if (not isinstance(flag, str) or not flag.startswith("-") or " " in name_part
+                    or name_part.startswith("---")):
                 errs.append(f"{where}.epp_flags[{i}]: {flag!r} is not a flag; give each flag as "
                             f"--name=value")
                 continue
-            name = name_part.lstrip("-")
-            names.add(name)
-            if has_epc and name in ("config-file", "config-text"):
+            if has_epc and name_part.lstrip("-") in ("config-file", "config-text"):
                 errs.append(f"{where}.epp_flags[{i}]: {flag!r} also names the configuration, "
                             f"which endpoint_picker_config already does; name it once")
+        names = _flag_names(fs)
         if not names & {"pool-name", "endpoint-selector"}:
             errs.append(f"{where}.epp_flags[{i}]: states no --pool-name or --endpoint-selector; "
                         f"a non-empty epp_flags replaces BLIS's default selector, so it must "
@@ -530,7 +542,7 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
             uses_utilization_filter = True
     if uses_utilization_filter:
         flag_sets = router.get("epp_flags") or []
-        if not flag_sets or not all(_is_list(fs) and "--allow-experimental-plugins" in fs
+        if not flag_sets or not all("allow-experimental-plugins" in _flag_names(fs)
                                     for fs in flag_sets):
             errs.append(f"{where}: a plugin of type 'utilization-filter' is StabilityAlpha in "
                         f"the router fork; every router.epp_flags candidate must include "

@@ -70,6 +70,15 @@
         "p2p": { "description": "A p2p secondary tier (a peer instance's host memory), on or off.", "type": "boolean" }
       }
     },
+    "pd_transfer": {
+      "description": "The disaggregated handoff connector, swept per sweep. BLIS prices NIXL handoffs only; disaggregated-only (BLIS refuses a colocated pool with no counterpart to hand off to).",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "connector": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
     "scenario": {
       "description": "Shared by EVERY sweep: one model, one hardware type, one workload, one GPU budget, one load ladder. Comparing two hardware types or two workloads takes separate experiments.",
       "type": "object",
@@ -219,6 +228,7 @@
         "router": { "$ref": "#/$defs/router" },
         "simulator": { "$ref": "#/$defs/simulator" },
         "offload": { "$ref": "#/$defs/offload" },
+        "pd_transfer": { "$ref": "#/$defs/pd_transfer" },
         "prefill-instances": {
           "description": "Prefill replica counts for a DISAGGREGATED sweep. Requires decode-instances; BLIS refuses a prefill pool with no decode pool.",
           "$ref": "#/$defs/intList"
@@ -238,7 +248,9 @@
               { "required": ["num-instances", "prefill-instances"] },
               { "required": ["num-instances", "decode-instances"] },
               { "required": ["parallel", "prefill"] },
-              { "required": ["parallel", "decode"] }
+              { "required": ["parallel", "decode"] },
+              { "required": ["num-instances", "pd_transfer"] },
+              { "required": ["parallel", "pd_transfer"] }
             ]
           }
         },
@@ -275,6 +287,26 @@
           "type": "array",
           "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
+        },
+        "epp_flags": {
+          "description": "Candidate complete EPP flag sets (one per entry, swept, not merged), each a list of --name=value flags. Needed to admit a StabilityAlpha plugin such as utilization-filter (--allow-experimental-plugins); a non-empty set replaces BLIS's own default flags, so restate --endpoint-selector and --endpoint-target-ports alongside it.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^-" }
+          }
+        },
+        "manifests": {
+          "description": "Candidate complete Kubernetes manifest file sets (one per entry, swept, not merged), each a list of files read and joined into one YAML stream for the router's InferencePool/InferenceObjective/InferenceModelRewrite objects (other kinds ignored). Affects simulated node topology and model-rewrite routing.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
         },
         "schedulingProfiles": {
           "description": "profile -> pluginRef -> field -> list of values. Overrides fields the base file already has.",

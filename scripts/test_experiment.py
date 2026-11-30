@@ -378,6 +378,8 @@ def _structurally_bad():
         "empty knob list": lambda d: sweep0(d).setdefault("parallel", {}).__setitem__("tp", []),
         "colocated AND disaggregated": lambda d: sweep0(d).update(
             {"prefill-instances": [2], "decode-instances": [2]}),
+        "pd_transfer on a colocated sweep": lambda d: sweep0(d).__setitem__(
+            "pd_transfer", {"connector": ["NixlConnector"]}),
         "cluster not a mapping": lambda d: d["scenario"].__setitem__("cluster", "roce-200g"),
         "unknown cluster key": lambda d: d["scenario"].__setitem__("cluster", {"fabric": "ib-400g",
                                                                                "bogus": 1}),
@@ -975,6 +977,27 @@ class GridExpansion(unittest.TestCase):
         self.assertEqual(["queue.yaml", "random.yaml"],
                          sorted(c["router_config"] for c in kept))
 
+    def test_epp_flags_arms_multiply_the_grid_with_no_base_file_needed(self):
+        """epp_flags is often the ONLY router key a sweep states (blis-config-search#144): it
+        admits a StabilityAlpha plugin like utilization-filter with no endpoint_picker_config."""
+        sweep = {"name": "s", "num-instances": [2], "parallel": {"tp": [8]},
+                 "router": {"epp_flags": [["--allow-experimental-plugins"],
+                                          ["--allow-experimental-plugins", "--log-level=debug"]]}}
+        kept, _ = E.expand_sweep(sweep, 16)
+        self.assertEqual([["--allow-experimental-plugins"],
+                          ["--allow-experimental-plugins", "--log-level=debug"]],
+                         sorted((c["epp_flags"] for c in kept), key=len))
+        self.assertTrue(all("router_config" not in c for c in kept))
+
+    def test_manifests_arms_multiply_independently_of_epp_flags(self):
+        sweep = {"name": "s", "num-instances": [2], "parallel": {"tp": [8]},
+                 "router": {"epp_flags": [["--allow-experimental-plugins"]],
+                           "manifests": [["pool.yaml"], ["pool.yaml", "objective.yaml"]]}}
+        kept, _ = E.expand_sweep(sweep, 16)
+        self.assertEqual([["pool.yaml"], ["pool.yaml", "objective.yaml"]],
+                         sorted((c["manifests"] for c in kept), key=len))
+        self.assertTrue(all(c["epp_flags"] == ["--allow-experimental-plugins"] for c in kept))
+
     def test_no_router_block_is_one_default_arm(self):
         sweep = {"name": "s", "num-instances": [2], "parallel": {"tp": [8]}}
         kept, _ = E.expand_sweep(sweep, 16)
@@ -1182,17 +1205,30 @@ class RouterFileBesideTheSpec(unittest.TestCase):
 
     def test_a_part_the_embedded_router_refuses_is_refused_by_name_and_issue(self):
         doc = self.base()
-        doc["plugins"].append({"type": "utilization-filter", "name": "prefill-stall-guard",
-                               "parameters": {"conditions": [{"metric": "waiting-queue", "maxValue": 2}]}})
-        errs = self.errs(self.doc(), self.beside(doc))
-        self.assertTrue(any("'prefill-stall-guard' (type utilization-filter)" in e
-                            and "blis-config-search#144" in e for e in errs), errs)
-        doc = self.base()
         next(p for p in doc["plugins"] if p["type"] == "inflight-load-producer")["parameters"][
             "prefillCompletionFromKVEvents"] = True
         errs = self.errs(self.doc(), self.beside(doc))
         self.assertTrue(any("parameters.prefillCompletionFromKVEvents" in e
                             and "inference-sim/inference-sim#2206" in e for e in errs), errs)
+
+    def test_utilization_filter_needs_allow_experimental_plugins_in_epp_flags(self):
+        """BLIS hosts utilization-filter from v0.19.1 (inference-sim#2688), but the router fork
+        gates it as StabilityAlpha, so admitting it needs router.epp_flags to supply
+        --allow-experimental-plugins (blis-config-search#144, #210) -- caught here rather than
+        failing mid-run."""
+        doc = self.base()
+        doc["plugins"].append({"type": "utilization-filter", "name": "prefill-stall-guard",
+                               "parameters": {"conditions": [{"metric": "waiting-queue", "maxValue": 2}]}})
+        beside = self.beside(doc)
+        missing = self.errs(self.doc(), beside)
+        self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
+                            for e in missing), missing)
+        wrong_flag = self.errs(self.doc({"epp_flags": [["--log-level=debug"]]}), beside)
+        self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
+                            for e in wrong_flag), wrong_flag)
+        self.assertEqual([], self.errs(self.doc({"epp_flags": [[
+            "--allow-experimental-plugins", "--endpoint-selector=llm-d.ai/inference-serving=true",
+            "--endpoint-target-ports=8000"]]}), beside))
 
     def test_kv_event_sources_and_the_rollout_screener_are_stripped_with_a_note(self):
         doc = self.base()
@@ -1245,6 +1281,54 @@ class RouterFileBesideTheSpec(unittest.TestCase):
         recs = [r["router"] for r in rep["sweeps"][0]["rows"]]
         self.assertEqual({"spec"}, {r["source"] for r in recs})
         self.assertEqual({1, 64}, {r["overrides"]["plugins.prefill-concurrency.parameters.maxConcurrency"] for r in recs})
+
+
+class RouterEppFlagsAndManifests(unittest.TestCase):
+    """`router.epp_flags`/`router.manifests` (blis-config-search#144): candidate complete sets,
+    no base EndpointPickerConfig needed."""
+
+    def doc(self, router):
+        return spec(sweeps=[{"name": "s", "num-instances": [2], "parallel": {"tp": [8]},
+                             "router": router}])
+
+    def errs(self, router, spec_dir=None):
+        return V.validate(self.doc(router), BLIS, ROUTING, spec_dir=spec_dir)
+
+    def test_epp_flags_with_no_base_file_validates(self):
+        self.assertEqual([], self.errs({"epp_flags": [["--allow-experimental-plugins"]]}))
+
+    def test_a_flag_without_a_leading_dash_is_refused(self):
+        errs = self.errs({"epp_flags": [["allow-experimental-plugins"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "not a flag" in e for e in errs), errs)
+
+    def test_an_empty_flag_set_is_refused(self):
+        errs = self.errs({"epp_flags": [[]]})
+        self.assertTrue(any("epp_flags[0]" in e and "non-empty list of flags" in e for e in errs), errs)
+
+    def test_config_file_flag_conflicts_with_endpoint_picker_config(self):
+        errs = self.errs({"endpoint_picker_config": ["queue.yaml"],
+                          "epp_flags": [["--config-file=other.yaml"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "already does" in e for e in errs), errs)
+
+    def test_config_text_flag_also_conflicts(self):
+        errs = self.errs({"endpoint_picker_config": ["queue.yaml"],
+                          "epp_flags": [["--config-text=plugins: []"]]})
+        self.assertTrue(any("epp_flags[0]" in e and "already does" in e for e in errs), errs)
+
+    def test_manifests_file_must_exist_beside_the_spec(self):
+        with tempfile.TemporaryDirectory() as d:
+            errs = self.errs({"manifests": [["node.yaml"]]}, spec_dir=d)
+            self.assertTrue(any("manifests" in e and "node.yaml" in e for e in errs), errs)
+
+    def test_manifests_resolve_and_parse_beside_the_spec(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "node.yaml"), "w", encoding="utf-8") as f:
+                f.write("apiVersion: v1\nkind: Node\nmetadata: {name: n1}\n")
+            self.assertEqual([], self.errs({"manifests": [["node.yaml"]]}, spec_dir=d))
+
+    def test_manifests_with_no_spec_dir_is_refused(self):
+        errs = self.errs({"manifests": [["node.yaml"]]})
+        self.assertTrue(any("manifests" in e and "not known" in e for e in errs), errs)
 
 
 # --- labelling and ranking --------------------------------------------------------------------

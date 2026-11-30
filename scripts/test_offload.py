@@ -500,5 +500,41 @@ class ArmsDiffer(unittest.TestCase):
         self.assertEqual(0.5, flat["cache_hit_rate"])
 
 
+class PdTransferSweep(unittest.TestCase):
+    """`pd_transfer.connector`, a sweep key (blis-config-search#144): disaggregated only."""
+
+    def test_the_grid_has_one_arm_per_connector(self):
+        sw = pd_doc(pd_transfer={"connector": ["NixlConnector", "MultiConnector"]})["sweeps"][0]
+        kept, _ = E.expand_sweep(sw, 16)
+        self.assertEqual(["MultiConnector", "NixlConnector"],
+                         sorted(c["pd_connector"] for c in kept))
+
+    def test_a_sweep_without_the_block_is_unchanged(self):
+        kept, _ = E.expand_sweep(pd_doc()["sweeps"][0], 16)
+        self.assertTrue(kept and all("pd_connector" not in c for c in kept))
+
+    def test_the_rendered_deployment_differs_per_connector(self):
+        vocab = settings.vocabulary(BLIS)
+        texts = {}
+        for conn in ("NixlConnector", "MultiConnector"):
+            parallel, engine, cli, router = run_blis.classify_config(
+                {"prefill_instances": 1, "decode_instances": 1, "prefill_tp": 8, "decode_tp": 8,
+                 "pd_connector": conn}, vocab)
+            texts[conn] = run_blis.scenario_yaml("qwen3-14b", "h100", parallel, engine, "x", node_size=8)
+            self.assertIn(f"pd_transfer:\n  connector: {conn}", texts[conn])
+        self.assertNotEqual(texts["NixlConnector"], texts["MultiConnector"])
+
+    def test_a_colocated_sweep_refuses_pd_transfer(self):
+        d = doc(pd_transfer={"connector": ["NixlConnector"]})
+        errs = V.validate(d, BLIS, ROUTING)
+        self.assertTrue(any("pd_transfer" in e and "disaggregated sweep" in e for e in errs), errs)
+
+    def test_an_unmodelled_connector_is_refused_by_name(self):
+        d = pd_doc(pd_transfer={"connector": ["LMCache"]})
+        errs = V.validate(d, BLIS, ROUTING)
+        self.assertTrue(any("pd_transfer.connector" in e and "LMCache" in e and "NIXL" in e
+                            for e in errs), errs)
+
+
 if __name__ == "__main__":
     unittest.main()

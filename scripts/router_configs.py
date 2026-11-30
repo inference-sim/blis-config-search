@@ -61,10 +61,7 @@ STRIPPED_PLUGINS = {
     "disaggregatedset-rollout-screener": "it acts only during a rollout, and the simulated pods carry "
                                          "no DisaggregatedSet labels",
 }
-# BLIS hosts this from v0.19.1 (inference-sim#2688), but no spec here can set router.epp_flags
-# yet, so none can supply the --allow-experimental-plugins the router's StabilityAlpha gate needs.
-REFUSED_PLUGINS = {"utilization-filter": "needs --allow-experimental-plugins in router.epp_flags, "
-                                        "which a spec cannot set yet (blis-config-search#144)"}
+REFUSED_PLUGINS = {}
 REFUSED_PARAMETERS = {("inflight-load-producer", "prefillCompletionFromKVEvents"):
                       "inference-sim/inference-sim#2206"}
 

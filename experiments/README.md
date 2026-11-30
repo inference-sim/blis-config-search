@@ -524,11 +524,12 @@ when parts are stripped or overridden), and every row records the sha256 of both
 production config act only outside a simulation, so they are stripped, with a note in the
 validator's output, a comment in the file the run reads and `stripped` on the row: `kv-events-source`
 plugins and their `dataLayer.sources` entries (BLIS feeds the router KV events itself), and
-`disaggregatedset-rollout-screener` (it acts only during a rollout). Two parts are refused by name
-before any run: `inflight-load-producer`'s `prefillCompletionFromKVEvents`, which the embedded
-router refuses (inference-sim/inference-sim#2206), and `utilization-filter`, until a spec can set
-`router.epp_flags` (blis-config-search#144). BLIS also checks that the file's prefix producers cut
-at the engine's `block_size`.
+`disaggregatedset-rollout-screener` (it acts only during a rollout). The embedded router refuses
+`inflight-load-producer`'s `prefillCompletionFromKVEvents` parameter, so it is refused by name
+before any run (inference-sim/inference-sim#2206). `utilization-filter` is StabilityAlpha in the
+router fork: admitting it needs `--allow-experimental-plugins` in every `router.epp_flags`
+candidate, checked here (blis-config-search#144, #210) rather than failing mid-run. BLIS also
+checks that the file's prefix producers cut at the engine's `block_size`.
 
 An override names a plugin by its `name`, or by its type when the file declares one plugin of that
 type. Besides the fields the file sets, a guard's parameters can be added to a guard the file
@@ -541,6 +542,41 @@ router:
   endpoint_picker_config: [./routing/guarded-pd.yaml]
   plugins:
     prefill-concurrency: {parameters: {maxConcurrency: [1, 12, 64]}}
+```
+
+### Router flags and manifests, and the disaggregated handoff connector
+
+`router.epp_flags` and `router.manifests` (blis-config-search#144) each take a list of CANDIDATE
+COMPLETE sets, swept, never merged: one arm per entry, each entry a full list. `epp_flags` is the
+router's own CLI flags (each `--name=value`), needed with no `endpoint_picker_config` at all to
+admit a StabilityAlpha plugin such as `utilization-filter`:
+
+```yaml
+router:
+  epp_flags:
+    - [--allow-experimental-plugins, --endpoint-selector=llm-d.ai/inference-serving=true, --endpoint-target-ports=8000]
+```
+
+A non-empty `epp_flags` replaces BLIS's own default flags outright, so restate
+`--endpoint-selector` and `--endpoint-target-ports` alongside any flag it adds, as above.
+`manifests` is a list of Kubernetes manifest files (resolved beside the spec, like a router file's
+`./` form but with no prefix), read and joined into one YAML stream for the router's
+InferencePool/InferenceObjective/InferenceModelRewrite objects -- it affects simulated node
+topology and model-rewrite routing, so it is a real knob:
+
+```yaml
+router:
+  manifests:
+    - [node-topology.yaml]
+```
+
+`pd_transfer.connector` is a sibling of `router`, swept per sweep, disaggregated only (BLIS
+refuses a colocated pool with no counterpart to hand off to): one of the NIXL connectors BLIS
+prices (`NixlConnector`, `NixlPullConnector`, `NixlPushConnector`, `MultiConnector`).
+
+```yaml
+pd_transfer:
+  connector: [NixlConnector, MultiConnector]
 ```
 
 ## Objective and simulator switches

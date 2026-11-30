@@ -15,7 +15,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `deployment:offload.eviction_policy` | 1 | `sweeps[].offload.eviction_policy` |  |
 | `deployment:offload.tiers[].bytes` | 1 | `sweeps[].offload.cpu_bytes (0 is the control), sweeps[].offload.tiers[].bytes` |  |
 | `deployment:offload.tiers[].tier` | 1 | `sweeps[].offload.tiers[].tier (the CPU tier is implied by cpu_bytes)` |  |
-| `deployment:pd_transfer.connector` | 1 |  | the P/D connector has no spec key (inference-sim/blis-config-search#144) |
+| `deployment:pd_transfer.connector` | 1 | `sweeps[].pd_transfer.connector` |  |
 | `deployment:pools[].engine` | 1 | `sweeps[].engine.<setting> (the engine rows)` |  |
 | `deployment:pools[].labels` | 1 |  | router selectors are derived from the pool's role |
 | `deployment:pools[].nodes` | 1 | `sweeps[].num-instances (nodes follow the layout)` |  |
@@ -34,8 +34,8 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `deployment:pools[].pd_transfer.connector` | 1 |  | derived from the pool: a pool with a CPU tier runs NIXL as a MultiConnector, any other pool the deployment's connector |
 | `deployment:pools[].role` | 1 | `sweeps[].prefill-instances, sweeps[].decode-instances` |  |
 | `deployment:router.endpoint_picker_config` | 1 | `sweeps[].router.endpoint_picker_config` |  |
-| `deployment:router.epp_flags[]` | 1 |  | router flags have no spec key (inference-sim/blis-config-search#144) |
-| `deployment:router.manifests[]` | 1 |  | router manifests have no spec key (inference-sim/blis-config-search#144) |
+| `deployment:router.epp_flags[]` | 1 | `sweeps[].router.epp_flags` |  |
+| `deployment:router.manifests[]` | 1 | `sweeps[].router.manifests` |  |
 | `scenario:acceptance.*` | 9 | `scenario.acceptance (a Pin passed through whole -- a profile set or an inline value)` |  |
 | `scenario:cluster.fabric` | 1 |  | a scenario constant (scenario.cluster.fabric); compare fabrics with two experiments |
 | `scenario:cluster.gpus_per_node` | 1 |  | a scenario constant (scenario.cluster.gpus_per_node), fixed by the hardware |

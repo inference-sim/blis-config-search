@@ -1123,6 +1123,35 @@ class RouterBlockInScenario(unittest.TestCase):
         finally:
             shutil.rmtree(d)
 
+    def test_epp_flags_render_as_a_list_with_no_base_file_needed(self):
+        y = run_blis.scenario_yaml("m", "h100", dict(run_blis.PARALLEL_DEFAULTS),
+                                   {"block_size": 64}, "n", 1, run_blis.DEFAULT_FABRIC,
+                                   {"epp_flags": ["--allow-experimental-plugins", "--log-level=debug"]})
+        self.assertRegex(y, r"(?m)^router:$")
+        self.assertNotIn("endpoint_picker_config", y)
+        self.assertIn('  epp_flags:\n  - "--allow-experimental-plugins"\n  - "--log-level=debug"', y)
+
+    def test_manifests_render_as_a_list_of_absolute_paths(self):
+        with tempfile.NamedTemporaryFile(suffix=".yaml") as m:
+            y = run_blis.scenario_yaml("m", "h100", dict(run_blis.PARALLEL_DEFAULTS),
+                                       {"block_size": 64}, "n", 1, run_blis.DEFAULT_FABRIC,
+                                       {"manifests": [m.name]})
+            self.assertIn(f'  manifests:\n  - {json.dumps(os.path.abspath(m.name))}', y)
+
+    def test_epp_flags_and_manifests_participate_in_the_scenario_hash(self):
+        import shutil
+        d = tempfile.mkdtemp()
+        try:
+            args = ("m", "h100", "0.32.0", dict(run_blis.PARALLEL_DEFAULTS),
+                    {"block_size": 64}, 1, run_blis.DEFAULT_FABRIC)
+            n0 = run_blis.write_scenario(FIXTURE_BLIS, d, *args, None)
+            n1 = run_blis.write_scenario(FIXTURE_BLIS, d, *args,
+                                         {"epp_flags": ["--allow-experimental-plugins"]})
+            n2 = run_blis.write_scenario(FIXTURE_BLIS, d, *args, {"manifests": ["a.yaml"]})
+            self.assertEqual(len({n0, n1, n2}), 3)
+        finally:
+            shutil.rmtree(d)
+
 
 class AcceptanceRoutingInScenario(unittest.TestCase):
     """The scenario.acceptance / scenario.routing pins, rendered into the Scenario doc whole and

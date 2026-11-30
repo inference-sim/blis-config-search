@@ -237,16 +237,13 @@ knobs:
     reason: "derived from the pool: a pool with a CPU tier runs NIXL as a MultiConnector, any other pool the deployment's connector"
     optional: true
   deployment:pd_transfer.connector:
-    reason: "the P/D connector has no spec key"
-    issue: inference-sim/blis-config-search#144
+    sweep: "sweeps[].pd_transfer.connector"
   deployment:router.endpoint_picker_config:
     sweep: "sweeps[].router.endpoint_picker_config"
   deployment:router.epp_flags[]:
-    reason: "router flags have no spec key"
-    issue: inference-sim/blis-config-search#144
+    sweep: "sweeps[].router.epp_flags"
   deployment:router.manifests[]:
-    reason: "router manifests have no spec key"
-    issue: inference-sim/blis-config-search#144
+    sweep: "sweeps[].router.manifests"
 
 # The M3.1 capabilities of inference-sim, each pointing at the knob rows that carry it.
 capabilities:

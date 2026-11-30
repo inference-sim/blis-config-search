@@ -222,6 +222,14 @@ def _offload_candidates(block, role=None):
     return out
 
 
+def _pd_transfer_candidates(block):
+    """A sweep's `pd_transfer:` block as candidate keys: one `pd_connector` per listed connector,
+    [{}] when absent (disaggregated sweeps only; a colocated one is refused at validate)."""
+    if not block:
+        return [{}]
+    return [{"pd_connector": c} for c in dict.fromkeys(block["connector"])]
+
+
 def expand_sweep(sweep, gpus):
     """(kept, dropped) candidate configs for one sweep.
 
@@ -241,6 +249,7 @@ def expand_sweep(sweep, gpus):
         dc_eng = ((sweep.get("decode") or {}).get("engine")) or {}
         pf_off = _offload_candidates((sweep.get("prefill") or {}).get("offload"), "prefill")
         dc_off = _offload_candidates((sweep.get("decode") or {}).get("offload"), "decode")
+        pd_combos = _pd_transfer_candidates(sweep.get("pd_transfer"))
         for pf in grid(pf_par):
             for dc in grid(dc_par):
                 for pi in sweep.get("prefill-instances") or [1]:
@@ -259,12 +268,13 @@ def expand_sweep(sweep, gpus):
                             cfg.update(dco)
                             for eng in engine_combos:
                                 for router in router_variants:
-                                    for sim in sim_combos:
-                                        cand = {**cfg, **eng, **router, **sim}
-                                        if total == gpus:
-                                            kept.append(cand)
-                                        else:
-                                            dropped.append((cand, total))
+                                    for pd_t in pd_combos:
+                                        for sim in sim_combos:
+                                            cand = {**cfg, **eng, **router, **pd_t, **sim}
+                                            if total == gpus:
+                                                kept.append(cand)
+                                            else:
+                                                dropped.append((cand, total))
     else:
         for par in grid(sweep.get("parallel") or {}):
             for ni in sweep.get("num-instances") or [1]:
@@ -295,24 +305,34 @@ def _is_disaggregated(sweep):
 def _router_variants(router):
     """Every router configuration a sweep asks for, as candidate fragments.
 
-    With no overrides this is one fragment per listed base file. With overrides it is one per
-    (base x override combination), and the generated file is written later by
-    materialize_router -- so the expansion stays a pure function and nothing touches the disk
-    until a run is actually about to happen.
-    """
-    bases = router.get("endpoint_picker_config") or []
-    if not bases:
-        if not (router.get("schedulingProfiles") or router.get("plugins")):
-            return [{}]                      # the llm-d default, which is a real arm
-        return [{}]
-    overrides = _override_combos(router)
+    With no overrides this is one fragment per listed base file (plus, with none at all, the
+    llm-d default -- a real arm). With overrides it is one per (base x override combination), and
+    the generated file is written later by materialize_router -- so the expansion stays a pure
+    function and nothing touches the disk until a run is actually about to happen. `epp_flags`
+    and `manifests` are independent candidate axes (one complete set per entry, swept, never
+    merged), cross-multiplied in regardless of whether a base file is named -- epp_flags in
+    particular is often the ONLY router key a sweep states (it is what admits a StabilityAlpha
+    plugin like utilization-filter)."""
+    bases = router.get("endpoint_picker_config") or [None]
+    flag_sets = router.get("epp_flags") or [None]
+    manifest_sets = router.get("manifests") or [None]
     out = []
     for base in bases:
+        overrides = _override_combos(router) if base is not None else [{}]
         for ov in overrides:
-            frag = {"router_config": base}
-            if ov:
-                frag["router_overrides"] = ov
-            out.append(frag)
+            frag = {}
+            if base is not None:
+                frag["router_config"] = base
+                if ov:
+                    frag["router_overrides"] = ov
+            for flags in flag_sets:
+                for manifests in manifest_sets:
+                    f = dict(frag)
+                    if flags is not None:
+                        f["epp_flags"] = flags
+                    if manifests is not None:
+                        f["manifests"] = manifests
+                    out.append(f)
     return out
 
 

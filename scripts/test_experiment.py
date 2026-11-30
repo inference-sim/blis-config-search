@@ -1247,6 +1247,13 @@ class RouterFileBesideTheSpec(unittest.TestCase):
         self.assertEqual([], self.errs(self.doc({"epp_flags": [[
             "--allow-experimental-plugins=true", "--endpoint-selector=llm-d.ai/inference-serving=true",
             "--endpoint-target-ports=8000"]]}), beside))
+        # jgchn's review on f5582cf: matching by name alone would wrongly accept the flag
+        # explicitly turned off.
+        off = self.errs(self.doc({"epp_flags": [[
+            "--allow-experimental-plugins=false", "--endpoint-selector=llm-d.ai/inference-serving=true",
+            "--endpoint-target-ports=8000"]]}), beside)
+        self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
+                            for e in off), off)
 
     def test_kv_event_sources_and_the_rollout_screener_are_stripped_with_a_note(self):
         doc = self.base()

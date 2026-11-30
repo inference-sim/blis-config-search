@@ -412,6 +412,20 @@ def _flag_names(fs):
     return out
 
 
+def _flag_enabled(fs, name):
+    """Whether boolean flag --name is ON in a candidate's flag set: present bare, or with a
+    value that is not (case-insensitively) "false". Matching _flag_names alone would accept
+    --name=false as satisfying the flag, which it explicitly does not (jgchn's review on
+    f5582cf)."""
+    for f in fs if _is_list(fs) else []:
+        if not isinstance(f, str) or not f.startswith("-"):
+            continue
+        n, _, v = f.partition("=")
+        if not n.startswith("---") and " " not in n and n.lstrip("-") == name:
+            return v.lower() != "false"
+    return False
+
+
 def _epp_flags_errors(router, where):
     """Errors in `router.epp_flags`: candidate complete flag sets (swept, not merged), each a
     list of llm-d-router CLI flags. Mirrors blis-substrate's deployment validator: every flag is
@@ -542,7 +556,7 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
             uses_utilization_filter = True
     if uses_utilization_filter:
         flag_sets = router.get("epp_flags") or []
-        if not flag_sets or not all("allow-experimental-plugins" in _flag_names(fs)
+        if not flag_sets or not all(_flag_enabled(fs, "allow-experimental-plugins")
                                     for fs in flag_sets):
             errs.append(f"{where}: a plugin of type 'utilization-filter' is StabilityAlpha in "
                         f"the router fork; every router.epp_flags candidate must include "

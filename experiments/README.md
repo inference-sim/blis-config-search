@@ -524,11 +524,11 @@ when parts are stripped or overridden), and every row records the sha256 of both
 production config act only outside a simulation, so they are stripped, with a note in the
 validator's output, a comment in the file the run reads and `stripped` on the row: `kv-events-source`
 plugins and their `dataLayer.sources` entries (BLIS feeds the router KV events itself), and
-`disaggregatedset-rollout-screener` (it acts only during a rollout). Two parts the embedded router
-refuses are refused by name before any run: `inflight-load-producer`'s
-`prefillCompletionFromKVEvents` (inference-sim/inference-sim#2206), and `utilization-filter`,
-refused by name until a spec can set `router.epp_flags` (blis-config-search#144). BLIS also checks
-that the file's prefix producers cut at the engine's `block_size`.
+`disaggregatedset-rollout-screener` (it acts only during a rollout). Two parts are refused by name
+before any run: `inflight-load-producer`'s `prefillCompletionFromKVEvents`, which the embedded
+router refuses (inference-sim/inference-sim#2206), and `utilization-filter`, until a spec can set
+`router.epp_flags` (blis-config-search#144). BLIS also checks that the file's prefix producers cut
+at the engine's `block_size`.
 
 An override names a plugin by its `name`, or by its type when the file declares one plugin of that
 type. Besides the fields the file sets, a guard's parameters can be added to a guard the file

@@ -1262,6 +1262,27 @@ class RouterFileBesideTheSpec(unittest.TestCase):
                 f"--allow-experimental-plugins={value}",
                 "--endpoint-selector=llm-d.ai/inference-serving=true",
                 "--endpoint-target-ports=8000"]]}), beside), value)
+        # jgchn's review on 7bd4d5b: ParseBool is not case-insensitive -- "tRuE" is a parse
+        # error at the router (not true), so a .lower()'d comparison would wrongly accept it.
+        for value in ("tRuE", "tRUE", "TrUe", "FaLsE"):
+            mixed = self.errs(self.doc({"epp_flags": [[
+                f"--allow-experimental-plugins={value}",
+                "--endpoint-selector=llm-d.ai/inference-serving=true",
+                "--endpoint-target-ports=8000"]]}), beside)
+            self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
+                                for e in mixed), (value, mixed))
+        # jgchn's review on 7bd4d5b: Go's flag package keeps the LAST occurrence of a repeated
+        # flag, so a later =false must win over an earlier bare (true) one.
+        repeated = self.errs(self.doc({"epp_flags": [[
+            "--allow-experimental-plugins", "--allow-experimental-plugins=false",
+            "--endpoint-selector=llm-d.ai/inference-serving=true",
+            "--endpoint-target-ports=8000"]]}), beside)
+        self.assertTrue(any("utilization-filter" in e and "--allow-experimental-plugins" in e
+                            for e in repeated), repeated)
+        self.assertEqual([], self.errs(self.doc({"epp_flags": [[
+            "--allow-experimental-plugins=false", "--allow-experimental-plugins",
+            "--endpoint-selector=llm-d.ai/inference-serving=true",
+            "--endpoint-target-ports=8000"]]}), beside))
 
     def test_kv_event_sources_and_the_rollout_screener_are_stripped_with_a_note(self):
         doc = self.base()
@@ -1399,6 +1420,26 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
             errs = self.errs({"manifests": [["bad.yaml"]]}, spec_dir=d)
             self.assertTrue(any("bad.yaml" in e and "mapping" in e for e in errs), errs)
 
+    def test_a_relative_manifest_escaping_the_spec_directory_is_refused(self):
+        """Matches the same containment router_configs.resolve already enforces for a "./"
+        router file (qa-review G7 on 7bd4d5b)."""
+        with tempfile.TemporaryDirectory() as parent:
+            d = os.path.join(parent, "spec")
+            os.makedirs(d)
+            with open(os.path.join(parent, "outside.yaml"), "w", encoding="utf-8") as f:
+                f.write("apiVersion: v1\nkind: Node\nmetadata: {name: n1}\n")
+            errs = self.errs({"manifests": [["../outside.yaml"]]}, spec_dir=d)
+            self.assertTrue(any("outside.yaml" in e and "outside the spec" in e for e in errs), errs)
+
+    def test_materialize_also_refuses_a_manifest_escaping_the_spec_directory(self):
+        with tempfile.TemporaryDirectory() as parent:
+            d = os.path.join(parent, "spec")
+            os.makedirs(d)
+            with tempfile.TemporaryDirectory() as out:
+                with self.assertRaises(RC.RouterConfigsError) as ctx:
+                    E.materialize_router({"manifests": ["../outside.yaml"]}, ROUTING, out, spec_dir=d)
+                self.assertIn("outside the spec's directory", str(ctx.exception))
+
     def test_materialize_resolves_manifests_against_spec_dir_not_cwd(self):
         """A relative manifest path is validated beside the spec; it must render the same way,
         regardless of the process's current directory (jgchn's review on e16f225)."""
@@ -1408,7 +1449,7 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
             cand = {"manifests": ["node.yaml"]}
             with tempfile.TemporaryDirectory() as out:
                 resolved, _desc = E.materialize_router(cand, ROUTING, out, spec_dir=d)
-            self.assertEqual([os.path.join(d, "node.yaml")], resolved["manifests"])
+            self.assertEqual([os.path.join(os.path.realpath(d), "node.yaml")], resolved["manifests"])
 
     def test_materialize_with_no_spec_dir_refuses_a_relative_manifest(self):
         """Without spec_dir there is nowhere to resolve a relative manifest against; refuse

@@ -412,22 +412,30 @@ def _flag_names(fs):
     return out
 
 
-# Go's strconv.ParseBool recognizes exactly these spellings (case folded): any other value,
-# including an unrecognized one, is not reliably ON, so _flag_enabled refuses it rather than
-# guess (jgchn's review on 8c8a332: matching only the literal "false" missed "0" and "f").
-_GO_BOOL_TRUE = frozenset({"1", "t", "true"})
+# The exact spellings Go's strconv.ParseBool recognizes as true -- NOT case-folded: ParseBool
+# itself is not case-insensitive ("tRue" is a parse error at the router, not true), so comparing
+# against a .lower()'d set would accept casings Go rejects (jgchn's review on 7bd4d5b). Any
+# value outside this set, including an unrecognized one, is not reliably ON, so _flag_enabled
+# refuses it rather than guess.
+_GO_BOOL_TRUE = frozenset({"1", "t", "T", "TRUE", "true", "True"})
 
 
 def _flag_enabled(fs, name):
     """Whether boolean flag --name is ON in a candidate's flag set: present bare, or with a
     value Go's ParseBool reads as true. Matching _flag_names alone would accept --name=false
-    (or =0, =f) as satisfying the flag, which it explicitly does not."""
+    (or =0, =f) as satisfying the flag, which it explicitly does not. Go's flag package keeps
+    the LAST occurrence of a repeated flag, so this does too (jgchn's review on 7bd4d5b: an
+    earlier version returned on the first match)."""
+    value, bare, found = None, False, False
     for f in fs if _is_list(fs) else []:
         if not isinstance(f, str) or not f.startswith("-"):
             continue
         n, has_value, v = f.partition("=")
         if not n.startswith("---") and " " not in n and n.lstrip("-") == name:
-            return not has_value or v.lower() in _GO_BOOL_TRUE
+            found, bare, value = True, not has_value, v
+    if not found:
+        return False
+    return bare or value in _GO_BOOL_TRUE
     return False
 
 
@@ -528,12 +536,23 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
     if manifest_sets and not spec_dir:
         errs.append(f"{where}.manifests: the spec's directory is not known")
     else:
+        top = os.path.realpath(spec_dir) if spec_dir else None
         for fs in manifest_sets:
             for name in (fs if _is_list(fs) else []):
                 if not isinstance(name, str):
                     continue
+                # A relative name stays inside the spec's own directory, the same containment
+                # router_configs.resolve enforces for a "./" router file; an absolute path is
+                # kept as-is (documented), so it is not subject to this check.
+                if not os.path.isabs(name):
+                    path = os.path.realpath(os.path.join(top, name))
+                    if not path.startswith(top + os.sep):
+                        errs.append(f"{where}.manifests: {name!r} is outside the spec's directory")
+                        continue
+                else:
+                    path = name
                 try:
-                    with open(os.path.join(spec_dir, name), encoding="utf-8") as f:
+                    with open(path, encoding="utf-8") as f:
                         docs = list(yaml.safe_load_all(f))
                 except OSError:
                     errs.append(f"{where}.manifests: no such file {name} beside the spec ({spec_dir})")

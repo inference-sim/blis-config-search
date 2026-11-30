@@ -372,7 +372,18 @@ def materialize_router(cand, routing_dir, out_dir, router=None, spec_dir=None):
         if not spec_dir:
             raise router_configs.RouterConfigsError(
                 "manifests: the spec's directory is not known")
-        cand["manifests"] = [m if os.path.isabs(m) else os.path.join(spec_dir, m) for m in manifests]
+        top = os.path.realpath(spec_dir)
+        resolved_manifests = []
+        for m in manifests:
+            if os.path.isabs(m):
+                resolved_manifests.append(m)
+                continue
+            path = os.path.realpath(os.path.join(top, m))
+            if not path.startswith(top + os.sep):
+                raise router_configs.RouterConfigsError(
+                    f"manifests: {m!r} is outside the spec's directory")
+            resolved_manifests.append(path)
+        cand["manifests"] = resolved_manifests
     rel = cand.get("router_config")
     if not rel:
         return cand, ""

@@ -1382,6 +1382,23 @@ class RouterEppFlagsAndManifests(unittest.TestCase):
                 resolved, _desc = E.materialize_router(cand, ROUTING, out, spec_dir=d)
             self.assertEqual([os.path.join(d, "node.yaml")], resolved["manifests"])
 
+    def test_materialize_with_no_spec_dir_refuses_a_relative_manifest(self):
+        """Without spec_dir there is nowhere to resolve a relative manifest against; refuse
+        rather than silently resolve it against the process's CWD later (namasl's review)."""
+        with tempfile.TemporaryDirectory() as out:
+            with self.assertRaises(RC.RouterConfigsError) as ctx:
+                E.materialize_router({"manifests": ["node.yaml"]}, ROUTING, out, spec_dir=None)
+            self.assertIn("directory is not known", str(ctx.exception))
+
+    def test_plugins_given_as_a_list_is_a_clean_error_not_a_crash(self):
+        errs = self.errs({"plugins": ["utilization-filter"]})
+        self.assertTrue(any("router.plugins" in e and "must be a mapping" in e for e in errs), errs)
+
+    def test_scheduling_profiles_given_as_a_list_is_a_clean_error_not_a_crash(self):
+        errs = self.errs({"schedulingProfiles": ["prefill"]})
+        self.assertTrue(any("router.schedulingProfiles" in e and "must be a mapping" in e
+                            for e in errs), errs)
+
 
 # --- labelling and ranking --------------------------------------------------------------------
 

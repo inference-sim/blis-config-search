@@ -364,10 +364,15 @@ def materialize_router(cand, routing_dir, out_dir, router=None, spec_dir=None):
     overrides = cand.pop("router_overrides", None)
     # manifests are plain files beside the spec (like router_config), passed through unedited: resolved
     # to an absolute path here, the one choke point before run_blis.py renders it, so a candidate's
-    # relative name does not depend on the run's current directory.
-    if cand.get("manifests") and spec_dir:
-        cand["manifests"] = [m if os.path.isabs(m) else os.path.join(spec_dir, m)
-                             for m in cand["manifests"]]
+    # relative name does not depend on the run's current directory. With no spec_dir there is
+    # nowhere to resolve a relative one against -- refuse rather than let run_blis.py resolve it
+    # against the process's CWD later (validate_experiment.py refuses this combination too).
+    manifests = cand.get("manifests")
+    if manifests and any(not os.path.isabs(m) for m in manifests):
+        if not spec_dir:
+            raise router_configs.RouterConfigsError(
+                "manifests: the spec's directory is not known")
+        cand["manifests"] = [m if os.path.isabs(m) else os.path.join(spec_dir, m) for m in manifests]
     rel = cand.get("router_config")
     if not rel:
         return cand, ""

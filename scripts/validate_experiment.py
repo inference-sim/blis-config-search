@@ -467,6 +467,14 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
     will, so a knob the index does not list (or a decider the file cannot take) is rejected before
     any run.
     """
+    sched_block = router.get("schedulingProfiles")
+    if sched_block is not None and not isinstance(sched_block, dict):
+        errs.append(f"{where}.schedulingProfiles: must be a mapping")
+        sched_block = {}
+    plugins_block = router.get("plugins")
+    if plugins_block is not None and not isinstance(plugins_block, dict):
+        errs.append(f"{where}.plugins: must be a mapping")
+        plugins_block = {}
     resolved, beside = {}, {}
     for rel in (router.get("endpoint_picker_config") or []):
         if not isinstance(rel, str):
@@ -508,7 +516,7 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
     # "utilization-filter" by type is checked by name too: an override tree can introduce a
     # plugin the base file lacks (router_configs.apply_overrides), so a base file silent on it
     # does not clear a spec that names it as a key of router.plugins.
-    uses_utilization_filter = "utilization-filter" in (router.get("plugins") or {})
+    uses_utilization_filter = "utilization-filter" in (plugins_block or {})
     for rel, (_src, path, _knobs) in resolved.items():
         if rel in beside:
             plugins = beside[rel].get("plugins") or []
@@ -527,11 +535,11 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
             errs.append(f"{where}: a plugin of type 'utilization-filter' is StabilityAlpha in "
                         f"the router fork; every router.epp_flags candidate must include "
                         f"--allow-experimental-plugins")
-    for profile, refs in (router.get("schedulingProfiles") or {}).items():
-        for ref, fields in (refs or {}).items():
+    for profile, refs in (sched_block or {}).items():
+        for ref, fields in (refs if isinstance(refs, dict) else {}).items():
             _check_value_lists(fields, f"{where}.schedulingProfiles.{profile}.{ref}", errs)
     indexed = any(src == "router" for src, _p, _k in resolved.values())
-    for plugin, block in (router.get("plugins") or {}).items():
+    for plugin, block in (plugins_block or {}).items():
         known = ROUTER_PLUGIN_PARAMS.get(plugin)
         for section, fields in (block or {}).items():
             if section != "parameters":
@@ -545,7 +553,7 @@ def _check_router(router, where, errs, routing_dir=ROUTING_DIR, router_cfg=None,
                     errs.append(f"{where}.plugins.{plugin}.parameters.{field}: not a documented "
                                 f"parameter of {plugin} (RFC #21 lists: "
                                 f"{', '.join(sorted(known))})")
-    if len(resolved) == 1 and (router.get("schedulingProfiles") or router.get("plugins")):
+    if len(resolved) == 1 and (sched_block or plugins_block):
         rel, (_src, path, knobs) = next(iter(resolved.items()))
         try:
             if rel in beside:

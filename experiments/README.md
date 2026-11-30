@@ -548,8 +548,9 @@ router:
 
 `router.epp_flags` and `router.manifests` (blis-config-search#144) each take a list of CANDIDATE
 COMPLETE sets, swept, never merged: one arm per entry, each entry a full list. `epp_flags` is the
-router's own CLI flags (each `--name=value`), needed with no `endpoint_picker_config` at all to
-admit a StabilityAlpha plugin such as `utilization-filter`:
+router's own CLI flags (each `--name` or `--name=value`, a pod selector and
+`--endpoint-target-ports` required), needed with no `endpoint_picker_config` at all to admit a
+StabilityAlpha plugin such as `utilization-filter`:
 
 ```yaml
 router:

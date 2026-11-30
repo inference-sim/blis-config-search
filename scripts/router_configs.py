@@ -54,13 +54,15 @@ GUARD_PARAMETERS = {
     "utilization-detector": ("queueDepthThreshold", "kvCacheUtilThreshold"),
     "prefix-cache-affinity-filter": ("peakPrefillThroughput",),
 }
-# What the router BLIS embeds cannot take in a file beside the spec: stripped with a note (the part
-# acts only outside a simulation), or refused by name until the open issue is fixed.
+# What the router BLIS embeds cannot take in a file beside the spec: stripped with a note (the
+# part acts only outside a simulation).
 STRIPPED_PLUGINS = {
     "kv-events-source": "it reads a real engine's KV events, and BLIS feeds the router KV events itself",
     "disaggregatedset-rollout-screener": "it acts only during a rollout, and the simulated pods carry "
                                          "no DisaggregatedSet labels",
 }
+# A plugin type refused by name regardless of the pin, until its own issue is fixed. Empty: BLIS
+# hosts every plugin a file beside the spec might declare, from the pinned v0.19.1 on.
 REFUSED_PLUGINS = {}
 REFUSED_PARAMETERS = {("inflight-load-producer", "prefillCompletionFromKVEvents"):
                       "inference-sim/inference-sim#2206"}

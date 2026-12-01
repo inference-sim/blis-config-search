@@ -680,13 +680,13 @@
     }
   },
   "pinned_stack": {
-    "blis": "v0.19.1",
+    "blis": "v0.20.0",
     "data": "embedded",
     "engine_version": "0.34.0+0fda86a35419",
     "kernel": "unpinned",
     "resolved": {
       "blis": {
-        "sha256": "70f6c2ff6e5cc919517ceb7160c08cde53e8c3ee4cb0e4f258aca1cd329cf115",
+        "sha256": "bca91f10d5b41c5396e33ac3c2733a42ca87316ddbc8fc75e28172c974080e66",
         "version": "unknown"
       }
     },
@@ -11282,7 +11282,7 @@
           "itl_p99_ms": null,
           "itl_p99_ms_aggregate": null,
           "label": "4x TP2xDP4 + EP",
-          "not_servable_because": "time=\"2026-11-26T01:21:35Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
+          "not_servable_because": "time=\"2026-12-01T00:05:33Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
           "outcome": "refused",
           "output_tokens_per_sec_per_decode_gpu": null,
           "preemption_count": 0,
@@ -11332,7 +11332,7 @@
           "itl_p99_ms": null,
           "itl_p99_ms_aggregate": null,
           "label": "4x TP2xDP4 + EP",
-          "not_servable_because": "time=\"2026-11-26T01:21:35Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
+          "not_servable_because": "time=\"2026-12-01T00:05:33Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
           "outcome": "refused",
           "output_tokens_per_sec_per_decode_gpu": null,
           "preemption_count": 0,
@@ -11382,7 +11382,7 @@
           "itl_p99_ms": null,
           "itl_p99_ms_aggregate": null,
           "label": "4x TP2xDP4 + EP",
-          "not_servable_because": "time=\"2026-11-26T01:21:35Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
+          "not_servable_because": "time=\"2026-12-01T00:05:33Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
           "outcome": "refused",
           "output_tokens_per_sec_per_decode_gpu": null,
           "preemption_count": 0,
@@ -11432,7 +11432,7 @@
           "itl_p99_ms": null,
           "itl_p99_ms_aggregate": null,
           "label": "4x TP2xDP4 + EP",
-          "not_servable_because": "time=\"2026-11-26T01:21:35Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
+          "not_servable_because": "time=\"2026-12-01T00:05:33Z\" level=fatal msg=\"scenario \\\"deepseek-v4.1-flash-h100-d46fd168db.yaml\\\": kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 75.9 GiB of fixed occupancy per rank)\"",
           "outcome": "refused",
           "output_tokens_per_sec_per_decode_gpu": null,
           "preemption_count": 0,

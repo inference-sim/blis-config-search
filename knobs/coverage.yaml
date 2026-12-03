@@ -24,6 +24,8 @@ knobs:
     reason: "a scenario constant (scenario.cluster.gpus_per_node), fixed by the hardware"
   scenario:cluster.gpus_per_rack:
     reason: "a catalog fact of the hardware, not a search dimension"
+  scenario:cluster.host_memory_gib:
+    reason: "a catalog fact of the hardware (a GB200 or GB300 tray), not a search dimension"
   scenario:cluster.fabric:
     reason: "a scenario constant (scenario.cluster.fabric); compare fabrics with two experiments"
   scenario:cluster.pools[].hardware:

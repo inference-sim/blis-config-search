@@ -41,6 +41,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `scenario:cluster.gpus_per_node` | 1 |  | a scenario constant (scenario.cluster.gpus_per_node), fixed by the hardware |
 | `scenario:cluster.gpus_per_rack` | 1 |  | a catalog fact of the hardware, not a search dimension |
 | `scenario:cluster.hardware` | 1 |  | one hardware type per experiment (experiments/README.md); compare chips with two experiments |
+| `scenario:cluster.host_memory_gib` | 1 |  | a catalog fact of the hardware (a GB200 or GB300 tray), not a search dimension |
 | `scenario:cluster.nodes` | 1 |  | derived from scenario.gpus and the layout |
 | `scenario:cluster.pools[].hardware` | 1 |  | node pools of different chips have no spec key (inference-sim/blis-config-search#143) |
 | `scenario:cluster.pools[].name` | 1 |  | node pools of different chips have no spec key (inference-sim/blis-config-search#143) |
@@ -60,8 +61,8 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | source | status | sweepable | settings |
 |---|---|---|---|
 | config | inert_unproven | no | 117 |
-| config | modelled | yes | 52 |
-| config | not_modelled | no | 422 |
+| config | modelled | yes | 53 |
+| config | not_modelled | no | 421 |
 | config | proven_inert | no | 2 |
 | env | inert_unproven | no | 3 |
 | env | modelled | no | 4 |
@@ -69,7 +70,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | env | not_modelled | no | 511 |
 | env | proven_inert | no | 11 |
 
-Sweepable: `engine.api_server_count`, `engine.async_scheduling`, `engine.block_size`, `engine.cache_dtype`, `engine.compilation_config.cudagraph_capture_sizes`, `engine.compilation_config.max_cudagraph_capture_size`, `engine.cudagraph_capture_sizes`, `engine.cudagraph_mode`, `engine.data_parallel_external_lb`, `engine.data_parallel_hybrid_lb`, `engine.data_parallel_multi_port_external_lb`, `engine.data_parallel_size`, `engine.data_parallel_size_local`, `engine.decoder_replay_cudagraph_capture_sizes`, `engine.disable_custom_all_reduce`, `engine.disable_hybrid_kv_cache_manager`, `engine.dp_sync_interval`, `engine.enable_chunked_prefill`, `engine.enable_expert_parallel`, `engine.enable_prefix_caching`, `engine.enable_scale_out`, `engine.frontend`, `engine.gpu_memory_utilization`, `engine.indexer_kv_dtype`, `engine.kv_cache_memory_bytes`, `engine.kv_events.enable_kv_cache_events`, `engine.kv_transfer_config.kv_connector`, `engine.kv_transfer_config.kv_role`, `engine.language_model_only`, `engine.long_prefill_token_threshold`, `engine.long_prefill_token_threshold_adaptive`, `engine.max_cpu_loras`, `engine.max_cudagraph_capture_size`, `engine.max_loras`, `engine.max_model_len`, `engine.max_num_active_seqs`, `engine.max_num_batched_tokens`, `engine.max_num_scheduled_tokens`, `engine.max_num_seqs`, `engine.pipeline_parallel_size`, `engine.prefill_schedule_interval`, `engine.quantization`, `engine.scheduling_policy`, `engine.speculative.draft_model`, `engine.speculative.draft_sample_method`, `engine.speculative.enable_adaptive_verification`, `engine.speculative.method`, `engine.speculative.num_spec_tokens`, `engine.speculative.rejection_sample_method`, `engine.speculative.synthetic_acceptance_length`, `engine.swa_bounded_replay`, `engine.tensor_parallel_size`, `engine.watermark`.
+Sweepable: `engine.api_server_count`, `engine.async_scheduling`, `engine.block_size`, `engine.cache_dtype`, `engine.compilation_config.cudagraph_capture_sizes`, `engine.compilation_config.max_cudagraph_capture_size`, `engine.cpu_offload_gb`, `engine.cudagraph_capture_sizes`, `engine.cudagraph_mode`, `engine.data_parallel_external_lb`, `engine.data_parallel_hybrid_lb`, `engine.data_parallel_multi_port_external_lb`, `engine.data_parallel_size`, `engine.data_parallel_size_local`, `engine.decoder_replay_cudagraph_capture_sizes`, `engine.disable_custom_all_reduce`, `engine.disable_hybrid_kv_cache_manager`, `engine.dp_sync_interval`, `engine.enable_chunked_prefill`, `engine.enable_expert_parallel`, `engine.enable_prefix_caching`, `engine.enable_scale_out`, `engine.frontend`, `engine.gpu_memory_utilization`, `engine.indexer_kv_dtype`, `engine.kv_cache_memory_bytes`, `engine.kv_events.enable_kv_cache_events`, `engine.kv_transfer_config.kv_connector`, `engine.kv_transfer_config.kv_role`, `engine.language_model_only`, `engine.long_prefill_token_threshold`, `engine.long_prefill_token_threshold_adaptive`, `engine.max_cpu_loras`, `engine.max_cudagraph_capture_size`, `engine.max_loras`, `engine.max_model_len`, `engine.max_num_active_seqs`, `engine.max_num_batched_tokens`, `engine.max_num_scheduled_tokens`, `engine.max_num_seqs`, `engine.pipeline_parallel_size`, `engine.prefill_schedule_interval`, `engine.quantization`, `engine.scheduling_policy`, `engine.speculative.draft_model`, `engine.speculative.draft_sample_method`, `engine.speculative.enable_adaptive_verification`, `engine.speculative.method`, `engine.speculative.num_spec_tokens`, `engine.speculative.rejection_sample_method`, `engine.speculative.synthetic_acceptance_length`, `engine.swa_bounded_replay`, `engine.tensor_parallel_size`, `engine.watermark`.
 
 The other settings, with their status and issue, are in the full table (`knob_table.py --json FILE`).
 

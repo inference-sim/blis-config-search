@@ -539,16 +539,7 @@ _FIT_REFUSALS = ("No available memory for the cache blocks", "No KV budget exist
 # when it no longer is, so an entry cannot outlive the fault. The report prints it as a known kernel
 # issue, never as a pass. `config` is a subset match on the ledger row's config, and `absent` lists
 # keys the row must not set (a knob that changes what the memory model counts makes it another case).
-KNOWN_KERNEL_ISSUES = (
-    {"report": "deepseek-v4-1-flash-b200-agentx-4node",
-     "config": {"tp": 4, "dp": 1, "num_instances": 8, "enable_expert_parallel": True},
-     "absent": ("max_num_batched_tokens",),
-     "signature": "per-rank fixed occupancy",
-     "reason": "the kernel's CUDA-graph term is 127.75 GiB per rank against a 4.0 GiB activation peak (the "
-               "same shape fits an H200, tp8 fits this B200, and the same tp4 shape fits once "
-               "max_num_batched_tokens is set), so the 210.4 GiB occupancy is an over-count "
-               "in the memory family; a deferred item for that family's owner, not a property of this report"},
-)
+KNOWN_KERNEL_ISSUES = ()
 
 
 # Knobs whose swept value cannot bind at the row the smoke picked, so the new stack measuring the
@@ -556,15 +547,7 @@ KNOWN_KERNEL_ISSUES = (
 # above: the pair must still measure identically, and the entry must still match a pair smoke
 # picks; either failing fails the job, so the entry cannot outlive the fact. `config` is a subset
 # match on the knob row's config. This does not touch the SILENT rule for any other knob or row.
-KNOWN_NON_BINDING_KNOBS = (
-    {"report": "muse-spark-open-816b-a42b-gb200-agentx-rack", "knob": "max_num_seqs",
-     "config": {"tp": 8, "num_instances": 8, "concurrency": 128},
-     "reason": "128 session lanes is the most requests that can be in flight in the whole rack (the "
-               "ledger's cutoff snapshot shows 15 running), so no one of the 8 instances reaches "
-               "max_num_seqs=32 and the cap cannot bind there; the old stack's 0.8% is below what a cap "
-               "that does not bind explains. The cap does bind at 512 lanes, where the ledger shows up to 14%; "
-               "a per-instance peak is not recorded in the report"},
-)
+KNOWN_NON_BINDING_KNOBS = ()
 
 
 def _non_binding(run_id, knob, cfg):

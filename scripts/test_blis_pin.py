@@ -463,16 +463,6 @@ def test_smoke_verdicts():
                       "an entry for another report excuses nothing")
             finally:
                 B.KNOWN_KERNEL_ISSUES = saved_known
-            check(B._known_issue("deepseek-v4-1-flash-b200-agentx-4node",
-                                 {"tp": 4, "dp": 1, "num_instances": 8, "enable_expert_parallel": True,
-                                  "concurrency": 64}) is not None
-                  and B._known_issue("deepseek-v4-1-flash-b200-agentx-4node", {"tp": 8, "dp": 1, "num_instances": 4,
-                                                                               "enable_expert_parallel": True}) is None
-                  and B._known_issue("deepseek-v4-1-flash-b200-agentx-4node",
-                                     {"tp": 4, "dp": 1, "num_instances": 8, "enable_expert_parallel": True,
-                                      "max_num_batched_tokens": 2048}) is None,
-                  "the committed entry matches the tp4 ep4 8-instance default case at any concurrency, not tp8 "
-                  "and not the same shape with max_num_batched_tokens set (that one fits)")
             # A known non-binding knob is strict too: identical numbers are a note, the knob moving
             # or the entry matching no picked pair fails the job, and other knobs stay SILENT.
             saved_nb = B.KNOWN_NON_BINDING_KNOBS
@@ -505,11 +495,6 @@ def test_smoke_verdicts():
                       "an entry for one knob does not excuse another knob")
             finally:
                 B.KNOWN_NON_BINDING_KNOBS = saved_nb
-            check(B._non_binding("muse-spark-open-816b-a42b-gb200-agentx-rack", "max_num_seqs",
-                                 {"tp": 8, "num_instances": 8, "concurrency": 128}) is not None
-                  and B._non_binding("muse-spark-open-816b-a42b-gb200-agentx-rack", "max_num_seqs",
-                                     {"tp": 8, "num_instances": 8, "concurrency": 512}) is None,
-                  "the committed entry covers the 128-lane pair and not the 512-lane pair, where the cap binds")
             run_blis.run_one = fake(lambda c: _rec(c, 0, rc=1, error="field x not found"))
             r = B.smoke("r", FIXTURE_BLIS, "cat", "reg", root=root)
             check(sum(f.startswith("LOUD") for f in r["failures"]) == 3,

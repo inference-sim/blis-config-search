@@ -986,7 +986,7 @@ class BlockSizeIsModelAndPartAware(unittest.TestCase):
 
 class WorkloadShapeIsPassedExplicitly(unittest.TestCase):
     """`--workload <preset>` is never read under --concurrency (cmd/root.go takes the concurrency
-    branch before the preset loader; v0.22.0 refuses it beside the shape flags), so the preset's
+    branch before the preset loader; v0.22.0 refuses it under --concurrency), so the preset's
     shape must reach BLIS as explicit flags or every run is priced on the 512/512 defaults while
     claiming the preset."""
 

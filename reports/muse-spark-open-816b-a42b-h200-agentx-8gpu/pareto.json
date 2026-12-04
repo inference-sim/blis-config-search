@@ -34,12 +34,12 @@
   "finalists": [
     {
       "at_c_use": {
-        "interactivity": 39.663,
-        "itl_p99_ms": 112.684,
-        "tok_per_s_per_user": 8.9,
-        "tokens_per_sec": 337.9,
-        "tokens_per_sec_per_gpu": 42.24,
-        "total_tokens_per_sec_per_gpu": 4784.978
+        "interactivity": 39.811,
+        "itl_p99_ms": 117.79,
+        "tok_per_s_per_user": 8.5,
+        "tokens_per_sec": 334.9,
+        "tokens_per_sec_per_gpu": 41.86,
+        "total_tokens_per_sec_per_gpu": 4770.727
       },
       "c_star": 16,
       "c_use": 16,
@@ -66,31 +66,31 @@
           "preemption_count": 0,
           "tok_per_s_per_user": 26.1,
           "tokens_per_sec": 239.3,
-          "ttft_p99_ms": 5079.4
+          "ttft_p99_ms": 5079.9
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 112.684,
+          "itl_p99_ms": 117.79,
           "preemption_count": 0,
-          "tok_per_s_per_user": 8.9,
-          "tokens_per_sec": 337.9,
-          "ttft_p99_ms": 16383.3
+          "tok_per_s_per_user": 8.5,
+          "tokens_per_sec": 334.9,
+          "ttft_p99_ms": 16453.5
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 662.937,
+          "itl_p99_ms": 662.943,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 71.0,
-          "ttft_p99_ms": 67859.3
+          "ttft_p99_ms": 67859.8
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 648.05,
+          "itl_p99_ms": 648.053,
           "preemption_count": 1,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 99.9,
-          "ttft_p99_ms": 291137.8
+          "ttft_p99_ms": 291140.8
         }
       ],
       "gpus": 8,
@@ -100,12 +100,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 40.65,
-        "itl_p99_ms": 107.023,
-        "tok_per_s_per_user": 9.3,
-        "tokens_per_sec": 335.9,
-        "tokens_per_sec_per_gpu": 41.99,
-        "total_tokens_per_sec_per_gpu": 4758.257
+        "interactivity": 40.119,
+        "itl_p99_ms": 128.598,
+        "tok_per_s_per_user": 7.8,
+        "tokens_per_sec": 336.2,
+        "tokens_per_sec_per_gpu": 42.03,
+        "total_tokens_per_sec_per_gpu": 4716.049
       },
       "c_star": 16,
       "c_use": 16,
@@ -114,7 +114,7 @@
         "dp": 1,
         "enable_expert_parallel": true,
         "max_model_len": 262144,
-        "max_num_batched_tokens": 4096,
+        "max_num_batched_tokens": 2048,
         "max_num_seqs": 16,
         "num_instances": 1,
         "tp": 8
@@ -122,58 +122,58 @@
       "curve": [
         {
           "concurrency": 4,
-          "itl_p99_ms": 26.998,
+          "itl_p99_ms": 26.848,
           "preemption_count": 0,
-          "tok_per_s_per_user": 37.0,
-          "tokens_per_sec": 121.5,
-          "ttft_p99_ms": 5508.4
+          "tok_per_s_per_user": 37.2,
+          "tokens_per_sec": 121.0,
+          "ttft_p99_ms": 5838.7
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 35.908,
+          "itl_p99_ms": 38.642,
           "preemption_count": 0,
-          "tok_per_s_per_user": 27.8,
-          "tokens_per_sec": 237.9,
-          "ttft_p99_ms": 5715.9
+          "tok_per_s_per_user": 25.9,
+          "tokens_per_sec": 236.1,
+          "ttft_p99_ms": 6297.6
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 107.023,
+          "itl_p99_ms": 128.598,
           "preemption_count": 0,
-          "tok_per_s_per_user": 9.3,
-          "tokens_per_sec": 335.9,
-          "ttft_p99_ms": 30667.1
+          "tok_per_s_per_user": 7.8,
+          "tokens_per_sec": 336.2,
+          "ttft_p99_ms": 31425.8
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 342.44,
+          "itl_p99_ms": 200.325,
           "preemption_count": 0,
-          "tok_per_s_per_user": 2.9,
-          "tokens_per_sec": 76.7,
-          "ttft_p99_ms": 267012.4
+          "tok_per_s_per_user": 5.0,
+          "tokens_per_sec": 74.1,
+          "ttft_p99_ms": 271710.3
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 308.492,
+          "itl_p99_ms": 189.996,
           "preemption_count": 0,
-          "tok_per_s_per_user": 3.2,
-          "tokens_per_sec": 122.5,
-          "ttft_p99_ms": 667126.3
+          "tok_per_s_per_user": 5.3,
+          "tokens_per_sec": 117.2,
+          "ttft_p99_ms": 706505.9
         }
       ],
       "gpus": 8,
       "label": "1x TP8 + EP",
       "sweep": "batch-caps",
-      "variant": "max seqs 16 \u00b7 batch tokens 4,096"
+      "variant": "max seqs 16"
     },
     {
       "at_c_use": {
-        "interactivity": 29.581,
-        "itl_p99_ms": 104.583,
-        "tok_per_s_per_user": 9.6,
-        "tokens_per_sec": 635.5,
-        "tokens_per_sec_per_gpu": 79.43,
-        "total_tokens_per_sec_per_gpu": 7369.519
+        "interactivity": 29.735,
+        "itl_p99_ms": 113.599,
+        "tok_per_s_per_user": 8.8,
+        "tokens_per_sec": 635.9,
+        "tokens_per_sec_per_gpu": 79.49,
+        "total_tokens_per_sec_per_gpu": 7382.34
       },
       "c_star": 32,
       "c_use": 32,
@@ -194,39 +194,39 @@
           "preemption_count": 0,
           "tok_per_s_per_user": 38.7,
           "tokens_per_sec": 128.7,
-          "ttft_p99_ms": 5118.8
+          "ttft_p99_ms": 4800.9
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 38.603,
+          "itl_p99_ms": 37.876,
           "preemption_count": 0,
-          "tok_per_s_per_user": 25.9,
+          "tok_per_s_per_user": 26.4,
           "tokens_per_sec": 252.3,
           "ttft_p99_ms": 4430.5
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 58.134,
+          "itl_p99_ms": 54.672,
           "preemption_count": 0,
-          "tok_per_s_per_user": 17.2,
+          "tok_per_s_per_user": 18.3,
           "tokens_per_sec": 376.2,
-          "ttft_p99_ms": 7615.1
+          "ttft_p99_ms": 6959.8
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 104.583,
+          "itl_p99_ms": 113.599,
           "preemption_count": 0,
-          "tok_per_s_per_user": 9.6,
-          "tokens_per_sec": 635.5,
-          "ttft_p99_ms": 10235.9
+          "tok_per_s_per_user": 8.8,
+          "tokens_per_sec": 635.9,
+          "ttft_p99_ms": 10682.1
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 659.473,
+          "itl_p99_ms": 659.489,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 102.4,
-          "ttft_p99_ms": 264773.5
+          "ttft_p99_ms": 264776.6
         }
       ],
       "gpus": 8,
@@ -236,12 +236,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 39.663,
-        "itl_p99_ms": 112.684,
-        "tok_per_s_per_user": 8.9,
-        "tokens_per_sec": 337.9,
-        "tokens_per_sec_per_gpu": 42.24,
-        "total_tokens_per_sec_per_gpu": 4784.978
+        "interactivity": 39.811,
+        "itl_p99_ms": 117.79,
+        "tok_per_s_per_user": 8.5,
+        "tokens_per_sec": 334.9,
+        "tokens_per_sec_per_gpu": 41.86,
+        "total_tokens_per_sec_per_gpu": 4770.727
       },
       "c_star": 16,
       "c_use": 16,
@@ -269,31 +269,31 @@
           "preemption_count": 0,
           "tok_per_s_per_user": 26.1,
           "tokens_per_sec": 239.3,
-          "ttft_p99_ms": 5079.4
+          "ttft_p99_ms": 5079.9
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 112.684,
+          "itl_p99_ms": 117.79,
           "preemption_count": 0,
-          "tok_per_s_per_user": 8.9,
-          "tokens_per_sec": 337.9,
-          "ttft_p99_ms": 16383.3
+          "tok_per_s_per_user": 8.5,
+          "tokens_per_sec": 334.9,
+          "ttft_p99_ms": 16453.5
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 662.937,
+          "itl_p99_ms": 662.943,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 71.0,
-          "ttft_p99_ms": 67859.3
+          "ttft_p99_ms": 67859.8
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 648.05,
+          "itl_p99_ms": 648.053,
           "preemption_count": 1,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 99.9,
-          "ttft_p99_ms": 291137.8
+          "ttft_p99_ms": 291140.8
         }
       ],
       "gpus": 8,
@@ -303,12 +303,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 39.663,
-        "itl_p99_ms": 112.684,
-        "tok_per_s_per_user": 8.9,
-        "tokens_per_sec": 337.9,
-        "tokens_per_sec_per_gpu": 42.24,
-        "total_tokens_per_sec_per_gpu": 4784.978
+        "interactivity": 39.811,
+        "itl_p99_ms": 117.79,
+        "tok_per_s_per_user": 8.5,
+        "tokens_per_sec": 334.9,
+        "tokens_per_sec_per_gpu": 41.86,
+        "total_tokens_per_sec_per_gpu": 4770.727
       },
       "c_star": 16,
       "c_use": 16,
@@ -336,31 +336,31 @@
           "preemption_count": 0,
           "tok_per_s_per_user": 26.1,
           "tokens_per_sec": 239.3,
-          "ttft_p99_ms": 5079.4
+          "ttft_p99_ms": 5079.9
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 112.684,
+          "itl_p99_ms": 117.79,
           "preemption_count": 0,
-          "tok_per_s_per_user": 8.9,
-          "tokens_per_sec": 337.9,
-          "ttft_p99_ms": 16383.3
+          "tok_per_s_per_user": 8.5,
+          "tokens_per_sec": 334.9,
+          "ttft_p99_ms": 16453.5
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 662.937,
+          "itl_p99_ms": 662.943,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 71.0,
-          "ttft_p99_ms": 67859.3
+          "ttft_p99_ms": 67859.8
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 648.05,
+          "itl_p99_ms": 648.053,
           "preemption_count": 1,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 99.9,
-          "ttft_p99_ms": 291137.8
+          "ttft_p99_ms": 291140.8
         }
       ],
       "gpus": 8,
@@ -370,12 +370,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 39.663,
-        "itl_p99_ms": 112.684,
-        "tok_per_s_per_user": 8.9,
-        "tokens_per_sec": 337.9,
-        "tokens_per_sec_per_gpu": 42.24,
-        "total_tokens_per_sec_per_gpu": 4784.978
+        "interactivity": 39.811,
+        "itl_p99_ms": 117.79,
+        "tok_per_s_per_user": 8.5,
+        "tokens_per_sec": 334.9,
+        "tokens_per_sec_per_gpu": 41.86,
+        "total_tokens_per_sec_per_gpu": 4770.727
       },
       "c_star": 16,
       "c_use": 16,
@@ -402,31 +402,31 @@
           "preemption_count": 0,
           "tok_per_s_per_user": 26.1,
           "tokens_per_sec": 239.3,
-          "ttft_p99_ms": 5079.4
+          "ttft_p99_ms": 5079.9
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 112.684,
+          "itl_p99_ms": 117.79,
           "preemption_count": 0,
-          "tok_per_s_per_user": 8.9,
-          "tokens_per_sec": 337.9,
-          "ttft_p99_ms": 16383.3
+          "tok_per_s_per_user": 8.5,
+          "tokens_per_sec": 334.9,
+          "ttft_p99_ms": 16453.5
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 662.937,
+          "itl_p99_ms": 662.943,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 71.0,
-          "ttft_p99_ms": 67859.3
+          "ttft_p99_ms": 67859.8
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 648.05,
+          "itl_p99_ms": 648.053,
           "preemption_count": 1,
           "tok_per_s_per_user": 1.5,
           "tokens_per_sec": 99.9,
-          "ttft_p99_ms": 291137.8
+          "ttft_p99_ms": 291140.8
         }
       ],
       "gpus": 8,
@@ -458,11 +458,11 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 29.581,
+            "interactivity": 29.735,
             "label": "1x TP8 + EP",
             "status": "front",
             "sweep": "kv-capacity",
-            "throughput_per_gpu": 7369.519,
+            "throughput_per_gpu": 7382.34,
             "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
           },
           {
@@ -472,18 +472,18 @@
               "concurrency": 16,
               "dp": 1,
               "enable_expert_parallel": true,
-              "gpu_memory_utilization": 0.85,
+              "gpu_memory_utilization": 0.95,
               "max_model_len": 262144,
               "num_instances": 1,
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 47.468,
+            "interactivity": 47.507,
             "label": "1x TP8 + EP",
             "status": "front",
             "sweep": "kv-capacity",
-            "throughput_per_gpu": 5269.837,
-            "variant": "KV dtype fp8"
+            "throughput_per_gpu": 5270.866,
+            "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
           },
           {
             "concurrency": 8,
@@ -498,7 +498,7 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 61.044,
+            "interactivity": 61.121,
             "label": "1x TP8 + EP",
             "status": "front",
             "sweep": "kv-capacity",
@@ -518,7 +518,7 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 61.044,
+            "interactivity": 61.121,
             "label": "1x TP8 + EP",
             "status": "front",
             "sweep": "kv-capacity",
@@ -538,11 +538,11 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 71.583,
+            "interactivity": 71.517,
             "label": "1x TP8 + EP",
             "status": "front",
             "sweep": "kv-capacity",
-            "throughput_per_gpu": 1831.933,
+            "throughput_per_gpu": 1832.007,
             "variant": "KV dtype fp8"
           },
           {
@@ -558,11 +558,11 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 71.583,
+            "interactivity": 71.517,
             "label": "1x TP8 + EP",
             "status": "front",
             "sweep": "kv-capacity",
-            "throughput_per_gpu": 1831.933,
+            "throughput_per_gpu": 1832.007,
             "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
           }
         ],
@@ -591,11 +591,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "topology-pp",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": ""
             },
             {
@@ -661,11 +661,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 40.65,
+              "interactivity": 40.401,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "batch-caps",
-              "throughput_per_gpu": 4758.257,
+              "throughput_per_gpu": 4754.245,
               "variant": "max seqs 16 \u00b7 batch tokens 4,096"
             },
             {
@@ -721,7 +721,7 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 57.544,
+              "interactivity": 57.545,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "batch-caps",
@@ -795,11 +795,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 29.581,
+              "interactivity": 29.735,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "kv-capacity",
-              "throughput_per_gpu": 7369.519,
+              "throughput_per_gpu": 7382.34,
               "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
             },
             {
@@ -809,18 +809,18 @@
                 "concurrency": 16,
                 "dp": 1,
                 "enable_expert_parallel": true,
-                "gpu_memory_utilization": 0.85,
+                "gpu_memory_utilization": 0.95,
                 "max_model_len": 262144,
                 "num_instances": 1,
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 47.468,
+              "interactivity": 47.507,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "kv-capacity",
-              "throughput_per_gpu": 5269.837,
-              "variant": "KV dtype fp8"
+              "throughput_per_gpu": 5270.866,
+              "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
             },
             {
               "concurrency": 8,
@@ -835,7 +835,7 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 61.044,
+              "interactivity": 61.121,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "kv-capacity",
@@ -855,7 +855,7 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 61.044,
+              "interactivity": 61.121,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "kv-capacity",
@@ -875,11 +875,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 71.583,
+              "interactivity": 71.517,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "kv-capacity",
-              "throughput_per_gpu": 1831.933,
+              "throughput_per_gpu": 1832.007,
               "variant": "KV dtype fp8"
             },
             {
@@ -895,11 +895,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 71.583,
+              "interactivity": 71.517,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "kv-capacity",
-              "throughput_per_gpu": 1831.933,
+              "throughput_per_gpu": 1832.007,
               "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
             }
           ],
@@ -928,11 +928,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "moe-collective",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": ""
             },
             {
@@ -947,11 +947,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "moe-collective",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": "all-to-all deepep_low_latency"
             },
             {
@@ -966,11 +966,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "moe-collective",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": "all-to-all deepep_v2"
             },
             {
@@ -985,11 +985,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "moe-collective",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": "all-to-all pplx"
             },
             {
@@ -1170,11 +1170,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "prefill-chunking",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": "prefill chunk 8,192"
             },
             {
@@ -1212,7 +1212,7 @@
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "prefill-chunking",
-              "throughput_per_gpu": 1776.802,
+              "throughput_per_gpu": 1776.799,
               "variant": ""
             },
             {
@@ -1259,11 +1259,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 39.663,
+              "interactivity": 39.811,
               "label": "1x TP8 + EP",
               "status": "front",
               "sweep": "cudagraph",
-              "throughput_per_gpu": 4784.978,
+              "throughput_per_gpu": 4770.727,
               "variant": "graph capture full+piecewise"
             },
             {
@@ -1397,7 +1397,7 @@
   "winner": {
     "chosen": "1x TP8 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8)",
     "label": "1x TP8 + EP",
-    "reason": "1x TP8 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8) in sweep 'kv-capacity' gives the most tok/s/accelerator (79.43 tok/s/accelerator, 635.5 tok/s fleet) while holding the scenario's SLOs, at concurrency 32.",
+    "reason": "1x TP8 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8) in sweep 'kv-capacity' gives the most tok/s/accelerator (79.49 tok/s/accelerator, 635.9 tok/s fleet) while holding the scenario's SLOs, at concurrency 32.",
     "sweep": "kv-capacity",
     "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
   }

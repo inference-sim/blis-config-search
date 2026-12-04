@@ -37,13 +37,13 @@
   "model": "muse-spark-open-816b-a42b-nvfp4",
   "objective": "max output tok/s per accelerator subject to the scenario's SLOs",
   "pinned_stack": {
-    "blis": "v0.20.0",
+    "blis": "v0.21.0",
     "data": "embedded",
     "engine_version": "0.34.0+0fda86a35419",
     "kernel": "unpinned",
     "resolved": {
       "blis": {
-        "sha256": "bca91f10d5b41c5396e33ac3c2733a42ca87316ddbc8fc75e28172c974080e66",
+        "sha256": "85c07c03b65b490bccfb0644371c7e837a7d4000754280806a19a6786bf02bb3",
         "version": "unknown"
       }
     },

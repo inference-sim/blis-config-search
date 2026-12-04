@@ -55,6 +55,7 @@ knobs:
   scenario:routing.*:
     sweep: "scenario.routing (a Pin passed through whole -- a profile set or an inline value)"
     covers:
+      - scenario:routing.estimate
       - scenario:routing.fallback_category
       - scenario:routing.profiles
       - scenario:routing.value.expert_imbalance
@@ -181,6 +182,8 @@ knobs:
     reason: "the document's kind"
   deployment:name:
     reason: "the document's identity, derived from the arm"
+  deployment:pools[].instances:
+    sweep: "sweeps[].num-instances (passed as --num-instances until the option leaves the command line)"
   deployment:pools[].role:
     sweep: "sweeps[].prefill-instances, sweeps[].decode-instances"
   deployment:pools[].nodes:
@@ -246,6 +249,16 @@ knobs:
     sweep: "sweeps[].router.epp_flags"
   deployment:router.manifests[]:
     sweep: "sweeps[].router.manifests"
+  deployment:router.environment.*:
+    reason: "the gateway latency, metrics scrape jitter and KV-event delay take the simulator's defaults; no spec key varies them yet"
+    covers:
+      - deployment:router.environment.gateway_latency_us
+      - deployment:router.environment.kv_event_delay_us
+      - deployment:router.environment.scrape_jitter_us
+  deployment:control_loops:
+    reason: "the autoscaler, node pools, instance lifecycle and preemption are a dynamic cluster's control loops; a search prices a fixed deployment"
+  deployment:adapters:
+    reason: "LoRA adapters are not searched; every run serves the base model alone"
 
 # The M3.1 capabilities of inference-sim, each pointing at the knob rows that carry it.
 capabilities:

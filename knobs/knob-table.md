@@ -9,6 +9,8 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 
 | coverage entry | properties | sweep key | reason / issue |
 |---|---|---|---|
+| `deployment:adapters` | 1 |  | LoRA adapters are not searched; every run serves the base model alone |
+| `deployment:control_loops` | 1 |  | the autoscaler, node pools, instance lifecycle and preemption are a dynamic cluster's control loops; a search prices a fixed deployment |
 | `deployment:kind` | 1 |  | the document's kind |
 | `deployment:name` | 1 |  | the document's identity, derived from the arm |
 | `deployment:offload.*` | 4 |  | the connector, its spec and the prefetch depth take the simulator's defaults; connector_options is opened by the engine, its p2p secondary tier exposed as sweeps[].offload.p2p |
@@ -17,6 +19,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `deployment:offload.tiers[].tier` | 1 | `sweeps[].offload.tiers[].tier (the CPU tier is implied by cpu_bytes)` |  |
 | `deployment:pd_transfer.connector` | 1 | `sweeps[].pd_transfer.connector` |  |
 | `deployment:pools[].engine` | 1 | `sweeps[].engine.<setting> (the engine rows)` |  |
+| `deployment:pools[].instances` | 1 | `sweeps[].num-instances (passed as --num-instances until the option leaves the command line)` |  |
 | `deployment:pools[].labels` | 1 |  | router selectors are derived from the pool's role |
 | `deployment:pools[].nodes` | 1 | `sweeps[].num-instances (nodes follow the layout)` |  |
 | `deployment:pools[].offload.*` | 4 |  | the connector, its spec and the prefetch depth take the simulator's defaults; connector_options' p2p secondary tier (sweeps[].offload.p2p) is refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector) |
@@ -34,6 +37,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `deployment:pools[].pd_transfer.connector` | 1 |  | derived from the pool: a pool with a CPU tier runs NIXL as a MultiConnector, any other pool the deployment's connector |
 | `deployment:pools[].role` | 1 | `sweeps[].prefill-instances, sweeps[].decode-instances` |  |
 | `deployment:router.endpoint_picker_config` | 1 | `sweeps[].router.endpoint_picker_config` |  |
+| `deployment:router.environment.*` | 3 |  | the gateway latency, metrics scrape jitter and KV-event delay take the simulator's defaults; no spec key varies them yet |
 | `deployment:router.epp_flags[]` | 1 | `sweeps[].router.epp_flags` |  |
 | `deployment:router.manifests[]` | 1 | `sweeps[].router.manifests` |  |
 | `scenario:acceptance.*` | 9 | `scenario.acceptance (a Pin passed through whole -- a profile set or an inline value)` |  |
@@ -53,7 +57,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `scenario:kind` | 1 |  | the document's kind |
 | `scenario:model` | 1 |  | one model per experiment (experiments/README.md); a second model is a second experiment |
 | `scenario:name` | 1 |  | the document's identity, derived from the experiment name |
-| `scenario:routing.*` | 5 | `scenario.routing (a Pin passed through whole -- a profile set or an inline value)` |  |
+| `scenario:routing.*` | 6 | `scenario.routing (a Pin passed through whole -- a profile set or an inline value)` |  |
 | `scenario:workload.*` | 113 |  | one workload per experiment (experiments/README.md); the replay's constants come from scenario.replay and the workload descriptor |
 
 ## Engine settings: vllm 0.34.0+0fda86a35419
@@ -61,16 +65,16 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | source | status | sweepable | settings |
 |---|---|---|---|
 | config | inert_unproven | no | 117 |
-| config | modelled | yes | 53 |
-| config | not_modelled | no | 421 |
+| config | modelled | yes | 58 |
+| config | not_modelled | no | 416 |
 | config | proven_inert | no | 2 |
 | env | inert_unproven | no | 3 |
-| env | modelled | no | 4 |
+| env | modelled | no | 5 |
 | env | modelled | yes | 1 |
-| env | not_modelled | no | 511 |
+| env | not_modelled | no | 510 |
 | env | proven_inert | no | 11 |
 
-Sweepable: `engine.api_server_count`, `engine.async_scheduling`, `engine.block_size`, `engine.cache_dtype`, `engine.compilation_config.cudagraph_capture_sizes`, `engine.compilation_config.max_cudagraph_capture_size`, `engine.cpu_offload_gb`, `engine.cudagraph_capture_sizes`, `engine.cudagraph_mode`, `engine.data_parallel_external_lb`, `engine.data_parallel_hybrid_lb`, `engine.data_parallel_multi_port_external_lb`, `engine.data_parallel_size`, `engine.data_parallel_size_local`, `engine.decoder_replay_cudagraph_capture_sizes`, `engine.disable_custom_all_reduce`, `engine.disable_hybrid_kv_cache_manager`, `engine.dp_sync_interval`, `engine.enable_chunked_prefill`, `engine.enable_expert_parallel`, `engine.enable_prefix_caching`, `engine.enable_scale_out`, `engine.frontend`, `engine.gpu_memory_utilization`, `engine.indexer_kv_dtype`, `engine.kv_cache_memory_bytes`, `engine.kv_events.enable_kv_cache_events`, `engine.kv_transfer_config.kv_connector`, `engine.kv_transfer_config.kv_role`, `engine.language_model_only`, `engine.long_prefill_token_threshold`, `engine.long_prefill_token_threshold_adaptive`, `engine.max_cpu_loras`, `engine.max_cudagraph_capture_size`, `engine.max_loras`, `engine.max_model_len`, `engine.max_num_active_seqs`, `engine.max_num_batched_tokens`, `engine.max_num_scheduled_tokens`, `engine.max_num_seqs`, `engine.pipeline_parallel_size`, `engine.prefill_schedule_interval`, `engine.quantization`, `engine.scheduling_policy`, `engine.speculative.draft_model`, `engine.speculative.draft_sample_method`, `engine.speculative.enable_adaptive_verification`, `engine.speculative.method`, `engine.speculative.num_spec_tokens`, `engine.speculative.rejection_sample_method`, `engine.speculative.synthetic_acceptance_length`, `engine.swa_bounded_replay`, `engine.tensor_parallel_size`, `engine.watermark`.
+Sweepable: `engine.api_server_count`, `engine.async_scheduling`, `engine.block_size`, `engine.cache_dtype`, `engine.compilation_config.cudagraph_capture_sizes`, `engine.compilation_config.max_cudagraph_capture_size`, `engine.cp_kv_cache_interleave_size`, `engine.cpu_offload_gb`, `engine.cudagraph_capture_sizes`, `engine.cudagraph_mode`, `engine.data_parallel_external_lb`, `engine.data_parallel_hybrid_lb`, `engine.data_parallel_multi_port_external_lb`, `engine.data_parallel_size`, `engine.data_parallel_size_local`, `engine.dcp_comm_backend`, `engine.dcp_kv_cache_interleave_size`, `engine.dcp_q_replicate`, `engine.decode_context_parallel_size`, `engine.decoder_replay_cudagraph_capture_sizes`, `engine.disable_custom_all_reduce`, `engine.disable_hybrid_kv_cache_manager`, `engine.dp_sync_interval`, `engine.enable_chunked_prefill`, `engine.enable_expert_parallel`, `engine.enable_prefix_caching`, `engine.enable_scale_out`, `engine.frontend`, `engine.gpu_memory_utilization`, `engine.indexer_kv_dtype`, `engine.kv_cache_memory_bytes`, `engine.kv_events.enable_kv_cache_events`, `engine.kv_transfer_config.kv_connector`, `engine.kv_transfer_config.kv_role`, `engine.language_model_only`, `engine.long_prefill_token_threshold`, `engine.long_prefill_token_threshold_adaptive`, `engine.max_cpu_loras`, `engine.max_cudagraph_capture_size`, `engine.max_loras`, `engine.max_model_len`, `engine.max_num_active_seqs`, `engine.max_num_batched_tokens`, `engine.max_num_scheduled_tokens`, `engine.max_num_seqs`, `engine.pipeline_parallel_size`, `engine.prefill_schedule_interval`, `engine.quantization`, `engine.scheduling_policy`, `engine.speculative.draft_model`, `engine.speculative.draft_sample_method`, `engine.speculative.enable_adaptive_verification`, `engine.speculative.method`, `engine.speculative.num_spec_tokens`, `engine.speculative.rejection_sample_method`, `engine.speculative.synthetic_acceptance_length`, `engine.swa_bounded_replay`, `engine.tensor_parallel_size`, `engine.watermark`.
 
 The other settings, with their status and issue, are in the full table (`knob_table.py --json FILE`).
 

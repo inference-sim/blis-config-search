@@ -1,0 +1,4092 @@
+{
+  "dropped": [
+    {
+      "count": 1,
+      "gpus": 4,
+      "reason": "uses 4 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 8,
+      "reason": "uses 8 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 12,
+      "reason": "uses 12 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 1,
+      "gpus": 16,
+      "reason": "uses 16 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 24,
+      "reason": "uses 24 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 3,
+      "gpus": 36,
+      "reason": "uses 36 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 48,
+      "reason": "uses 48 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 108,
+      "reason": "uses 108 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 144,
+      "reason": "uses 144 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 3,
+      "gpus": 216,
+      "reason": "uses 216 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 1,
+      "gpus": 324,
+      "reason": "uses 324 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 1,
+      "gpus": 432,
+      "reason": "uses 432 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 1,
+      "gpus": 648,
+      "reason": "uses 648 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 24,
+      "reason": "uses 24 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 216,
+      "reason": "uses 216 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 40,
+      "reason": "uses 40 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 8,
+      "gpus": 48,
+      "reason": "uses 48 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 12,
+      "gpus": 56,
+      "reason": "uses 56 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 16,
+      "gpus": 64,
+      "reason": "uses 64 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 16,
+      "gpus": 80,
+      "reason": "uses 80 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 12,
+      "gpus": 88,
+      "reason": "uses 88 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 8,
+      "gpus": 96,
+      "reason": "uses 96 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 104,
+      "reason": "uses 104 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 1,
+      "gpus": 40,
+      "reason": "uses 40 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 48,
+      "reason": "uses 48 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 3,
+      "gpus": 56,
+      "reason": "uses 56 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 64,
+      "reason": "uses 64 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 80,
+      "reason": "uses 80 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 3,
+      "gpus": 88,
+      "reason": "uses 88 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 96,
+      "reason": "uses 96 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 1,
+      "gpus": 104,
+      "reason": "uses 104 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 40,
+      "reason": "uses 40 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 56,
+      "reason": "uses 56 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 88,
+      "reason": "uses 88 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 104,
+      "reason": "uses 104 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 40,
+      "reason": "uses 40 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 56,
+      "reason": "uses 56 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 88,
+      "reason": "uses 88 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 2,
+      "gpus": 104,
+      "reason": "uses 104 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 56,
+      "reason": "uses 56 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 4,
+      "gpus": 88,
+      "reason": "uses 88 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 3,
+      "gpus": 24,
+      "reason": "uses 24 GPUs, not the scenario's 72"
+    },
+    {
+      "count": 3,
+      "gpus": 216,
+      "reason": "uses 216 GPUs, not the scenario's 72"
+    }
+  ],
+  "finalists": [
+    {
+      "at_c_use": {
+        "interactivity": 51.622,
+        "itl_p99_ms": 93.8,
+        "tok_per_s_per_user": 10.7,
+        "tokens_per_sec": 6202.0,
+        "tokens_per_sec_per_gpu": 86.14,
+        "total_tokens_per_sec_per_gpu": 8728.415
+      },
+      "c_star": 256,
+      "c_use": 256,
+      "config": {
+        "concurrency": 256,
+        "dp": 1,
+        "enable_expert_parallel": true,
+        "max_model_len": 262144,
+        "num_instances": 9,
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 16.884,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 59.2,
+          "tokens_per_sec": 1868.9,
+          "ttft_p99_ms": 2339.9
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 27.059,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 37.0,
+          "tokens_per_sec": 3727.9,
+          "ttft_p99_ms": 3934.5
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 93.8,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 10.7,
+          "tokens_per_sec": 6202.0,
+          "ttft_p99_ms": 7927.7
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 427.783,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 2.3,
+          "tokens_per_sec": 3459.5,
+          "ttft_p99_ms": 22605.1
+        }
+      ],
+      "gpus": 72,
+      "label": "9x TP8 + EP",
+      "sweep": "colocated",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 52.804,
+        "itl_p99_ms": 95.119,
+        "tok_per_s_per_user": 10.5,
+        "tokens_per_sec": 6395.6,
+        "tokens_per_sec_per_gpu": 88.83,
+        "total_tokens_per_sec_per_gpu": 9004.824
+      },
+      "c_star": 256,
+      "c_use": 256,
+      "config": {
+        "concurrency": 256,
+        "dp": 1,
+        "enable_expert_parallel": true,
+        "long_prefill_token_threshold": 2048,
+        "max_model_len": 262144,
+        "max_num_batched_tokens": 8192,
+        "num_instances": 9,
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 20.532,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 48.7,
+          "tokens_per_sec": 1872.4,
+          "ttft_p99_ms": 2928.5
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 31.809,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 31.4,
+          "tokens_per_sec": 3715.2,
+          "ttft_p99_ms": 3670.1
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 95.119,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 10.5,
+          "tokens_per_sec": 6395.6,
+          "ttft_p99_ms": 9157.5
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 232.267,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 4.3,
+          "tokens_per_sec": 3697.7,
+          "ttft_p99_ms": 33117.4
+        }
+      ],
+      "gpus": 72,
+      "label": "9x TP8 + EP",
+      "sweep": "colocated-tuned",
+      "variant": "prefill chunk 2,048"
+    },
+    {
+      "at_c_use": {
+        "interactivity": 66.114,
+        "itl_p99_ms": 19.567,
+        "tok_per_s_per_user": 51.1,
+        "tokens_per_sec": 3445.6,
+        "tokens_per_sec_per_gpu": 47.86,
+        "total_tokens_per_sec_per_gpu": 4720.989
+      },
+      "c_star": 128,
+      "c_use": 128,
+      "config": {
+        "concurrency": 128,
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 4,
+        "decode_tp": 8,
+        "max_model_len": 262144,
+        "num_instances": 9,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 5,
+        "prefill_tp": 8,
+        "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 15.715,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 63.6,
+          "tokens_per_sec": 1822.5,
+          "ttft_p99_ms": 3448.3
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 20.847,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 48.0,
+          "tokens_per_sec": 3410.3,
+          "ttft_p99_ms": 15714.6
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 22.579,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 44.3,
+          "tokens_per_sec": 2347.0,
+          "ttft_p99_ms": 138524.0
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 18.419,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 54.3,
+          "tokens_per_sec": 2318.3,
+          "ttft_p99_ms": 283600.8
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 15.737,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 63.5,
+          "tokens_per_sec": 1825.5,
+          "ttft_p99_ms": 5374.6
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 19.567,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 51.1,
+          "tokens_per_sec": 3445.6,
+          "ttft_p99_ms": 11708.4
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 19.549,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 51.2,
+          "tokens_per_sec": 2335.8,
+          "ttft_p99_ms": 143519.8
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 17.621,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 56.7,
+          "tokens_per_sec": 2355.1,
+          "ttft_p99_ms": 308171.0
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 16.668,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 60.0,
+          "tokens_per_sec": 1818.0,
+          "ttft_p99_ms": 3694.0
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 18.926,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 52.8,
+          "tokens_per_sec": 3436.5,
+          "ttft_p99_ms": 13001.9
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 20.334,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 49.2,
+          "tokens_per_sec": 2325.2,
+          "ttft_p99_ms": 142763.0
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 18.911,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 52.9,
+          "tokens_per_sec": 2346.1,
+          "ttft_p99_ms": 286891.4
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 16.791,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 59.6,
+          "tokens_per_sec": 1818.3,
+          "ttft_p99_ms": 3851.6
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 21.515,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 46.5,
+          "tokens_per_sec": 3422.6,
+          "ttft_p99_ms": 10169.5
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 23.768,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 42.1,
+          "tokens_per_sec": 2498.4,
+          "ttft_p99_ms": 154611.8
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 19.44,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 51.4,
+          "tokens_per_sec": 2398.6,
+          "ttft_p99_ms": 307792.0
+        }
+      ],
+      "gpus": 72,
+      "label": "5P/4D TP8 + EP",
+      "sweep": "pd-ratio",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 66.159,
+        "itl_p99_ms": 19.767,
+        "tok_per_s_per_user": 50.6,
+        "tokens_per_sec": 3452.9,
+        "tokens_per_sec_per_gpu": 47.96,
+        "total_tokens_per_sec_per_gpu": 4715.981
+      },
+      "c_star": 128,
+      "c_use": 128,
+      "config": {
+        "concurrency": 128,
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 4,
+        "decode_tp": 8,
+        "max_model_len": 262144,
+        "num_instances": 9,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 5,
+        "prefill_tp": 8,
+        "router_config": "routing/pd-always.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 15.701,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 63.7,
+          "tokens_per_sec": 1824.4,
+          "ttft_p99_ms": 3668.6
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 19.767,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 50.6,
+          "tokens_per_sec": 3452.9,
+          "ttft_p99_ms": 13120.0
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 21.332,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 46.9,
+          "tokens_per_sec": 2342.2,
+          "ttft_p99_ms": 136292.8
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 17.002,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 58.8,
+          "tokens_per_sec": 2304.4,
+          "ttft_p99_ms": 301464.1
+        }
+      ],
+      "gpus": 72,
+      "label": "5P/4D TP8 + EP",
+      "sweep": "pd-always",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 49.733,
+        "itl_p99_ms": 23.442,
+        "tok_per_s_per_user": 42.7,
+        "tokens_per_sec": 3130.6,
+        "tokens_per_sec_per_gpu": 43.48,
+        "total_tokens_per_sec_per_gpu": 4332.175
+      },
+      "c_star": 128,
+      "c_use": 128,
+      "config": {
+        "concurrency": 128,
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 2,
+        "decode_tp": 16,
+        "max_model_len": 262144,
+        "num_instances": 7,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 5,
+        "prefill_tp": 8,
+        "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 19.165,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 52.2,
+          "tokens_per_sec": 1672.3,
+          "ttft_p99_ms": 5436.1
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 23.442,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 42.7,
+          "tokens_per_sec": 3130.6,
+          "ttft_p99_ms": 8959.5
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 23.752,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 42.1,
+          "tokens_per_sec": 3175.8,
+          "ttft_p99_ms": 128919.0
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 21.289,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 47.0,
+          "tokens_per_sec": 2310.7,
+          "ttft_p99_ms": 285278.6
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 20.442,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 48.9,
+          "tokens_per_sec": 1675.0,
+          "ttft_p99_ms": 4601.0
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 23.109,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 43.3,
+          "tokens_per_sec": 3099.7,
+          "ttft_p99_ms": 10289.3
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 23.476,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 42.6,
+          "tokens_per_sec": 2334.7,
+          "ttft_p99_ms": 142038.3
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 23.003,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 43.5,
+          "tokens_per_sec": 2366.1,
+          "ttft_p99_ms": 299456.7
+        }
+      ],
+      "gpus": 72,
+      "label": "5P TP8 + EP / 2D TP16 + EP",
+      "sweep": "pd-wide-decode",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 44.479,
+        "itl_p99_ms": 30.466,
+        "tok_per_s_per_user": 32.8,
+        "tokens_per_sec": 4938.1,
+        "tokens_per_sec_per_gpu": 68.58,
+        "total_tokens_per_sec_per_gpu": 6845.894
+      },
+      "c_star": 256,
+      "c_use": 256,
+      "config": {
+        "concurrency": 256,
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 3,
+        "decode_tp": 8,
+        "max_model_len": 262144,
+        "num_instances": 6,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 3,
+        "prefill_tp": 16,
+        "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+        "tp": 16
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 18.115,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 55.2,
+          "tokens_per_sec": 1793.3,
+          "ttft_p99_ms": 2351.8
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 23.115,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 43.3,
+          "tokens_per_sec": 3340.8,
+          "ttft_p99_ms": 3667.2
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 30.466,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 32.8,
+          "tokens_per_sec": 4938.1,
+          "ttft_p99_ms": 96224.6
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 16.54,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 60.5,
+          "tokens_per_sec": 1614.9,
+          "ttft_p99_ms": 426056.2
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 17.29,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 57.8,
+          "tokens_per_sec": 1784.6,
+          "ttft_p99_ms": 2339.2
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 24.64,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 40.6,
+          "tokens_per_sec": 3338.6,
+          "ttft_p99_ms": 4754.1
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 28.847,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 34.7,
+          "tokens_per_sec": 4839.0,
+          "ttft_p99_ms": 65590.8
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 16.754,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 59.7,
+          "tokens_per_sec": 1637.3,
+          "ttft_p99_ms": 413933.1
+        }
+      ],
+      "gpus": 72,
+      "label": "3P TP16 + EP / 3D TP8 + EP",
+      "sweep": "pd-wide-prefill",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 74.231,
+        "itl_p99_ms": 18.116,
+        "tok_per_s_per_user": 55.2,
+        "tokens_per_sec": 3049.9,
+        "tokens_per_sec_per_gpu": 42.36,
+        "total_tokens_per_sec_per_gpu": 4171.154
+      },
+      "c_star": 128,
+      "c_use": 128,
+      "config": {
+        "concurrency": 128,
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 5,
+        "decode_long_prefill_token_threshold": 2048,
+        "decode_tp": 8,
+        "max_model_len": 262144,
+        "num_instances": 9,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 4,
+        "prefill_max_num_batched_tokens": 32768,
+        "prefill_tp": 8,
+        "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 15.513,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 64.5,
+          "tokens_per_sec": 1838.6,
+          "ttft_p99_ms": 5422.2
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 18.116,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 55.2,
+          "tokens_per_sec": 3049.9,
+          "ttft_p99_ms": 36068.4
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 18.003,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 55.5,
+          "tokens_per_sec": 1934.5,
+          "ttft_p99_ms": 170785.6
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 16.793,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 59.6,
+          "tokens_per_sec": 1956.0,
+          "ttft_p99_ms": 361996.7
+        }
+      ],
+      "gpus": 72,
+      "label": "4P/5D TP8 + EP",
+      "sweep": "pd-pool-engine",
+      "variant": "decode prefill chunk 2,048 \u00b7 prefill batch tokens 32,768"
+    },
+    {
+      "at_c_use": {
+        "interactivity": 79.372,
+        "itl_p99_ms": 15.902,
+        "tok_per_s_per_user": 62.9,
+        "tokens_per_sec": 2737.4,
+        "tokens_per_sec_per_gpu": 38.02,
+        "total_tokens_per_sec_per_gpu": 3719.467
+      },
+      "c_star": 128,
+      "c_use": 128,
+      "config": {
+        "concurrency": 128,
+        "decode_cudagraph_mode": "FULL_DECODE_ONLY",
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 6,
+        "decode_tp": 8,
+        "max_model_len": 262144,
+        "num_instances": 9,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 3,
+        "prefill_tp": 8,
+        "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 15.889,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 62.9,
+          "tokens_per_sec": 1841.2,
+          "ttft_p99_ms": 5338.0
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 15.902,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 62.9,
+          "tokens_per_sec": 2737.4,
+          "ttft_p99_ms": 46535.4
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 16.507,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 60.6,
+          "tokens_per_sec": 1418.3,
+          "ttft_p99_ms": 238170.2
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 13.252,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 75.5,
+          "tokens_per_sec": 1442.8,
+          "ttft_p99_ms": 474981.2
+        }
+      ],
+      "gpus": 72,
+      "label": "3P/6D TP8 + EP",
+      "sweep": "pd-decode-cudagraph",
+      "variant": "decode graph capture full decode only"
+    },
+    {
+      "at_c_use": {
+        "interactivity": 51.15,
+        "itl_p99_ms": 174.077,
+        "tok_per_s_per_user": 5.7,
+        "tokens_per_sec": 5932.4,
+        "tokens_per_sec_per_gpu": 82.4,
+        "total_tokens_per_sec_per_gpu": 8403.469
+      },
+      "c_star": 256,
+      "c_use": 256,
+      "config": {
+        "concurrency": 256,
+        "dp": 1,
+        "enable_expert_parallel": true,
+        "max_model_len": 262144,
+        "num_instances": 9,
+        "router_config": "routing/prefix-affinity.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 19.472,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 51.4,
+          "tokens_per_sec": 1857.4,
+          "ttft_p99_ms": 2449.8
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 33.426,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 29.9,
+          "tokens_per_sec": 3682.9,
+          "ttft_p99_ms": 5730.5
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 174.077,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 5.7,
+          "tokens_per_sec": 5932.4,
+          "ttft_p99_ms": 12226.4
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 440.558,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 2.3,
+          "tokens_per_sec": 3703.2,
+          "ttft_p99_ms": 94717.8
+        }
+      ],
+      "gpus": 72,
+      "label": "9x TP8 + EP",
+      "sweep": "routing",
+      "variant": ""
+    }
+  ],
+  "front": {
+    "interval": null,
+    "overall": {
+      "decode": {
+        "members": [
+          {
+            "concurrency": 256,
+            "config": {
+              "concurrency": 256,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 6,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 44.479,
+            "label": "3P TP16 + EP / 3D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-wide-prefill",
+            "throughput_per_gpu": 205.755,
+            "variant": ""
+          },
+          {
+            "concurrency": 256,
+            "config": {
+              "concurrency": 256,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 6,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 44.964,
+            "label": "3P TP16 + EP / 3D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-wide-prefill",
+            "throughput_per_gpu": 201.626,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 6,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 58.261,
+            "label": "3P TP16 + EP / 3D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-wide-prefill",
+            "throughput_per_gpu": 139.2,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 5,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 66.159,
+            "label": "5P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 107.904,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 7,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 72.209,
+            "label": "2P TP16 + EP / 5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-wide-prefill",
+            "throughput_per_gpu": 83.847,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 74.232,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 76.32,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 74.366,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 75.322,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 74.677,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-pool-engine",
+            "throughput_per_gpu": 74.59,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 2048,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 74.744,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-pool-engine",
+            "throughput_per_gpu": 73.091,
+            "variant": "decode prefill chunk 2,048"
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 75.163,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-pool-engine",
+            "throughput_per_gpu": 72.836,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 75.362,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 72.455,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 78.802,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 58.759,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 78.883,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 58.541,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.098,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 57.707,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-2e520e62ae.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.339,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 57.596,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 5,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.654,
+            "label": "5P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 57.047,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 5,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.785,
+            "label": "5P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 57.011,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 5,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.919,
+            "label": "5P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 56.953,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 82.691,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-pool-engine",
+            "throughput_per_gpu": 45.979,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 2048,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 82.691,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-pool-engine",
+            "throughput_per_gpu": 45.979,
+            "variant": "decode prefill chunk 2,048"
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 83.159,
+            "label": "4P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 45.849,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 84.785,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 38.658,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_cudagraph_mode": "FULL",
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 85.837,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-decode-cudagraph",
+            "throughput_per_gpu": 38.437,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 7,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 1,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 87.671,
+            "label": "1P TP16 + EP / 7D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-wide-prefill",
+            "throughput_per_gpu": 33.136,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 7,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 87.765,
+            "label": "2P/7D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 31.841,
+            "variant": ""
+          }
+        ],
+        "points": 71,
+        "unrated": 76
+      },
+      "total": {
+        "members": [
+          {
+            "concurrency": 256,
+            "config": {
+              "concurrency": 256,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 2048,
+              "max_model_len": 262144,
+              "max_num_batched_tokens": 8192,
+              "num_instances": 9,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 52.804,
+            "label": "9x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated-tuned",
+            "throughput_per_gpu": 9004.824,
+            "variant": "prefill chunk 2,048"
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 0,
+              "max_model_len": 262144,
+              "max_num_batched_tokens": 8192,
+              "num_instances": 9,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 76.939,
+            "label": "9x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated-tuned",
+            "throughput_per_gpu": 5122.846,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 77.015,
+            "label": "9x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated",
+            "throughput_per_gpu": 5109.222,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 78.802,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 3830.99,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 78.883,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 3817.55,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-2e520e62ae.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.339,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 3760.206,
+            "variant": ""
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_cudagraph_mode": "FULL_DECODE_ONLY",
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.372,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-decode-cudagraph",
+            "throughput_per_gpu": 3719.467,
+            "variant": "decode graph capture full decode only"
+          },
+          {
+            "concurrency": 128,
+            "config": {
+              "concurrency": 128,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 6,
+              "decode_tp": 8,
+              "max_model_len": 262144,
+              "num_instances": 9,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 79.608,
+            "label": "3P/6D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-ratio",
+            "throughput_per_gpu": 3683.221,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 2048,
+              "max_model_len": 262144,
+              "max_num_batched_tokens": 8192,
+              "num_instances": 9,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 87.93,
+            "label": "9x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated-tuned",
+            "throughput_per_gpu": 2740.225,
+            "variant": "prefill chunk 2,048"
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 0,
+              "max_model_len": 262144,
+              "max_num_batched_tokens": 8192,
+              "num_instances": 9,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 88.001,
+            "label": "9x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated-tuned",
+            "throughput_per_gpu": 2737.242,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 0,
+              "max_model_len": 262144,
+              "max_num_batched_tokens": 32768,
+              "num_instances": 9,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 88.673,
+            "label": "9x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated-tuned",
+            "throughput_per_gpu": 2737.057,
+            "variant": "batch tokens 32,768"
+          }
+        ],
+        "points": 147,
+        "unrated": 0
+      }
+    },
+    "sweeps": [
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 20
+        },
+        "name": "colocated",
+        "total": {
+          "members": [
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 51.622,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated",
+              "throughput_per_gpu": 8728.415,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 77.015,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated",
+              "throughput_per_gpu": 5109.222,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 88.286,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated",
+              "throughput_per_gpu": 2736.866,
+              "variant": ""
+            }
+          ],
+          "points": 20,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 32
+        },
+        "name": "colocated-tuned",
+        "total": {
+          "members": [
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 2048,
+                "max_model_len": 262144,
+                "max_num_batched_tokens": 8192,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 52.804,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated-tuned",
+              "throughput_per_gpu": 9004.824,
+              "variant": "prefill chunk 2,048"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 0,
+                "max_model_len": 262144,
+                "max_num_batched_tokens": 8192,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 76.939,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated-tuned",
+              "throughput_per_gpu": 5122.846,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 2048,
+                "max_model_len": 262144,
+                "max_num_batched_tokens": 8192,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 87.93,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated-tuned",
+              "throughput_per_gpu": 2740.225,
+              "variant": "prefill chunk 2,048"
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 0,
+                "max_model_len": 262144,
+                "max_num_batched_tokens": 8192,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 88.001,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated-tuned",
+              "throughput_per_gpu": 2737.242,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 0,
+                "max_model_len": 262144,
+                "max_num_batched_tokens": 32768,
+                "num_instances": 9,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 88.673,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated-tuned",
+              "throughput_per_gpu": 2737.057,
+              "variant": "batch tokens 32,768"
+            }
+          ],
+          "points": 32,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 66.114,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 107.674,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.232,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 76.32,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.366,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 75.322,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 75.362,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 72.455,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 78.802,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 58.759,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.098,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 57.707,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-2e520e62ae.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.339,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 57.596,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.654,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 57.047,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.919,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 56.953,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-2e520e62ae.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 82.183,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 45.879,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 83.159,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 45.849,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 84.785,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 38.658,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 85.681,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 38.373,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.493,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 32.067,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.502,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 31.908,
+              "variant": ""
+            }
+          ],
+          "points": 28,
+          "unrated": 0
+        },
+        "name": "pd-ratio",
+        "total": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 66.114,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 4720.989,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.232,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 4193.449,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.366,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 4138.934,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 75.362,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 3966.711,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-9b34c1ca9f.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 78.802,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 3830.99,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-2e520e62ae.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.339,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 3760.206,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.608,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 3683.221,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 84.785,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 2705.367,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 85.681,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 2696.257,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.493,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 2602.374,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.502,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-ratio",
+              "throughput_per_gpu": 2596.255,
+              "variant": ""
+            }
+          ],
+          "points": 28,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 66.159,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 107.904,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.615,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 73.781,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 78.883,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 58.541,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.785,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 57.011,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 83.003,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 45.671,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 85.55,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 38.403,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.765,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 31.841,
+              "variant": ""
+            }
+          ],
+          "points": 7,
+          "unrated": 0
+        },
+        "name": "pd-always",
+        "total": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 66.159,
+              "label": "5P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 4715.981,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.615,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 4043.013,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 78.883,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 3817.55,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 85.55,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 2697.43,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.765,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 2583.304,
+              "variant": ""
+            }
+          ],
+          "points": 7,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 49.733,
+              "label": "5P TP8 + EP / 2D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 97.831,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 58.932,
+              "label": "3P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 52.447,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 59.033,
+              "label": "5P TP8 + EP / 2D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 52.259,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 59.046,
+              "label": "3P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 51.99,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 62.61,
+              "label": "3P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 35.664,
+              "variant": ""
+            }
+          ],
+          "points": 8,
+          "unrated": 0
+        },
+        "name": "pd-wide-decode",
+        "total": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 5,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 49.733,
+              "label": "5P TP8 + EP / 2D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 4332.175,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 59.046,
+              "label": "3P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 3418.636,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 16,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 62.61,
+              "label": "3P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 2467.846,
+              "variant": ""
+            }
+          ],
+          "points": 8,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 44.479,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 205.755,
+              "variant": ""
+            },
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 44.964,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 201.626,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 58.261,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 139.2,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 72.209,
+              "label": "2P TP16 + EP / 5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 83.847,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 73.751,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 74.72,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 73.979,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 74.358,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 82.321,
+              "label": "2P TP16 + EP / 5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 45.978,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 82.456,
+              "label": "2P TP16 + EP / 5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 45.77,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 1,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 87.671,
+              "label": "1P TP16 + EP / 7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 33.136,
+              "variant": ""
+            }
+          ],
+          "points": 12,
+          "unrated": 0
+        },
+        "name": "pd-wide-prefill",
+        "total": {
+          "members": [
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 44.479,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 6845.894,
+              "variant": ""
+            },
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 44.964,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 6702.108,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 58.261,
+              "label": "3P TP16 + EP / 3D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 4580.264,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 72.209,
+              "label": "2P TP16 + EP / 5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 4562.647,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 1,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 87.671,
+              "label": "1P TP16 + EP / 7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-wide-prefill",
+              "throughput_per_gpu": 2718.793,
+              "variant": ""
+            }
+          ],
+          "points": 12,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.231,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 76.247,
+              "variant": "decode prefill chunk 2,048 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.677,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 74.59,
+              "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.744,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 73.091,
+              "variant": "decode prefill chunk 2,048"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 75.163,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 72.836,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 82.691,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 45.979,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 82.691,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 45.979,
+              "variant": "decode prefill chunk 2,048"
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.533,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 31.952,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.533,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 31.952,
+              "variant": "decode prefill chunk 2,048"
+            }
+          ],
+          "points": 12,
+          "unrated": 0
+        },
+        "name": "pd-pool-engine",
+        "total": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.231,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 4171.154,
+              "variant": "decode prefill chunk 2,048 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.677,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 4087.231,
+              "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 74.744,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 3994.178,
+              "variant": "decode prefill chunk 2,048"
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 75.163,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 3983.975,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 82.691,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 2689.64,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 82.691,
+              "label": "4P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 2689.64,
+              "variant": "decode prefill chunk 2,048"
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.533,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 2589.209,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 7,
+                "decode_long_prefill_token_threshold": 2048,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 87.533,
+              "label": "2P/7D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-pool-engine",
+              "throughput_per_gpu": 2589.209,
+              "variant": "decode prefill chunk 2,048"
+            }
+          ],
+          "points": 12,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_cudagraph_mode": "FULL_DECODE_ONLY",
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.372,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-decode-cudagraph",
+              "throughput_per_gpu": 57.03,
+              "variant": "decode graph capture full decode only"
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_cudagraph_mode": "FULL",
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 85.837,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-decode-cudagraph",
+              "throughput_per_gpu": 38.437,
+              "variant": ""
+            }
+          ],
+          "points": 4,
+          "unrated": 0
+        },
+        "name": "pd-decode-cudagraph",
+        "total": {
+          "members": [
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "decode_cudagraph_mode": "FULL_DECODE_ONLY",
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 79.372,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-decode-cudagraph",
+              "throughput_per_gpu": 3719.467,
+              "variant": "decode graph capture full decode only"
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_cudagraph_mode": "FULL",
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_tp": 8,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-gb200-agentx-pd/routing/pd-prefix-based.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 85.837,
+              "label": "3P/6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-decode-cudagraph",
+              "throughput_per_gpu": 2695.652,
+              "variant": ""
+            }
+          ],
+          "points": 4,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 24
+        },
+        "name": "routing",
+        "total": {
+          "members": [
+            {
+              "concurrency": 256,
+              "config": {
+                "concurrency": 256,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "router_config": "routing/prefix-affinity.yaml",
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 51.15,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "routing",
+              "throughput_per_gpu": 8403.469,
+              "variant": ""
+            },
+            {
+              "concurrency": 128,
+              "config": {
+                "concurrency": 128,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "router_config": "routing/prefix-affinity.yaml",
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 74.915,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "routing",
+              "throughput_per_gpu": 5045.174,
+              "variant": ""
+            },
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "max_model_len": 262144,
+                "num_instances": 9,
+                "router_config": "routing/prefix-affinity.yaml",
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 86.243,
+              "label": "9x TP8 + EP",
+              "status": "front",
+              "sweep": "routing",
+              "throughput_per_gpu": 2719.306,
+              "variant": ""
+            }
+          ],
+          "points": 24,
+          "unrated": 0
+        }
+      }
+    ],
+    "throughput": "total",
+    "x": "interactivity_mean",
+    "y": {
+      "decode": "output_tokens_per_second_per_decode_gpu",
+      "total": "total_tokens_per_second_per_gpu"
+    }
+  },
+  "outcomes": {
+    "overloaded": 117,
+    "served": 147
+  },
+  "ranking": {
+    "description": "max output tok/s per accelerator subject to the scenario's SLOs",
+    "throughput": "total",
+    "used": "scalar"
+  },
+  "refusals": [],
+  "run_id": "muse-spark-open-816b-a42b-gb200-agentx-pd",
+  "sweep_outcomes": [
+    {
+      "name": "colocated",
+      "outcomes": {
+        "served": 20
+      },
+      "refusals": []
+    },
+    {
+      "name": "colocated-tuned",
+      "outcomes": {
+        "served": 32
+      },
+      "refusals": []
+    },
+    {
+      "name": "pd-ratio",
+      "outcomes": {
+        "overloaded": 52,
+        "served": 28
+      },
+      "refusals": []
+    },
+    {
+      "name": "pd-always",
+      "outcomes": {
+        "overloaded": 13,
+        "served": 7
+      },
+      "refusals": []
+    },
+    {
+      "name": "pd-wide-decode",
+      "outcomes": {
+        "overloaded": 16,
+        "served": 8
+      },
+      "refusals": []
+    },
+    {
+      "name": "pd-wide-prefill",
+      "outcomes": {
+        "overloaded": 12,
+        "served": 12
+      },
+      "refusals": []
+    },
+    {
+      "name": "pd-pool-engine",
+      "outcomes": {
+        "overloaded": 20,
+        "served": 12
+      },
+      "refusals": []
+    },
+    {
+      "name": "pd-decode-cudagraph",
+      "outcomes": {
+        "overloaded": 4,
+        "served": 4
+      },
+      "refusals": []
+    },
+    {
+      "name": "routing",
+      "outcomes": {
+        "served": 24
+      },
+      "refusals": []
+    }
+  ],
+  "winner": {
+    "chosen": "9x TP8 + EP (prefill chunk 2,048)",
+    "label": "9x TP8 + EP",
+    "reason": "9x TP8 + EP (prefill chunk 2,048) in sweep 'colocated-tuned' gives the most tok/s/accelerator (88.83 tok/s/accelerator, 6395.6 tok/s fleet) while holding the scenario's SLOs, at concurrency 256.",
+    "sweep": "colocated-tuned",
+    "variant": "prefill chunk 2,048"
+  }
+}

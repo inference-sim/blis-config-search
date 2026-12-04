@@ -577,7 +577,8 @@ def is_dsa_model(catalog, model):
 
 
 # `blis run --workload <preset>` is never read in closed-loop mode, which is the only mode a sweep
-# uses; before v0.22.0 it was SILENTLY IGNORED, and v0.22.0 refuses it beside the shape flags. cmd/root.go resolves the workload as an if/else chain:
+# uses; before v0.22.0 it was SILENTLY IGNORED, and v0.22.0 refuses it beside the shape flags.
+# cmd/root.go resolves the workload as an if/else chain:
 #
 #     --workload-spec  ->  concurrency > 0  ->  workloadType == "distribution"  ->  preset loader
 #
@@ -1790,9 +1791,9 @@ def build_replay_cmd(blis, catalog, registry, scenarios_dir, scenario_name, seed
 
     A replay is a different subcommand, not a --workload value: `blis run --workload agentx-mvp`
     cannot replay one (the preset reader refuses a replay, and in concurrency mode --workload is
-    never read, and is refused beside the shape flags -- see WORKLOAD_IGNORED). The corpus is real recorded traffic, so there is no
-    ISL/OSL to synthesize and no --num-requests: the sending window (--benchmark-duration) and the
-    lane count bound the run instead.
+    never read, and is refused beside the shape flags -- see WORKLOAD_IGNORED). The corpus is real
+    recorded traffic, so there is no ISL/OSL to synthesize and no --num-requests: the sending
+    window (--benchmark-duration) and the lane count bound the run instead.
 
     `concurrency` here means SESSION-TREE LANES (live trees), not in-flight requests -- one lane
     drives a whole agentic trajectory whose sub-requests fan out from it.

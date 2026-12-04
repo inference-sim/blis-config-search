@@ -986,8 +986,9 @@ class BlockSizeIsModelAndPartAware(unittest.TestCase):
 
 class WorkloadShapeIsPassedExplicitly(unittest.TestCase):
     """`--workload <preset>` is never read under --concurrency (cmd/root.go takes the concurrency
-    branch before the preset loader; v0.22.0 refuses it beside the shape flags), so the preset's shape must reach BLIS as explicit flags or
-    every run is priced on the 512/512 defaults while claiming the preset."""
+    branch before the preset loader; v0.22.0 refuses it beside the shape flags), so the preset's
+    shape must reach BLIS as explicit flags or every run is priced on the 512/512 defaults while
+    claiming the preset."""
 
     SHAPE = ("prompt:\n  tokens: 10240\n  tokens_stdev: 1200\n  tokens_min: 500\n"
              "  tokens_max: 20480\noutput:\n  tokens: 1536\n  tokens_stdev: 300\n"

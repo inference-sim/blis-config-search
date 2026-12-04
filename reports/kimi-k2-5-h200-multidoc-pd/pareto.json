@@ -271,12 +271,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 83.433,
-        "itl_p99_ms": 16.053,
-        "tok_per_s_per_user": 62.3,
-        "tokens_per_sec": 2265.0,
-        "tokens_per_sec_per_gpu": 35.39,
-        "total_tokens_per_sec_per_gpu": 270.327
+        "interactivity": 80.289,
+        "itl_p99_ms": 16.416,
+        "tok_per_s_per_user": 60.9,
+        "tokens_per_sec": 2165.4,
+        "tokens_per_sec_per_gpu": 33.83,
+        "total_tokens_per_sec_per_gpu": 258.852
       },
       "c_star": 32,
       "c_use": 32,
@@ -289,7 +289,7 @@
         "num_instances": 8,
         "prefill_enable_expert_parallel": true,
         "prefill_instances": 2,
-        "prefill_max_num_batched_tokens": 8192,
+        "prefill_max_num_batched_tokens": 32768,
         "prefill_tp": 8,
         "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-0d7cb7b841.yaml",
         "tp": 8
@@ -297,138 +297,138 @@
       "curve": [
         {
           "concurrency": 8,
-          "itl_p99_ms": 10.064,
+          "itl_p99_ms": 10.696,
           "preemption_count": 0,
-          "tok_per_s_per_user": 99.4,
-          "tokens_per_sec": 812.9,
-          "ttft_p99_ms": 2040.6
+          "tok_per_s_per_user": 93.5,
+          "tokens_per_sec": 753.9,
+          "ttft_p99_ms": 1970.5
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 11.198,
+          "itl_p99_ms": 11.642,
           "preemption_count": 0,
-          "tok_per_s_per_user": 89.3,
-          "tokens_per_sec": 1396.1,
-          "ttft_p99_ms": 4440.1
+          "tok_per_s_per_user": 85.9,
+          "tokens_per_sec": 1299.5,
+          "ttft_p99_ms": 4281.4
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 13.959,
+          "itl_p99_ms": 13.904,
           "preemption_count": 0,
-          "tok_per_s_per_user": 71.6,
-          "tokens_per_sec": 2313.1,
-          "ttft_p99_ms": 8511.0
+          "tok_per_s_per_user": 71.9,
+          "tokens_per_sec": 2169.8,
+          "ttft_p99_ms": 8161.7
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 19.371,
+          "itl_p99_ms": 18.166,
           "preemption_count": 0,
-          "tok_per_s_per_user": 51.6,
-          "tokens_per_sec": 3529.6,
-          "ttft_p99_ms": 16280.5
+          "tok_per_s_per_user": 55.0,
+          "tokens_per_sec": 3468.9,
+          "ttft_p99_ms": 15514.5
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 28.538,
+          "itl_p99_ms": 25.109,
           "preemption_count": 0,
-          "tok_per_s_per_user": 35.0,
-          "tokens_per_sec": 4905.0,
-          "ttft_p99_ms": 34286.9
+          "tok_per_s_per_user": 39.8,
+          "tokens_per_sec": 4860.3,
+          "ttft_p99_ms": 32725.7
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 11.852,
+          "itl_p99_ms": 12.142,
           "preemption_count": 0,
-          "tok_per_s_per_user": 84.4,
-          "tokens_per_sec": 794.0,
-          "ttft_p99_ms": 1497.0
+          "tok_per_s_per_user": 82.4,
+          "tokens_per_sec": 742.8,
+          "ttft_p99_ms": 1508.3
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 12.591,
+          "itl_p99_ms": 13.91,
           "preemption_count": 0,
-          "tok_per_s_per_user": 79.4,
-          "tokens_per_sec": 1366.8,
-          "ttft_p99_ms": 1985.7
+          "tok_per_s_per_user": 71.9,
+          "tokens_per_sec": 1330.0,
+          "ttft_p99_ms": 1994.5
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 16.053,
+          "itl_p99_ms": 16.416,
           "preemption_count": 0,
-          "tok_per_s_per_user": 62.3,
-          "tokens_per_sec": 2265.0,
-          "ttft_p99_ms": 3924.2
+          "tok_per_s_per_user": 60.9,
+          "tokens_per_sec": 2165.4,
+          "ttft_p99_ms": 3949.4
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 24.986,
+          "itl_p99_ms": 24.909,
           "preemption_count": 0,
-          "tok_per_s_per_user": 40.0,
-          "tokens_per_sec": 3358.5,
-          "ttft_p99_ms": 7724.3
+          "tok_per_s_per_user": 40.1,
+          "tokens_per_sec": 3214.5,
+          "ttft_p99_ms": 7339.0
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 39.494,
+          "itl_p99_ms": 38.764,
           "preemption_count": 0,
-          "tok_per_s_per_user": 25.3,
-          "tokens_per_sec": 4663.2,
-          "ttft_p99_ms": 14885.6
+          "tok_per_s_per_user": 25.8,
+          "tokens_per_sec": 4665.1,
+          "ttft_p99_ms": 14482.5
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 11.905,
+          "itl_p99_ms": 12.044,
           "preemption_count": 0,
-          "tok_per_s_per_user": 84.0,
-          "tokens_per_sec": 782.2,
-          "ttft_p99_ms": 1543.1
+          "tok_per_s_per_user": 83.0,
+          "tokens_per_sec": 722.4,
+          "ttft_p99_ms": 1551.4
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 13.169,
+          "itl_p99_ms": 14.154,
           "preemption_count": 0,
-          "tok_per_s_per_user": 75.9,
-          "tokens_per_sec": 1291.1,
-          "ttft_p99_ms": 2387.7
+          "tok_per_s_per_user": 70.7,
+          "tokens_per_sec": 1266.5,
+          "ttft_p99_ms": 2403.2
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 17.559,
+          "itl_p99_ms": 18.328,
           "preemption_count": 0,
-          "tok_per_s_per_user": 57.0,
-          "tokens_per_sec": 2111.5,
-          "ttft_p99_ms": 4525.8
+          "tok_per_s_per_user": 54.6,
+          "tokens_per_sec": 1918.1,
+          "ttft_p99_ms": 4555.0
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 25.56,
+          "itl_p99_ms": 25.719,
           "preemption_count": 0,
-          "tok_per_s_per_user": 39.1,
-          "tokens_per_sec": 3104.4,
-          "ttft_p99_ms": 7391.7
+          "tok_per_s_per_user": 38.9,
+          "tokens_per_sec": 3033.4,
+          "ttft_p99_ms": 7439.3
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 48.585,
+          "itl_p99_ms": 47.048,
           "preemption_count": 0,
-          "tok_per_s_per_user": 20.6,
-          "tokens_per_sec": 4166.3,
-          "ttft_p99_ms": 15409.6
+          "tok_per_s_per_user": 21.3,
+          "tokens_per_sec": 4066.9,
+          "ttft_p99_ms": 15514.6
         }
       ],
       "gpus": 64,
       "label": "2P/6D TP8 + EP",
       "sweep": "pd-dp1",
-      "variant": ""
+      "variant": "prefill batch tokens 32,768"
     },
     {
       "at_c_use": {
-        "interactivity": 78.812,
-        "itl_p99_ms": 15.327,
-        "tok_per_s_per_user": 65.2,
-        "tokens_per_sec": 2099.2,
-        "tokens_per_sec_per_gpu": 32.8,
-        "total_tokens_per_sec_per_gpu": 248.956
+        "interactivity": 76.153,
+        "itl_p99_ms": 16.018,
+        "tok_per_s_per_user": 62.4,
+        "tokens_per_sec": 2014.6,
+        "tokens_per_sec_per_gpu": 31.48,
+        "total_tokens_per_sec_per_gpu": 240.245
       },
       "c_star": 32,
       "c_use": 32,
@@ -440,7 +440,7 @@
         "num_instances": 8,
         "prefill_enable_expert_parallel": true,
         "prefill_instances": 4,
-        "prefill_max_num_batched_tokens": 8192,
+        "prefill_max_num_batched_tokens": 32768,
         "prefill_tp": 8,
         "router_config": "routing/pd-always.yaml",
         "tp": 8
@@ -448,49 +448,49 @@
       "curve": [
         {
           "concurrency": 8,
-          "itl_p99_ms": 11.025,
+          "itl_p99_ms": 11.34,
           "preemption_count": 0,
-          "tok_per_s_per_user": 90.7,
-          "tokens_per_sec": 791.4,
-          "ttft_p99_ms": 2042.4
+          "tok_per_s_per_user": 88.2,
+          "tokens_per_sec": 746.3,
+          "ttft_p99_ms": 1966.8
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 11.926,
+          "itl_p99_ms": 12.311,
           "preemption_count": 0,
-          "tok_per_s_per_user": 83.8,
-          "tokens_per_sec": 1326.9,
-          "ttft_p99_ms": 3062.3
+          "tok_per_s_per_user": 81.2,
+          "tokens_per_sec": 1273.3,
+          "ttft_p99_ms": 2954.5
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 15.327,
+          "itl_p99_ms": 16.018,
           "preemption_count": 0,
-          "tok_per_s_per_user": 65.2,
-          "tokens_per_sec": 2099.2,
-          "ttft_p99_ms": 4975.0
+          "tok_per_s_per_user": 62.4,
+          "tokens_per_sec": 2014.6,
+          "ttft_p99_ms": 4786.3
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 22.054,
+          "itl_p99_ms": 22.489,
           "preemption_count": 0,
-          "tok_per_s_per_user": 45.3,
-          "tokens_per_sec": 3148.0,
-          "ttft_p99_ms": 10037.0
+          "tok_per_s_per_user": 44.5,
+          "tokens_per_sec": 3036.6,
+          "ttft_p99_ms": 9436.1
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 30.928,
+          "itl_p99_ms": 30.723,
           "preemption_count": 0,
-          "tok_per_s_per_user": 32.3,
-          "tokens_per_sec": 4314.2,
-          "ttft_p99_ms": 17611.5
+          "tok_per_s_per_user": 32.5,
+          "tokens_per_sec": 4162.5,
+          "ttft_p99_ms": 16632.6
         }
       ],
       "gpus": 64,
       "label": "4P/4D TP8 + EP",
       "sweep": "pd-always",
-      "variant": ""
+      "variant": "prefill batch tokens 32,768"
     }
   ],
   "front": {
@@ -515,11 +515,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 64.398,
+            "interactivity": 62.763,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 73.825,
+            "throughput_per_gpu": 71.011,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -539,11 +539,11 @@
               "tp": 16
             },
             "disaggregated": true,
-            "interactivity": 78.279,
+            "interactivity": 75.457,
             "label": "3P TP16 + EP / 2D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 66.763,
+            "throughput_per_gpu": 64.635,
             "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
           },
           {
@@ -563,11 +563,11 @@
               "tp": 16
             },
             "disaggregated": true,
-            "interactivity": 78.279,
+            "interactivity": 75.457,
             "label": "3P TP16 + EP / 2D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 66.763,
+            "throughput_per_gpu": 64.635,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -586,11 +586,130 @@
               "tp": 16
             },
             "disaggregated": true,
-            "interactivity": 78.279,
+            "interactivity": 75.457,
             "label": "3P TP16 + EP / 2D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 66.763,
+            "throughput_per_gpu": 64.635,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 75.501,
+            "label": "3P TP16 + EP / 2D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 64.507,
+            "variant": ""
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_tp": 8,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 16,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 75.501,
+            "label": "3P TP16 + EP / 2D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 64.507,
+            "variant": ""
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 8,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 75.501,
+            "label": "3P TP16 + EP / 2D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 64.507,
+            "variant": "decode prefill chunk 1,024"
+          },
+          {
+            "concurrency": 32,
+            "config": {
+              "concurrency": 32,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 76.153,
+            "label": "4P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 62.957,
+            "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 32,
+            "config": {
+              "concurrency": 32,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 76.153,
+            "label": "4P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 62.957,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -599,70 +718,22 @@
               "concurrency": 32,
               "decode_enable_expert_parallel": true,
               "decode_instances": 4,
-              "decode_long_prefill_token_threshold": 0,
               "decode_tp": 8,
               "num_instances": 8,
               "prefill_enable_expert_parallel": true,
               "prefill_instances": 4,
-              "prefill_max_num_batched_tokens": 8192,
-              "prefill_tp": 8,
-              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-              "tp": 8
-            },
-            "disaggregated": true,
-            "interactivity": 78.812,
-            "label": "4P/4D TP8 + EP",
-            "status": "front",
-            "sweep": "pd-dp1",
-            "throughput_per_gpu": 65.599,
-            "variant": ""
-          },
-          {
-            "concurrency": 32,
-            "config": {
-              "concurrency": 32,
-              "decode_enable_expert_parallel": true,
-              "decode_instances": 4,
-              "decode_tp": 8,
-              "num_instances": 8,
-              "prefill_enable_expert_parallel": true,
-              "prefill_instances": 4,
-              "prefill_max_num_batched_tokens": 8192,
+              "prefill_max_num_batched_tokens": 32768,
               "prefill_tp": 8,
               "router_config": "routing/pd-always.yaml",
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 78.812,
+            "interactivity": 76.153,
             "label": "4P/4D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 65.599,
-            "variant": ""
-          },
-          {
-            "concurrency": 32,
-            "config": {
-              "concurrency": 32,
-              "decode_enable_expert_parallel": true,
-              "decode_instances": 4,
-              "decode_long_prefill_token_threshold": 1024,
-              "decode_tp": 8,
-              "num_instances": 8,
-              "prefill_enable_expert_parallel": true,
-              "prefill_instances": 4,
-              "prefill_max_num_batched_tokens": 8192,
-              "prefill_tp": 8,
-              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-              "tp": 8
-            },
-            "disaggregated": true,
-            "interactivity": 78.812,
-            "label": "4P/4D TP8 + EP",
-            "status": "front",
-            "sweep": "pd-dp1",
-            "throughput_per_gpu": 65.599,
-            "variant": "decode prefill chunk 1,024"
+            "throughput_per_gpu": 62.957,
+            "variant": "prefill batch tokens 32,768"
           },
           {
             "concurrency": 16,
@@ -681,11 +752,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 87.627,
+            "interactivity": 85.032,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 50.857,
+            "throughput_per_gpu": 48.221,
             "variant": ""
           },
           {
@@ -704,11 +775,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 87.627,
+            "interactivity": 85.032,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 50.857,
+            "throughput_per_gpu": 48.221,
             "variant": ""
           },
           {
@@ -728,11 +799,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 87.627,
+            "interactivity": 85.032,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 50.857,
+            "throughput_per_gpu": 48.221,
             "variant": "decode prefill chunk 1,024"
           },
           {
@@ -752,11 +823,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 88.374,
+            "interactivity": 85.138,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 50.152,
+            "throughput_per_gpu": 47.03,
             "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
           },
           {
@@ -776,11 +847,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 88.374,
+            "interactivity": 85.138,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 50.152,
+            "throughput_per_gpu": 47.03,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -799,11 +870,82 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 88.374,
+            "interactivity": 85.138,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 50.152,
+            "throughput_per_gpu": 47.03,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "concurrency": 8,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 8,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 90.57,
+            "label": "3P TP16 + EP / 2D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 41.904,
+            "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "concurrency": 8,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 16,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 90.57,
+            "label": "3P TP16 + EP / 2D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 41.904,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "concurrency": 8,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_tp": 8,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 16,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 16
+            },
+            "disaggregated": true,
+            "interactivity": 90.57,
+            "label": "3P TP16 + EP / 2D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 41.904,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -823,11 +965,11 @@
               "tp": 16
             },
             "disaggregated": true,
-            "interactivity": 95.214,
+            "interactivity": 90.644,
             "label": "3P TP16 + EP / 2D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 43.832,
+            "throughput_per_gpu": 41.895,
             "variant": ""
           },
           {
@@ -846,11 +988,11 @@
               "tp": 16
             },
             "disaggregated": true,
-            "interactivity": 95.214,
+            "interactivity": 90.644,
             "label": "3P TP16 + EP / 2D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 43.832,
+            "throughput_per_gpu": 41.895,
             "variant": ""
           },
           {
@@ -870,12 +1012,83 @@
               "tp": 16
             },
             "disaggregated": true,
-            "interactivity": 95.214,
+            "interactivity": 90.644,
             "label": "3P TP16 + EP / 2D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 43.832,
+            "throughput_per_gpu": 41.895,
             "variant": "decode prefill chunk 1,024"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 92.252,
+            "label": "4P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 39.791,
+            "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 92.252,
+            "label": "4P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 39.791,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 4,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 92.252,
+            "label": "4P/4D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 39.791,
+            "variant": "prefill batch tokens 32,768"
           },
           {
             "concurrency": 16,
@@ -894,11 +1107,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 96.83,
+            "interactivity": 92.565,
             "label": "4P/4D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 41.465,
+            "throughput_per_gpu": 39.397,
             "variant": ""
           },
           {
@@ -917,11 +1130,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 96.83,
+            "interactivity": 92.565,
             "label": "4P/4D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 41.465,
+            "throughput_per_gpu": 39.397,
             "variant": ""
           },
           {
@@ -941,12 +1154,83 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 96.83,
+            "interactivity": 92.565,
             "label": "4P/4D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 41.465,
+            "throughput_per_gpu": 39.397,
             "variant": "decode prefill chunk 1,024"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 94.226,
+            "label": "3P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 31.69,
+            "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 94.226,
+            "label": "3P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 31.69,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 5,
+              "decode_tp": 8,
+              "num_instances": 8,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 3,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 94.226,
+            "label": "3P/5D TP8 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 31.69,
+            "variant": "prefill batch tokens 32,768"
           },
           {
             "concurrency": 16,
@@ -965,11 +1249,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 99.783,
+            "interactivity": 94.59,
             "label": "3P/5D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 33.922,
+            "throughput_per_gpu": 31.466,
             "variant": ""
           },
           {
@@ -988,11 +1272,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 99.783,
+            "interactivity": 94.59,
             "label": "3P/5D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 33.922,
+            "throughput_per_gpu": 31.466,
             "variant": ""
           },
           {
@@ -1012,11 +1296,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 99.783,
+            "interactivity": 94.59,
             "label": "3P/5D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 33.922,
+            "throughput_per_gpu": 31.466,
             "variant": "decode prefill chunk 1,024"
           },
           {
@@ -1036,11 +1320,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 103.013,
+            "interactivity": 97.344,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 32.052,
+            "throughput_per_gpu": 30.102,
             "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
           },
           {
@@ -1060,11 +1344,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 103.013,
+            "interactivity": 97.344,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 32.052,
+            "throughput_per_gpu": 30.102,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -1083,11 +1367,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 103.013,
+            "interactivity": 97.344,
             "label": "5P/3D TP8 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 32.052,
+            "throughput_per_gpu": 30.102,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -1107,11 +1391,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 105.297,
+            "interactivity": 100.338,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 29.871,
+            "throughput_per_gpu": 28.365,
             "variant": ""
           },
           {
@@ -1130,11 +1414,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 105.297,
+            "interactivity": 100.338,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 29.871,
+            "throughput_per_gpu": 28.365,
             "variant": ""
           },
           {
@@ -1154,11 +1438,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 105.297,
+            "interactivity": 100.338,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 29.871,
+            "throughput_per_gpu": 28.365,
             "variant": "decode prefill chunk 1,024"
           },
           {
@@ -1178,11 +1462,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 105.551,
+            "interactivity": 100.999,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 28.887,
+            "throughput_per_gpu": 27.941,
             "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
           },
           {
@@ -1202,11 +1486,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 105.551,
+            "interactivity": 100.999,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 28.887,
+            "throughput_per_gpu": 27.941,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -1225,83 +1509,12 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 105.551,
+            "interactivity": 100.999,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 28.887,
+            "throughput_per_gpu": 27.941,
             "variant": "prefill batch tokens 32,768"
-          },
-          {
-            "concurrency": 8,
-            "config": {
-              "concurrency": 8,
-              "decode_enable_expert_parallel": true,
-              "decode_instances": 2,
-              "decode_long_prefill_token_threshold": 0,
-              "decode_tp": 16,
-              "num_instances": 6,
-              "prefill_enable_expert_parallel": true,
-              "prefill_instances": 4,
-              "prefill_max_num_batched_tokens": 8192,
-              "prefill_tp": 8,
-              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-              "tp": 8
-            },
-            "disaggregated": true,
-            "interactivity": 111.264,
-            "label": "4P TP8 + EP / 2D TP16 + EP",
-            "status": "front",
-            "sweep": "pd-dp1",
-            "throughput_per_gpu": 25.343,
-            "variant": ""
-          },
-          {
-            "concurrency": 8,
-            "config": {
-              "concurrency": 8,
-              "decode_enable_expert_parallel": true,
-              "decode_instances": 2,
-              "decode_tp": 16,
-              "num_instances": 6,
-              "prefill_enable_expert_parallel": true,
-              "prefill_instances": 4,
-              "prefill_max_num_batched_tokens": 8192,
-              "prefill_tp": 8,
-              "router_config": "routing/pd-always.yaml",
-              "tp": 8
-            },
-            "disaggregated": true,
-            "interactivity": 111.264,
-            "label": "4P TP8 + EP / 2D TP16 + EP",
-            "status": "front",
-            "sweep": "pd-always",
-            "throughput_per_gpu": 25.343,
-            "variant": ""
-          },
-          {
-            "concurrency": 8,
-            "config": {
-              "concurrency": 8,
-              "decode_enable_expert_parallel": true,
-              "decode_instances": 2,
-              "decode_long_prefill_token_threshold": 1024,
-              "decode_tp": 16,
-              "num_instances": 6,
-              "prefill_enable_expert_parallel": true,
-              "prefill_instances": 4,
-              "prefill_max_num_batched_tokens": 8192,
-              "prefill_tp": 8,
-              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-              "tp": 8
-            },
-            "disaggregated": true,
-            "interactivity": 111.264,
-            "label": "4P TP8 + EP / 2D TP16 + EP",
-            "status": "front",
-            "sweep": "pd-dp1",
-            "throughput_per_gpu": 25.343,
-            "variant": "decode prefill chunk 1,024"
           },
           {
             "concurrency": 8,
@@ -1320,11 +1533,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 111.282,
+            "interactivity": 105.814,
             "label": "4P TP8 + EP / 2D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 25.269,
+            "throughput_per_gpu": 24.215,
             "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
           },
           {
@@ -1344,11 +1557,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 111.282,
+            "interactivity": 105.814,
             "label": "4P TP8 + EP / 2D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 25.269,
+            "throughput_per_gpu": 24.215,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -1367,11 +1580,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 111.282,
+            "interactivity": 105.814,
             "label": "4P TP8 + EP / 2D TP16 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 25.269,
+            "throughput_per_gpu": 24.215,
             "variant": "prefill batch tokens 32,768"
           },
           {
@@ -1379,23 +1592,23 @@
             "config": {
               "concurrency": 8,
               "decode_enable_expert_parallel": true,
-              "decode_instances": 3,
+              "decode_instances": 2,
               "decode_long_prefill_token_threshold": 0,
               "decode_tp": 16,
-              "num_instances": 5,
+              "num_instances": 6,
               "prefill_enable_expert_parallel": true,
-              "prefill_instances": 2,
+              "prefill_instances": 4,
               "prefill_max_num_batched_tokens": 8192,
               "prefill_tp": 8,
               "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 119.493,
-            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "interactivity": 105.878,
+            "label": "4P TP8 + EP / 2D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 18.155,
+            "throughput_per_gpu": 24.076,
             "variant": ""
           },
           {
@@ -1403,23 +1616,47 @@
             "config": {
               "concurrency": 8,
               "decode_enable_expert_parallel": true,
-              "decode_instances": 3,
+              "decode_instances": 2,
               "decode_tp": 16,
-              "num_instances": 5,
+              "num_instances": 6,
               "prefill_enable_expert_parallel": true,
-              "prefill_instances": 2,
+              "prefill_instances": 4,
               "prefill_max_num_batched_tokens": 8192,
               "prefill_tp": 8,
               "router_config": "routing/pd-always.yaml",
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 119.493,
-            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "interactivity": 105.878,
+            "label": "4P TP8 + EP / 2D TP16 + EP",
             "status": "front",
             "sweep": "pd-always",
-            "throughput_per_gpu": 18.155,
+            "throughput_per_gpu": 24.076,
             "variant": ""
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "concurrency": 8,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 2,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 16,
+              "num_instances": 6,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 4,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 105.878,
+            "label": "4P TP8 + EP / 2D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 24.076,
+            "variant": "decode prefill chunk 1,024"
           },
           {
             "concurrency": 8,
@@ -1432,21 +1669,68 @@
               "num_instances": 5,
               "prefill_enable_expert_parallel": true,
               "prefill_instances": 2,
-              "prefill_max_num_batched_tokens": 8192,
+              "prefill_max_num_batched_tokens": 32768,
               "prefill_tp": 8,
               "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 119.493,
+            "interactivity": 111.813,
             "label": "2P TP8 + EP / 3D TP16 + EP",
             "status": "front",
             "sweep": "pd-dp1",
-            "throughput_per_gpu": 18.155,
-            "variant": "decode prefill chunk 1,024"
+            "throughput_per_gpu": 17.184,
+            "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "concurrency": 8,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 111.813,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 17.184,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "concurrency": 8,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 111.813,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 17.184,
+            "variant": "prefill batch tokens 32,768"
           }
         ],
-        "points": 326,
+        "points": 320,
         "unrated": 112
       },
       "total": {
@@ -1482,31 +1766,31 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 90.75,
+            "interactivity": 86.782,
             "label": "8x TP8 + EP",
             "status": "front",
             "sweep": "colocated",
-            "throughput_per_gpu": 300.693,
+            "throughput_per_gpu": 284.648,
             "variant": "batch tokens 32,768"
           },
           {
-            "concurrency": 16,
+            "concurrency": 32,
             "config": {
-              "concurrency": 16,
+              "concurrency": 32,
               "dp": 1,
               "enable_expert_parallel": true,
-              "long_prefill_token_threshold": 0,
+              "long_prefill_token_threshold": 4096,
               "max_num_batched_tokens": 32768,
-              "num_instances": 4,
-              "tp": 16
+              "num_instances": 8,
+              "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 104.626,
-            "label": "4x TP16 + EP",
+            "interactivity": 86.914,
+            "label": "8x TP8 + EP",
             "status": "front",
             "sweep": "colocated",
-            "throughput_per_gpu": 178.086,
-            "variant": "batch tokens 32,768"
+            "throughput_per_gpu": 277.886,
+            "variant": "batch tokens 32,768 \u00b7 prefill chunk 4,096"
           },
           {
             "concurrency": 16,
@@ -1516,15 +1800,15 @@
               "enable_expert_parallel": true,
               "long_prefill_token_threshold": 0,
               "max_num_batched_tokens": 8192,
-              "num_instances": 8,
-              "tp": 8
+              "num_instances": 4,
+              "tp": 16
             },
             "disaggregated": false,
-            "interactivity": 107.161,
-            "label": "8x TP8 + EP",
+            "interactivity": 99.0,
+            "label": "4x TP16 + EP",
             "status": "front",
             "sweep": "colocated",
-            "throughput_per_gpu": 175.378,
+            "throughput_per_gpu": 168.184,
             "variant": ""
           },
           {
@@ -1535,35 +1819,196 @@
               "enable_expert_parallel": true,
               "long_prefill_token_threshold": 4096,
               "max_num_batched_tokens": 32768,
-              "num_instances": 8,
-              "tp": 8
-            },
-            "disaggregated": false,
-            "interactivity": 107.366,
-            "label": "8x TP8 + EP",
-            "status": "front",
-            "sweep": "colocated",
-            "throughput_per_gpu": 172.855,
-            "variant": "batch tokens 32,768 \u00b7 prefill chunk 4,096"
-          },
-          {
-            "concurrency": 8,
-            "config": {
-              "concurrency": 8,
-              "dp": 1,
-              "enable_expert_parallel": true,
-              "long_prefill_token_threshold": 0,
-              "max_num_batched_tokens": 8192,
               "num_instances": 4,
               "tp": 16
             },
             "disaggregated": false,
-            "interactivity": 121.293,
+            "interactivity": 99.34,
             "label": "4x TP16 + EP",
             "status": "front",
             "sweep": "colocated",
-            "throughput_per_gpu": 108.333,
+            "throughput_per_gpu": 167.556,
+            "variant": "batch tokens 32,768 \u00b7 prefill chunk 4,096"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 0,
+              "max_num_batched_tokens": 32768,
+              "num_instances": 4,
+              "tp": 16
+            },
+            "disaggregated": false,
+            "interactivity": 99.593,
+            "label": "4x TP16 + EP",
+            "status": "front",
+            "sweep": "colocated",
+            "throughput_per_gpu": 165.253,
+            "variant": "batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "dp": 1,
+              "enable_expert_parallel": true,
+              "long_prefill_token_threshold": 0,
+              "max_num_batched_tokens": 32768,
+              "num_instances": 8,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 100.299,
+            "label": "8x TP8 + EP",
+            "status": "front",
+            "sweep": "colocated",
+            "throughput_per_gpu": 162.815,
+            "variant": "batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 100.338,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 162.449,
             "variant": ""
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 100.338,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 162.449,
+            "variant": ""
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 8192,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 100.338,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 162.449,
+            "variant": "decode prefill chunk 1,024"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_long_prefill_token_threshold": 1024,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 100.999,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 160.399,
+            "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_long_prefill_token_threshold": 0,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 100.999,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-dp1",
+            "throughput_per_gpu": 160.399,
+            "variant": "prefill batch tokens 32,768"
+          },
+          {
+            "concurrency": 16,
+            "config": {
+              "concurrency": 16,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 3,
+              "decode_tp": 16,
+              "num_instances": 5,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 2,
+              "prefill_max_num_batched_tokens": 32768,
+              "prefill_tp": 8,
+              "router_config": "routing/pd-always.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 100.999,
+            "label": "2P TP8 + EP / 3D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-always",
+            "throughput_per_gpu": 160.399,
+            "variant": "prefill batch tokens 32,768"
           },
           {
             "concurrency": 8,
@@ -1577,15 +2022,15 @@
               "tp": 16
             },
             "disaggregated": false,
-            "interactivity": 121.411,
+            "interactivity": 113.029,
             "label": "4x TP16 + EP",
             "status": "front",
             "sweep": "colocated",
-            "throughput_per_gpu": 107.908,
+            "throughput_per_gpu": 100.374,
             "variant": "batch tokens 32,768"
           }
         ],
-        "points": 438,
+        "points": 432,
         "unrated": 0
       }
     },
@@ -1630,31 +2075,31 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 90.75,
+              "interactivity": 86.782,
               "label": "8x TP8 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 300.693,
+              "throughput_per_gpu": 284.648,
               "variant": "batch tokens 32,768"
             },
             {
-              "concurrency": 16,
+              "concurrency": 32,
               "config": {
-                "concurrency": 16,
+                "concurrency": 32,
                 "dp": 1,
                 "enable_expert_parallel": true,
-                "long_prefill_token_threshold": 0,
+                "long_prefill_token_threshold": 4096,
                 "max_num_batched_tokens": 32768,
-                "num_instances": 4,
-                "tp": 16
+                "num_instances": 8,
+                "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 104.626,
-              "label": "4x TP16 + EP",
+              "interactivity": 86.914,
+              "label": "8x TP8 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 178.086,
-              "variant": "batch tokens 32,768"
+              "throughput_per_gpu": 277.886,
+              "variant": "batch tokens 32,768 \u00b7 prefill chunk 4,096"
             },
             {
               "concurrency": 16,
@@ -1664,15 +2109,15 @@
                 "enable_expert_parallel": true,
                 "long_prefill_token_threshold": 0,
                 "max_num_batched_tokens": 8192,
-                "num_instances": 8,
-                "tp": 8
+                "num_instances": 4,
+                "tp": 16
               },
               "disaggregated": false,
-              "interactivity": 107.161,
-              "label": "8x TP8 + EP",
+              "interactivity": 99.0,
+              "label": "4x TP16 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 175.378,
+              "throughput_per_gpu": 168.184,
               "variant": ""
             },
             {
@@ -1683,35 +2128,54 @@
                 "enable_expert_parallel": true,
                 "long_prefill_token_threshold": 4096,
                 "max_num_batched_tokens": 32768,
-                "num_instances": 8,
-                "tp": 8
-              },
-              "disaggregated": false,
-              "interactivity": 107.366,
-              "label": "8x TP8 + EP",
-              "status": "front",
-              "sweep": "colocated",
-              "throughput_per_gpu": 172.855,
-              "variant": "batch tokens 32,768 \u00b7 prefill chunk 4,096"
-            },
-            {
-              "concurrency": 8,
-              "config": {
-                "concurrency": 8,
-                "dp": 1,
-                "enable_expert_parallel": true,
-                "long_prefill_token_threshold": 0,
-                "max_num_batched_tokens": 8192,
                 "num_instances": 4,
                 "tp": 16
               },
               "disaggregated": false,
-              "interactivity": 121.293,
+              "interactivity": 99.34,
               "label": "4x TP16 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 108.333,
-              "variant": ""
+              "throughput_per_gpu": 167.556,
+              "variant": "batch tokens 32,768 \u00b7 prefill chunk 4,096"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 0,
+                "max_num_batched_tokens": 32768,
+                "num_instances": 4,
+                "tp": 16
+              },
+              "disaggregated": false,
+              "interactivity": 99.593,
+              "label": "4x TP16 + EP",
+              "status": "front",
+              "sweep": "colocated",
+              "throughput_per_gpu": 165.253,
+              "variant": "batch tokens 32,768"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "dp": 1,
+                "enable_expert_parallel": true,
+                "long_prefill_token_threshold": 0,
+                "max_num_batched_tokens": 32768,
+                "num_instances": 8,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 100.299,
+              "label": "8x TP8 + EP",
+              "status": "front",
+              "sweep": "colocated",
+              "throughput_per_gpu": 162.815,
+              "variant": "batch tokens 32,768"
             },
             {
               "concurrency": 8,
@@ -1725,11 +2189,11 @@
                 "tp": 16
               },
               "disaggregated": false,
-              "interactivity": 121.411,
+              "interactivity": 113.029,
               "label": "4x TP16 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 107.908,
+              "throughput_per_gpu": 100.374,
               "variant": "batch tokens 32,768"
             }
           ],
@@ -1757,11 +2221,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 64.398,
+              "interactivity": 62.763,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 73.825,
+              "throughput_per_gpu": 71.011,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -1781,11 +2245,11 @@
                 "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 78.279,
+              "interactivity": 75.457,
               "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 66.763,
+              "throughput_per_gpu": 64.635,
               "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
             },
             {
@@ -1805,62 +2269,110 @@
                 "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 78.279,
+              "interactivity": 75.457,
               "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 66.763,
+              "throughput_per_gpu": 64.635,
               "variant": "prefill batch tokens 32,768"
             },
             {
-              "concurrency": 32,
+              "concurrency": 16,
               "config": {
-                "concurrency": 32,
+                "concurrency": 16,
                 "decode_enable_expert_parallel": true,
-                "decode_instances": 4,
+                "decode_instances": 2,
                 "decode_long_prefill_token_threshold": 0,
                 "decode_tp": 8,
-                "num_instances": 8,
+                "num_instances": 5,
                 "prefill_enable_expert_parallel": true,
-                "prefill_instances": 4,
+                "prefill_instances": 3,
                 "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
+                "prefill_tp": 16,
                 "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-                "tp": 8
+                "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 78.812,
-              "label": "4P/4D TP8 + EP",
+              "interactivity": 75.501,
+              "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 65.599,
+              "throughput_per_gpu": 64.507,
               "variant": ""
             },
             {
-              "concurrency": 32,
+              "concurrency": 16,
               "config": {
-                "concurrency": 32,
+                "concurrency": 16,
                 "decode_enable_expert_parallel": true,
-                "decode_instances": 4,
+                "decode_instances": 2,
                 "decode_long_prefill_token_threshold": 1024,
                 "decode_tp": 8,
-                "num_instances": 8,
+                "num_instances": 5,
                 "prefill_enable_expert_parallel": true,
-                "prefill_instances": 4,
+                "prefill_instances": 3,
                 "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
+                "prefill_tp": 16,
                 "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-                "tp": 8
+                "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 78.812,
-              "label": "4P/4D TP8 + EP",
+              "interactivity": 75.501,
+              "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 65.599,
+              "throughput_per_gpu": 64.507,
               "variant": "decode prefill chunk 1,024"
             },
             {
+              "concurrency": 32,
+              "config": {
+                "concurrency": 32,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_long_prefill_token_threshold": 1024,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 76.153,
+              "label": "4P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 62.957,
+              "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 32,
+              "config": {
+                "concurrency": 32,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 76.153,
+              "label": "4P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 62.957,
+              "variant": "prefill batch tokens 32,768"
+            },
+            {
               "concurrency": 16,
               "config": {
                 "concurrency": 16,
@@ -1877,11 +2389,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 87.627,
+              "interactivity": 85.032,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 50.857,
+              "throughput_per_gpu": 48.221,
               "variant": ""
             },
             {
@@ -1901,11 +2413,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 87.627,
+              "interactivity": 85.032,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 50.857,
+              "throughput_per_gpu": 48.221,
               "variant": "decode prefill chunk 1,024"
             },
             {
@@ -1925,11 +2437,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 88.374,
+              "interactivity": 85.138,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 50.152,
+              "throughput_per_gpu": 47.03,
               "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
             },
             {
@@ -1949,11 +2461,59 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 88.374,
+              "interactivity": 85.138,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 50.152,
+              "throughput_per_gpu": 47.03,
+              "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_long_prefill_token_threshold": 1024,
+                "decode_tp": 8,
+                "num_instances": 5,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 90.57,
+              "label": "3P TP16 + EP / 2D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 41.904,
+              "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "num_instances": 5,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 90.57,
+              "label": "3P TP16 + EP / 2D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 41.904,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -1973,11 +2533,11 @@
                 "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 95.214,
+              "interactivity": 90.644,
               "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 43.832,
+              "throughput_per_gpu": 41.895,
               "variant": ""
             },
             {
@@ -1997,12 +2557,60 @@
                 "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 95.214,
+              "interactivity": 90.644,
               "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 43.832,
+              "throughput_per_gpu": 41.895,
               "variant": "decode prefill chunk 1,024"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_long_prefill_token_threshold": 1024,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 92.252,
+              "label": "4P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 39.791,
+              "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 92.252,
+              "label": "4P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 39.791,
+              "variant": "prefill batch tokens 32,768"
             },
             {
               "concurrency": 16,
@@ -2021,11 +2629,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 96.83,
+              "interactivity": 92.565,
               "label": "4P/4D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 41.465,
+              "throughput_per_gpu": 39.397,
               "variant": ""
             },
             {
@@ -2045,12 +2653,60 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 96.83,
+              "interactivity": 92.565,
               "label": "4P/4D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 41.465,
+              "throughput_per_gpu": 39.397,
               "variant": "decode prefill chunk 1,024"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 1024,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 94.226,
+              "label": "3P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 31.69,
+              "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 94.226,
+              "label": "3P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 31.69,
+              "variant": "prefill batch tokens 32,768"
             },
             {
               "concurrency": 16,
@@ -2069,11 +2725,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 99.783,
+              "interactivity": 94.59,
               "label": "3P/5D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 33.922,
+              "throughput_per_gpu": 31.466,
               "variant": ""
             },
             {
@@ -2093,11 +2749,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 99.783,
+              "interactivity": 94.59,
               "label": "3P/5D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 33.922,
+              "throughput_per_gpu": 31.466,
               "variant": "decode prefill chunk 1,024"
             },
             {
@@ -2117,11 +2773,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 103.013,
+              "interactivity": 97.344,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 32.052,
+              "throughput_per_gpu": 30.102,
               "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
             },
             {
@@ -2141,11 +2797,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 103.013,
+              "interactivity": 97.344,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 32.052,
+              "throughput_per_gpu": 30.102,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -2165,11 +2821,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.297,
+              "interactivity": 100.338,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 29.871,
+              "throughput_per_gpu": 28.365,
               "variant": ""
             },
             {
@@ -2189,11 +2845,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.297,
+              "interactivity": 100.338,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 29.871,
+              "throughput_per_gpu": 28.365,
               "variant": "decode prefill chunk 1,024"
             },
             {
@@ -2213,11 +2869,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.551,
+              "interactivity": 100.999,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 28.887,
+              "throughput_per_gpu": 27.941,
               "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
             },
             {
@@ -2237,60 +2893,12 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.551,
+              "interactivity": 100.999,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 28.887,
+              "throughput_per_gpu": 27.941,
               "variant": "prefill batch tokens 32,768"
-            },
-            {
-              "concurrency": 8,
-              "config": {
-                "concurrency": 8,
-                "decode_enable_expert_parallel": true,
-                "decode_instances": 2,
-                "decode_long_prefill_token_threshold": 0,
-                "decode_tp": 16,
-                "num_instances": 6,
-                "prefill_enable_expert_parallel": true,
-                "prefill_instances": 4,
-                "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
-                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-                "tp": 8
-              },
-              "disaggregated": true,
-              "interactivity": 111.264,
-              "label": "4P TP8 + EP / 2D TP16 + EP",
-              "status": "front",
-              "sweep": "pd-dp1",
-              "throughput_per_gpu": 25.343,
-              "variant": ""
-            },
-            {
-              "concurrency": 8,
-              "config": {
-                "concurrency": 8,
-                "decode_enable_expert_parallel": true,
-                "decode_instances": 2,
-                "decode_long_prefill_token_threshold": 1024,
-                "decode_tp": 16,
-                "num_instances": 6,
-                "prefill_enable_expert_parallel": true,
-                "prefill_instances": 4,
-                "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
-                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-                "tp": 8
-              },
-              "disaggregated": true,
-              "interactivity": 111.264,
-              "label": "4P TP8 + EP / 2D TP16 + EP",
-              "status": "front",
-              "sweep": "pd-dp1",
-              "throughput_per_gpu": 25.343,
-              "variant": "decode prefill chunk 1,024"
             },
             {
               "concurrency": 8,
@@ -2309,11 +2917,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 111.282,
+              "interactivity": 105.814,
               "label": "4P TP8 + EP / 2D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 25.269,
+              "throughput_per_gpu": 24.215,
               "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
             },
             {
@@ -2333,11 +2941,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 111.282,
+              "interactivity": 105.814,
               "label": "4P TP8 + EP / 2D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 25.269,
+              "throughput_per_gpu": 24.215,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -2345,24 +2953,48 @@
               "config": {
                 "concurrency": 8,
                 "decode_enable_expert_parallel": true,
-                "decode_instances": 3,
+                "decode_instances": 2,
                 "decode_long_prefill_token_threshold": 0,
                 "decode_tp": 16,
-                "num_instances": 5,
+                "num_instances": 6,
                 "prefill_enable_expert_parallel": true,
-                "prefill_instances": 2,
+                "prefill_instances": 4,
                 "prefill_max_num_batched_tokens": 8192,
                 "prefill_tp": 8,
                 "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 119.493,
-              "label": "2P TP8 + EP / 3D TP16 + EP",
+              "interactivity": 105.878,
+              "label": "4P TP8 + EP / 2D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 18.155,
+              "throughput_per_gpu": 24.076,
               "variant": ""
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_long_prefill_token_threshold": 1024,
+                "decode_tp": 16,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 105.878,
+              "label": "4P TP8 + EP / 2D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 24.076,
+              "variant": "decode prefill chunk 1,024"
             },
             {
               "concurrency": 8,
@@ -2375,21 +3007,45 @@
                 "num_instances": 5,
                 "prefill_enable_expert_parallel": true,
                 "prefill_instances": 2,
-                "prefill_max_num_batched_tokens": 8192,
+                "prefill_max_num_batched_tokens": 32768,
                 "prefill_tp": 8,
                 "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 119.493,
+              "interactivity": 111.813,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 18.155,
-              "variant": "decode prefill chunk 1,024"
+              "throughput_per_gpu": 17.184,
+              "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 16,
+                "num_instances": 5,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 111.813,
+              "label": "2P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 17.184,
+              "variant": "prefill batch tokens 32,768"
             }
           ],
-          "points": 284,
+          "points": 279,
           "unrated": 0
         },
         "name": "pd-dp1",
@@ -2406,17 +3062,41 @@
                 "num_instances": 8,
                 "prefill_enable_expert_parallel": true,
                 "prefill_instances": 2,
-                "prefill_max_num_batched_tokens": 8192,
+                "prefill_max_num_batched_tokens": 32768,
                 "prefill_tp": 8,
                 "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-0d7cb7b841.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 83.433,
+              "interactivity": 80.289,
               "label": "2P/6D TP8 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 270.327,
+              "throughput_per_gpu": 258.852,
+              "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 32,
+              "config": {
+                "concurrency": 32,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 6,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 8,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 1,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 16,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-0d7cb7b841.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 80.592,
+              "label": "1P TP16 + EP / 6D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 247.201,
               "variant": ""
             },
             {
@@ -2436,11 +3116,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.297,
+              "interactivity": 100.338,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 171.759,
+              "throughput_per_gpu": 162.449,
               "variant": ""
             },
             {
@@ -2460,11 +3140,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.297,
+              "interactivity": 100.338,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 171.759,
+              "throughput_per_gpu": 162.449,
               "variant": "decode prefill chunk 1,024"
             },
             {
@@ -2484,11 +3164,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.551,
+              "interactivity": 100.999,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 167.58,
+              "throughput_per_gpu": 160.399,
               "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
             },
             {
@@ -2508,36 +3188,12 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.551,
+              "interactivity": 100.999,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 167.58,
+              "throughput_per_gpu": 160.399,
               "variant": "prefill batch tokens 32,768"
-            },
-            {
-              "concurrency": 8,
-              "config": {
-                "concurrency": 8,
-                "decode_enable_expert_parallel": true,
-                "decode_instances": 3,
-                "decode_long_prefill_token_threshold": 0,
-                "decode_tp": 16,
-                "num_instances": 5,
-                "prefill_enable_expert_parallel": true,
-                "prefill_instances": 2,
-                "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
-                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
-                "tp": 8
-              },
-              "disaggregated": true,
-              "interactivity": 119.493,
-              "label": "2P TP8 + EP / 3D TP16 + EP",
-              "status": "front",
-              "sweep": "pd-dp1",
-              "throughput_per_gpu": 104.942,
-              "variant": ""
             },
             {
               "concurrency": 8,
@@ -2550,21 +3206,45 @@
                 "num_instances": 5,
                 "prefill_enable_expert_parallel": true,
                 "prefill_instances": 2,
-                "prefill_max_num_batched_tokens": 8192,
+                "prefill_max_num_batched_tokens": 32768,
                 "prefill_tp": 8,
                 "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 119.493,
+              "interactivity": 111.813,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-dp1",
-              "throughput_per_gpu": 104.942,
-              "variant": "decode prefill chunk 1,024"
+              "throughput_per_gpu": 99.329,
+              "variant": "decode prefill chunk 1,024 \u00b7 prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 3,
+                "decode_long_prefill_token_threshold": 0,
+                "decode_tp": 16,
+                "num_instances": 5,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 2,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/kimi-k2-5-h200-multidoc-pd/routing/pd-prefix-based-f0363a9dfc.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 111.813,
+              "label": "2P TP8 + EP / 3D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-dp1",
+              "throughput_per_gpu": 99.329,
+              "variant": "prefill batch tokens 32,768"
             }
           ],
-          "points": 284,
+          "points": 279,
           "unrated": 0
         }
       },
@@ -2587,12 +3267,35 @@
                 "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 78.279,
+              "interactivity": 75.457,
               "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 66.763,
+              "throughput_per_gpu": 64.635,
               "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_tp": 8,
+                "num_instances": 5,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 16,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 75.501,
+              "label": "3P TP16 + EP / 2D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 64.507,
+              "variant": ""
             },
             {
               "concurrency": 32,
@@ -2604,18 +3307,18 @@
                 "num_instances": 8,
                 "prefill_enable_expert_parallel": true,
                 "prefill_instances": 4,
-                "prefill_max_num_batched_tokens": 8192,
+                "prefill_max_num_batched_tokens": 32768,
                 "prefill_tp": 8,
                 "router_config": "routing/pd-always.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 78.812,
+              "interactivity": 76.153,
               "label": "4P/4D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 65.599,
-              "variant": ""
+              "throughput_per_gpu": 62.957,
+              "variant": "prefill batch tokens 32,768"
             },
             {
               "concurrency": 16,
@@ -2633,11 +3336,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 87.627,
+              "interactivity": 85.032,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 50.857,
+              "throughput_per_gpu": 48.221,
               "variant": ""
             },
             {
@@ -2656,11 +3359,34 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 88.374,
+              "interactivity": 85.138,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 50.152,
+              "throughput_per_gpu": 47.03,
+              "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_tp": 8,
+                "num_instances": 5,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 16,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 16
+              },
+              "disaggregated": true,
+              "interactivity": 90.57,
+              "label": "3P TP16 + EP / 2D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 41.904,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -2679,12 +3405,35 @@
                 "tp": 16
               },
               "disaggregated": true,
-              "interactivity": 95.214,
+              "interactivity": 90.644,
               "label": "3P TP16 + EP / 2D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 43.832,
+              "throughput_per_gpu": 41.895,
               "variant": ""
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 4,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 92.252,
+              "label": "4P/4D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 39.791,
+              "variant": "prefill batch tokens 32,768"
             },
             {
               "concurrency": 16,
@@ -2702,12 +3451,35 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 96.83,
+              "interactivity": 92.565,
               "label": "4P/4D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 41.465,
+              "throughput_per_gpu": 39.397,
               "variant": ""
+            },
+            {
+              "concurrency": 16,
+              "config": {
+                "concurrency": 16,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 5,
+                "decode_tp": 8,
+                "num_instances": 8,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 3,
+                "prefill_max_num_batched_tokens": 32768,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 94.226,
+              "label": "3P/5D TP8 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 31.69,
+              "variant": "prefill batch tokens 32,768"
             },
             {
               "concurrency": 16,
@@ -2725,11 +3497,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 99.783,
+              "interactivity": 94.59,
               "label": "3P/5D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 33.922,
+              "throughput_per_gpu": 31.466,
               "variant": ""
             },
             {
@@ -2748,11 +3520,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 103.013,
+              "interactivity": 97.344,
               "label": "5P/3D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 32.052,
+              "throughput_per_gpu": 30.102,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -2771,11 +3543,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.297,
+              "interactivity": 100.338,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 29.871,
+              "throughput_per_gpu": 28.365,
               "variant": ""
             },
             {
@@ -2794,35 +3566,12 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.551,
+              "interactivity": 100.999,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 28.887,
+              "throughput_per_gpu": 27.941,
               "variant": "prefill batch tokens 32,768"
-            },
-            {
-              "concurrency": 8,
-              "config": {
-                "concurrency": 8,
-                "decode_enable_expert_parallel": true,
-                "decode_instances": 2,
-                "decode_tp": 16,
-                "num_instances": 6,
-                "prefill_enable_expert_parallel": true,
-                "prefill_instances": 4,
-                "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
-                "router_config": "routing/pd-always.yaml",
-                "tp": 8
-              },
-              "disaggregated": true,
-              "interactivity": 111.264,
-              "label": "4P TP8 + EP / 2D TP16 + EP",
-              "status": "front",
-              "sweep": "pd-always",
-              "throughput_per_gpu": 25.343,
-              "variant": ""
             },
             {
               "concurrency": 8,
@@ -2840,12 +3589,35 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 111.282,
+              "interactivity": 105.814,
               "label": "4P TP8 + EP / 2D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 25.269,
+              "throughput_per_gpu": 24.215,
               "variant": "prefill batch tokens 32,768"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 2,
+                "decode_tp": 16,
+                "num_instances": 6,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 4,
+                "prefill_max_num_batched_tokens": 8192,
+                "prefill_tp": 8,
+                "router_config": "routing/pd-always.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 105.878,
+              "label": "4P TP8 + EP / 2D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-always",
+              "throughput_per_gpu": 24.076,
+              "variant": ""
             },
             {
               "concurrency": 8,
@@ -2857,21 +3629,21 @@
                 "num_instances": 5,
                 "prefill_enable_expert_parallel": true,
                 "prefill_instances": 2,
-                "prefill_max_num_batched_tokens": 8192,
+                "prefill_max_num_batched_tokens": 32768,
                 "prefill_tp": 8,
                 "router_config": "routing/pd-always.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 119.493,
+              "interactivity": 111.813,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 18.155,
-              "variant": ""
+              "throughput_per_gpu": 17.184,
+              "variant": "prefill batch tokens 32,768"
             }
           ],
-          "points": 42,
+          "points": 41,
           "unrated": 0
         },
         "name": "pd-always",
@@ -2893,35 +3665,12 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 78.775,
+              "interactivity": 76.153,
               "label": "4P/4D TP8 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 249.352,
+              "throughput_per_gpu": 240.245,
               "variant": "prefill batch tokens 32,768"
-            },
-            {
-              "concurrency": 32,
-              "config": {
-                "concurrency": 32,
-                "decode_enable_expert_parallel": true,
-                "decode_instances": 4,
-                "decode_tp": 8,
-                "num_instances": 8,
-                "prefill_enable_expert_parallel": true,
-                "prefill_instances": 4,
-                "prefill_max_num_batched_tokens": 8192,
-                "prefill_tp": 8,
-                "router_config": "routing/pd-always.yaml",
-                "tp": 8
-              },
-              "disaggregated": true,
-              "interactivity": 78.812,
-              "label": "4P/4D TP8 + EP",
-              "status": "front",
-              "sweep": "pd-always",
-              "throughput_per_gpu": 248.956,
-              "variant": ""
             },
             {
               "concurrency": 16,
@@ -2939,11 +3688,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.297,
+              "interactivity": 100.338,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 171.759,
+              "throughput_per_gpu": 162.449,
               "variant": ""
             },
             {
@@ -2962,11 +3711,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 105.551,
+              "interactivity": 100.999,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 167.58,
+              "throughput_per_gpu": 160.399,
               "variant": "prefill batch tokens 32,768"
             },
             {
@@ -2979,21 +3728,21 @@
                 "num_instances": 5,
                 "prefill_enable_expert_parallel": true,
                 "prefill_instances": 2,
-                "prefill_max_num_batched_tokens": 8192,
+                "prefill_max_num_batched_tokens": 32768,
                 "prefill_tp": 8,
                 "router_config": "routing/pd-always.yaml",
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 119.493,
+              "interactivity": 111.813,
               "label": "2P TP8 + EP / 3D TP16 + EP",
               "status": "front",
               "sweep": "pd-always",
-              "throughput_per_gpu": 104.942,
-              "variant": ""
+              "throughput_per_gpu": 99.329,
+              "variant": "prefill batch tokens 32,768"
             }
           ],
-          "points": 42,
+          "points": 41,
           "unrated": 0
         }
       }
@@ -3006,8 +3755,8 @@
     }
   },
   "outcomes": {
-    "served": 438,
-    "slo_miss": 512
+    "served": 432,
+    "slo_miss": 518
   },
   "ranking": {
     "description": "max output tok/s per accelerator subject to the scenario's SLOs",
@@ -3028,16 +3777,16 @@
     {
       "name": "pd-dp1",
       "outcomes": {
-        "served": 284,
-        "slo_miss": 376
+        "served": 279,
+        "slo_miss": 381
       },
       "refusals": []
     },
     {
       "name": "pd-always",
       "outcomes": {
-        "served": 42,
-        "slo_miss": 68
+        "served": 41,
+        "slo_miss": 69
       },
       "refusals": []
     }

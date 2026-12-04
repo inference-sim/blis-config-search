@@ -1843,9 +1843,8 @@ def build_cmd(blis, catalog, registry, scenarios_dir, scenario_name, workload, n
     cmd += _data_args(catalog, registry)
     if resolve_defaults(blis, defaults):
         cmd += ["--defaults-filepath", resolve_defaults(blis, defaults)]
-    if workload:
-        # Still passed for provenance (it names the preset in the recorded cmd), but it does NOT
-        # decide the traffic under --concurrency -- the shape flags below do. See WORKLOAD_IGNORED.
+    if workload and not shape:
+        # The shape flags carry the preset; v0.22.0 refuses --workload <preset> beside them.
         cmd += ["--workload", workload]
     for flag, value in sorted((shape or {}).items()):
         cmd += [flag, str(value)]

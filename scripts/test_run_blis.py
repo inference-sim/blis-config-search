@@ -1024,6 +1024,7 @@ class WorkloadShapeIsPassedExplicitly(unittest.TestCase):
                                  None, {}, {"--prompt-tokens": 10240, "--output-tokens": 1536})
         self.assertIn("--prompt-tokens", cmd)
         self.assertEqual(cmd[cmd.index("--prompt-tokens") + 1], "10240")
+        self.assertNotIn("--workload", cmd)
 
 
     def test_a_yaml_result_document_parses_like_the_json_one(self):

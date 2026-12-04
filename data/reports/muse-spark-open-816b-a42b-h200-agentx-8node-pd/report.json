@@ -10,7 +10,7 @@
     },
     {
       "h": "What was found",
-      "html": "<strong>8x TP8 + EP (prefill chunk 2,048)</strong>, from the <em>colocated-tuned</em> sweep, reached 38.23 tok/s/accelerator (2446.8 tok/s across the fleet) at concurrency 128 while holding the scenario's SLOs. 40 runs were refused and are not counted as misses: 6 configurations (24 runs): scenario: colocated pool: Muse-Spark on h200 (compute capability 9.0) requires data parallelism 1 and prefill-context parallelism 1 (got dp 4, pcp 0): its MoE layers take the route-major Marlin path on Hopper, which vLLM refuses to build with more (\"MuseSpark1x Triton/Marlin currently requires DP1 and PCP1\", vllm/models/muse_spark/nvidia/muse_moe_runner.py:140-146@0f6b2619). Blackwell is not affected; 2 configurations (8 runs): scenario: colocated pool: Muse-Spark on h200 (compute capability 9.0) requires data parallelism 1 and prefill-context parallelism 1 (got dp 2, pcp 0): its MoE layers take the route-major Marlin path on Hopper, which vLLM refuses to build with more (\"MuseSpark1x Triton/Marlin currently requires DP1 and PCP1\", vllm/models/muse_spark/nvidia/muse_moe_runner.py:140-146@0f6b2619). Blackwell is not affected; 2 configurations (8 runs): scenario: colocated pool: Muse-Spark on h200 (compute capability 9.0) requires data parallelism 1 and prefill-context parallelism 1 (got dp 8, pcp 0): its MoE layers take the route-major Marlin path on Hopper, which vLLM refuses to build with more (\"MuseSpark1x Triton/Marlin currently requires DP1 and PCP1\", vllm/models/muse_spark/nvidia/muse_moe_runner.py:140-146@0f6b2619). Blackwell is not affected. Ranking: max output tok/s per accelerator subject to the scenario's SLOs."
+      "html": "<strong>8x TP8 + EP (prefill chunk 2,048)</strong>, from the <em>colocated-tuned</em> sweep, reached 37.39 tok/s/accelerator (2392.8 tok/s across the fleet) at concurrency 128 while holding the scenario's SLOs. 40 runs were refused and are not counted as misses: 6 configurations (24 runs): scenario: colocated pool: Muse-Spark on h200 (compute capability 9.0) requires data parallelism 1 and prefill-context parallelism 1 (got dp 4, pcp 0): its MoE layers take the route-major Marlin path on Hopper, which vLLM refuses to build with more (\"MuseSpark1x Triton/Marlin currently requires DP1 and PCP1\", vllm/models/muse_spark/nvidia/muse_moe_runner.py:140-146@0f6b2619). Blackwell is not affected; 2 configurations (8 runs): scenario: colocated pool: Muse-Spark on h200 (compute capability 9.0) requires data parallelism 1 and prefill-context parallelism 1 (got dp 2, pcp 0): its MoE layers take the route-major Marlin path on Hopper, which vLLM refuses to build with more (\"MuseSpark1x Triton/Marlin currently requires DP1 and PCP1\", vllm/models/muse_spark/nvidia/muse_moe_runner.py:140-146@0f6b2619). Blackwell is not affected; 2 configurations (8 runs): scenario: colocated pool: Muse-Spark on h200 (compute capability 9.0) requires data parallelism 1 and prefill-context parallelism 1 (got dp 8, pcp 0): its MoE layers take the route-major Marlin path on Hopper, which vLLM refuses to build with more (\"MuseSpark1x Triton/Marlin currently requires DP1 and PCP1\", vllm/models/muse_spark/nvidia/muse_moe_runner.py:140-146@0f6b2619). Blackwell is not affected. Ranking: max output tok/s per accelerator subject to the scenario's SLOs."
     },
     {
       "h": "What to run",
@@ -36,7 +36,7 @@
       "num": 2,
       "prose": [
         "Eight single-node TP8 instances should lead, since wider dp groups pay cross-node IB all-to-all for little extra batch.",
-        "Measured: best was <strong>8x TP8 + EP</strong> at 37.03 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>8x TP8 + EP</strong> at 37.19 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: colocated"
     },
@@ -45,7 +45,7 @@
       "num": 3,
       "prose": [
         "A bigger token budget with a long-prefill cap should hold ITL to higher load, narrowing what P/D can win.",
-        "Measured: best was <strong>8x TP8 + EP (prefill chunk 2,048)</strong> at 38.23 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>8x TP8 + EP (prefill chunk 2,048)</strong> at 37.39 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: colocated-tuned"
     },

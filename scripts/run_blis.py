@@ -576,8 +576,8 @@ def is_dsa_model(catalog, model):
     return _DSA_CACHE[key]
 
 
-# `blis run --workload <preset>` is SILENTLY IGNORED in closed-loop mode, which is the only mode
-# a sweep uses. cmd/root.go resolves the workload as an if/else chain:
+# `blis run --workload <preset>` is never read in closed-loop mode, which is the only mode a sweep
+# uses; before v0.22.0 it was SILENTLY IGNORED, and v0.22.0 refuses it beside the shape flags. cmd/root.go resolves the workload as an if/else chain:
 #
 #     --workload-spec  ->  concurrency > 0  ->  workloadType == "distribution"  ->  preset loader
 #
@@ -594,9 +594,9 @@ def is_dsa_model(catalog, model):
 # concurrency branch reads exactly those CLI flags. So read the preset out of the catalog and pass
 # its shape explicitly, which makes the closed-loop run price the traffic it claims.
 WORKLOAD_IGNORED = (
-    "`--workload <preset>` is ignored when --concurrency is set (cmd/root.go resolves the "
-    "concurrency branch before the preset loader), so the preset's shape is passed as explicit "
-    "--prompt-tokens/--output-tokens flags instead")
+    "`--workload <preset>` is never read when --concurrency is set (cmd/root.go resolves the "
+    "concurrency branch before the preset loader; v0.22.0 refuses it beside the shape flags), so "
+    "the preset's shape is passed as explicit --prompt-tokens/--output-tokens flags instead")
 # preset YAML key -> the CLI flag carrying it on a closed-loop run.
 PRESET_SHAPE_FLAGS = (
     ("prompt", "tokens", "--prompt-tokens"),
@@ -1790,7 +1790,7 @@ def build_replay_cmd(blis, catalog, registry, scenarios_dir, scenario_name, seed
 
     A replay is a different subcommand, not a --workload value: `blis run --workload agentx-mvp`
     cannot replay one (the preset reader refuses a replay, and in concurrency mode --workload is
-    not even read -- see WORKLOAD_IGNORED). The corpus is real recorded traffic, so there is no
+    never read, and is refused beside the shape flags -- see WORKLOAD_IGNORED). The corpus is real recorded traffic, so there is no
     ISL/OSL to synthesize and no --num-requests: the sending window (--benchmark-duration) and the
     lane count bound the run instead.
 

@@ -369,7 +369,7 @@ def _match_key(sweep, conc, cfg, drop):
 
 
 # Flags dropped from the shown command: inert for a rerun (LoRA defaults are compiled in, the
-# corpus cache changes no output) or a label BLIS ignores under --concurrency (WORKLOAD_IGNORED).
+# corpus cache changes no output) or a label BLIS never reads under --concurrency (WORKLOAD_IGNORED).
 INERT_FLAGS = {"--defaults-filepath", "--corpus-cache", "--workload"}
 
 

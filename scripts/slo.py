@@ -181,14 +181,10 @@ def floor_rate(slo_ms):
 
 
 def worst(run, g):
-    """(worst, missing) of a gate's figure on a run. A legacy key reads the slot it always read
-    (worst_metric over the flat record); a rate (interactivity_mean) its lowest value; every other
-    key the Result's own figure."""
-    if g.get("rate"):
-        return run_blis.worst_rate(run, g["figure"])
-    if g["key"] in LEGACY:
-        return run_blis.worst_metric(run, "itl_p99_ms" if g["key"] == "itl_p99" else f"{g['key']}_ms")
-    return run_blis.worst_figure(run, g["figure"])
+    """Read a gate on its selected scope; preserve legacy key and rate handling."""
+    legacy = g["key"] in LEGACY
+    figure = "itl_p99_ms" if g["key"] == "itl_p99" else g["figure"]
+    return run_blis.slo_metric_value(run, figure, legacy=legacy, rate=bool(g.get("rate")))
 
 
 def unreported(run, slo_ms):

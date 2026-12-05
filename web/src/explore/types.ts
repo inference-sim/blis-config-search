@@ -51,8 +51,9 @@ export interface ExploreData {
   routers: Record<string, Router>
   /** The spec.yaml this report was swept from, as written. */
   spec_yaml: string
-  /** The figure tok/s per user is 1000 over (worst instance), when the spec states its statistic; absent means TPOT p99. */
+  /** The stated per-user figure; slo_scope selects pooled or worst-instance values. */
   per_user_of?: string
+  slo_scope?: "cluster" | "worst_instance"
   /** The stack that priced the report and a script installing it; null for a ledger with no pinned_stack. */
   setup?: Setup | null
 }

@@ -92,6 +92,11 @@
           "type": "string",
           "minLength": 1
         },
+        "slo_scope": {
+          "description": "Choose pooled cluster figures or the worst-instance guard for latency SLOs and per-user rates.",
+          "enum": ["cluster", "worst_instance"],
+          "default": "worst_instance"
+        },
         "hardware": {
           "description": "Scenario hardware key, e.g. h100. One per experiment.",
           "type": "string",

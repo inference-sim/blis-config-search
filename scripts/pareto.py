@@ -132,7 +132,10 @@ def describe(objective, per_user=None):
     """One line saying which ranking and objective a report used; `per_user` is the stated per-user
     basis (run_experiment.per_user_basis), which the front's x is then on."""
     form, metric = THROUGHPUT_FORMS[objective["throughput"]][1], X_METRIC
-    if per_user and per_user["of"] == MEAN_RATE:
+    if per_user and per_user.get("scope") == "cluster":
+        metric = (f"tok/s/user (cluster {MEAN_RATE})" if per_user["of"] == MEAN_RATE
+                  else f"tok/s/user (1000 / cluster {per_user['of']})")
+    elif per_user and per_user["of"] == MEAN_RATE:
         metric = f"tok/s/user (the worst instance's {MEAN_RATE}, the mean of each request's tok/s)"
     elif per_user:
         metric = f"tok/s/user (1000 / the worst instance's {per_user['of']})"

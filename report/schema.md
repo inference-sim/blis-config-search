@@ -119,6 +119,13 @@ statistic is a `tpot_<stat>` cap keeps `1000 / tpot_<stat>_ms`, labelled so in `
 report states this in `scenario.json` (`basis`, `scope`) and in its meta line. A ledger that mixes
 records with and without a basis is flagged, not rendered as one comparison.
 
+An experiment may opt into `scenario.slo_scope: cluster`. Its latency gates read the Result's
+pooled measured-window figures, and its per-user rate, interactivity floor and stated Pareto
+rate axis use that same scope. The selected scope is kept as `slo_scope: cluster` on ledger
+records and `scenario.json`, and as `scope: cluster` in the floor and Pareto basis. Missing
+pooled figures cannot fall back to instance figures. Omitting the option, or selecting
+`worst_instance`, preserves the instance guard described above.
+
 ### `runs.jsonl` records
 
 A record keeps the run's inputs and outputs as written. The fields added with the measured window:

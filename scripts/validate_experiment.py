@@ -1472,7 +1472,7 @@ def validate(spec, blis, routing_dir=ROUTING_DIR, catalog=None, fields=None, rou
         sc = {}
     else:
         known_sc = {"model", "hardware", "workload", "workload_spec", "gpus", "slo", "concurrency",
-                    "seed", "engine", "engine_kind", "replay", "cluster", "acceptance", "routing"}
+                    "seed", "engine", "engine_kind", "replay", "cluster", "acceptance", "routing", "slo_scope"}
         for key in sc:
             if key not in known_sc:
                 errs.append(f"scenario.{key}: unknown key "
@@ -1485,6 +1485,8 @@ def validate(spec, blis, routing_dir=ROUTING_DIR, catalog=None, fields=None, rou
         errs.extend(scenario_identity_errors(sc, blis, catalog))
         errs.extend(cluster_errors(sc, blis, catalog))
         errs.extend(replay_errors(sc))
+        if sc.get("slo_scope", "worst_instance") not in ("cluster", "worst_instance"):
+            errs.append("scenario.slo_scope: must be cluster or worst_instance")
         errs.extend(scenario_pin_errors(sc, registry, catalog))
         gpus = sc.get("gpus")
         if not isinstance(gpus, int) or isinstance(gpus, bool) or gpus < 1:

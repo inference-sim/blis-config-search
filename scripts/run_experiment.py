@@ -628,23 +628,34 @@ def floor_rate_from(slo_ms):
     return slo.floor_rate(slo_ms)
 
 
-def per_user_basis(spec_slo):
+def per_user_basis(spec_slo, scope="worst_instance"):
     """What the per-user rate is on, for a report that states its statistic (DEV-8), or None when
     the spec states none and the rate keeps its p99 default."""
     stat, stated = slo.per_user(spec_slo)
     if not stated:
         return None
     of = slo.per_user_of(spec_slo)
+    if scope == "cluster":
+        return {"statistic": stat, "of": of, "scope": scope}
     # A TPOT's worst instance is its max; a rate's (interactivity_mean) is its min.
     return {"statistic": stat, "of": of,
             "aggregate": "min" if of == run_blis.MEAN_RATE else "max", "over": "instance"}
 
 
+def apply_slo_scope(rec, scope, limits):
+    """Keep the selection policy beside the raw metrics for report regeneration."""
+    if scope == "cluster":
+        rec["slo_scope"] = scope
+        rec["feasibility_aggregate"] = {"scope": "cluster", "metrics": slo.figures(limits)}
+    elif rec.pop("slo_scope", None) == "cluster":
+        rec["feasibility_aggregate"] = {**run_blis.FEASIBILITY_AGGREGATE,
+                                        "metrics": slo.figures(limits)}
+
+
 def servable(rec, slo_ms, gpus=None):
     """(ok, why_not) for one run against the spec's SLOs.
 
-    Every latency gate is judged on the worst instance (slo.worst) -- the basis the report displays --
-    so a config the sweeper rejects is never one the report shows as passing.
+    Every latency gate uses the selected scope, as do the report and per-user rate.
     A declared SLO whose metric is missing counts as a FAILURE, not a silent pass.
     """
     if rec.get("returncode") != 0:
@@ -664,11 +675,7 @@ def servable(rec, slo_ms, gpus=None):
     for g in slo.gates(slo_ms):
         if g["kind"] == "throughput" or not g["limit"]:
             continue
-        # Worst instance for every gate, like report.py's _feasible -- NOT the cluster aggregate, which
-        # can sit under the cap while one instance is over it. TTFT is the sharpest case: it is a
-        # prefill-pool property, so on a disaggregated run one slow prefill instance is exactly what
-        # an aggregate hides (susiejojo review). TPOT is per token, so what speculation gains is in it
-        # and it is compared as it is (no acceptance-length division).
+        # The selected scope also drives the displayed rate and Pareto axis.
         value, missing = slo.worst(rec, g)
         if missing or value is None:
             return False, f"{g['key']} SLO declared but not measured"
@@ -676,7 +683,8 @@ def servable(rec, slo_ms, gpus=None):
             rate = value if g.get("rate") else (1000.0 / value if value else 0.0)
             if rate < g["limit"]:
                 return False, (f"{g['key']} {rate:.1f} tok/s/user < {g['limit']:g} tok/s/user "
-                               + ("(worst instance)" if g.get("rate") else f"({g['figure']} {value:.1f} ms)"))
+                               + (("(cluster)" if run_blis.slo_scope(rec) == "cluster" else "(worst instance)")
+                                  if g.get("rate") else f"({g['figure']} {value:.1f} ms)"))
         elif value > g["limit"]:
             return False, f"{g['key']} {value:.1f} ms > {g['limit']:g} ms"
     return True, None
@@ -684,20 +692,21 @@ def servable(rec, slo_ms, gpus=None):
 
 def run_row(rec, cand, label, variant, sweep_name, concurrency, gpus, slo_ms=None, spec_slo=None):
     """One ledger row's derived fields, on the same bases report.py uses. `spec_slo` states the
-    per-user statistic; with it, the row also carries the worst instance's figure of each gate a
+    per-user statistic; with it, the row also carries the selected figure of each gate a
     legacy key does not already record."""
     m = rec.get("metrics") or {}
     tps = m.get("tokens_per_sec")
     stat, stated = slo.per_user(spec_slo)
     pu, _basis, _itl = run_blis.per_user_rate(rec, stat, slo.per_user_of(spec_slo) if stated else None)
-    worst, missing = run_blis.worst_itl_p99(rec)
+    worst, missing = run_blis.slo_metric_value(rec, "itl_p99_ms", legacy=True)
     # Recorded on the basis `servable` JUDGES on, with the aggregate kept beside it as for ITL: a
     # row showing a passing aggregate next to an infeasible verdict is unreadable.
-    worst_ttft, ttft_missing = run_blis.worst_metric(rec, "ttft_p99_ms")
+    worst_ttft, ttft_missing = run_blis.slo_metric_value(rec, "ttft_p99_ms", legacy=True)
     inter, inter_basis = pareto.interactivity_of(rec)
     acc = (rec.get("deployment") or {}).get("acceptance")
     return {
         "sweep": sweep_name, "label": label, "variant": variant,
+        **({"slo_scope": "cluster"} if run_blis.slo_scope(rec) == "cluster" else {}),
         "concurrency": concurrency, "gpus": gpus,
         "tokens_per_sec": round(tps, 1) if tps else None,
         "tokens_per_sec_per_gpu": round(tps / gpus, 2) if tps and gpus else None,
@@ -893,7 +902,8 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
     workload = sc.get("workload") or workload_spec_label(workload_spec)
     concurrency = list(sc["concurrency"])
     slo_ms = slo_limits(sc.get("slo"))
-    per_user = per_user_basis(sc.get("slo"))
+    slo_scope = sc.get("slo_scope", "worst_instance")
+    per_user = per_user_basis(sc.get("slo"), slo_scope)
     # A key other than the legacy p99 caps: each record then names the figures this spec gates on.
     restated = any(k not in slo.LEGACY and k != slo.THROUGHPUT for k in slo_ms)
     shared_engine = dict(sc.get("engine") or {})
@@ -1040,6 +1050,7 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
             if router_rec:
                 rec["router_file"] = router_rec
             _relativize_cmd(rec, out_dir)
+            apply_slo_scope(rec, slo_scope, slo_ms)
             refused = slo.unreported(rec, slo_ms)
             if refused:
                 raise SystemExit(f"{name}: {refused[1]}. A statistic the Result does not report is "
@@ -1092,6 +1103,7 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
                                    data_override=data_override, acceptance=acceptance_pin,
                                    routing=routing_pin)
             if journal:
+                apply_slo_scope(rec, slo_scope, slo_ms)
                 journal.append({**rec, "sweep": sname})
             return _row_of(idx, rec, cfg, label, variant, c, router_rec)
 
@@ -1175,7 +1187,8 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
         # per-request TPOT, because the decode-step interval is not per request (inference-sim #2087).
         "basis": run_blis.BASIS,
         # Restated only for a spec that states another key, so a committed report keeps its bytes.
-        "scope": ("cluster; worst instance for every latency gate" if restated
+        "scope": ("cluster; pooled request figures for every latency gate" if slo_scope == "cluster"
+                  else "cluster; worst instance for every latency gate" if restated
                   else "cluster; worst instance for TTFT and end-to-end gates"),
         "interactivity_floor": {"tok_per_s_per_user": floor_rate_from(slo_ms),
                                 **(per_user or {})},
@@ -1959,8 +1972,9 @@ def _scenario_json(spec, report):
                      if sc.get("replay") else {"preset": sc["workload"]}),
         "objective": report.get("objective", SCALAR_OBJECTIVE),
         "basis": report["basis"], "scope": report["scope"],
+        **({"slo_scope": "cluster"} if spec.get("scenario", {}).get("slo_scope") == "cluster" else {}),
         "interactivity_floor": ({"tok_per_s_per_user": floor["tok_per_s_per_user"],
-                                 **{k: floor[k] for k in ("statistic", "of", "aggregate", "over")
+                                 **{k: floor[k] for k in ("statistic", "of", "aggregate", "over", "scope")
                                     if k in floor}}
                                 if floor.get("tok_per_s_per_user") else {}),
         "slos": sc.get("slo") or {},

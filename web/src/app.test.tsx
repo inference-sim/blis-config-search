@@ -854,6 +854,8 @@ describe('scenario SLO chips', () => {
     expect(perUserNote('tpot_p90_ms')).toBe('tok/s per user = 1000 / worst-instance tpot_p90_ms')
     // interactivity_mean is itself the rate (the mean of each request's tok/s), not a TPOT
     expect(perUserNote('interactivity_mean')).toBe('tok/s per user = worst-instance interactivity_mean')
+    expect(perUserNote('tpot_p90_ms', 'cluster')).toBe('tok/s per user = 1000 / cluster tpot_p90_ms')
+    expect(perUserNote('interactivity_mean', 'cluster')).toBe('tok/s per user = cluster interactivity_mean')
     expect(perUserNote(undefined)).toBeNull()
   })
 })

@@ -774,6 +774,25 @@ def run_acceptance(run):
     return al if al > 0 else None
 
 
+def slo_scope(run):
+    """The experiment's selected scope; old records retain the instance guard."""
+    return run.get("slo_scope", "worst_instance")
+
+
+def slo_metric_value(run, figure, *, legacy=False, rate=False):
+    """Select one SLO figure without changing the underlying global or instance data."""
+    if slo_scope(run) == "cluster":
+        name = "tpot_p99_ms" if figure == "itl_p99_ms" else figure
+        measured = (run.get("measured") or {}).get("metrics") or {}
+        value = _figure(measured.get(name))
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return float(value), False
+        return None, True
+    if rate:
+        return worst_rate(run, figure)
+    return worst_metric(run, figure) if legacy else worst_figure(run, figure)
+
+
 def worst_metric(run, key):
     """The WORST (max) value of `key` across the cluster aggregate AND every per-instance metric.
 
@@ -856,7 +875,7 @@ def per_user_rate(run, stat=None, of=None):
     the slow end, since 1000 / x is monotonic. TPOT is per request and per TOKEN, so what
     speculation gains is already in it: there is no acceptance factor to apply (the engine's decode-step
     interval, which was per step and needed one, is no longer the gate). The basis is the WORST
-    INSTANCE, not the aggregate, because that is what the floor promises every user. Scoring the
+    INSTANCE by default; an explicit cluster scope selects the pooled Result figure. Scoring the
     displayed rate on the aggregate while testing feasibility on the worst instance is how a row came
     to be shown at 101.9 tok/s/user and simultaneously marked infeasible at 31.8 ms.
 
@@ -869,10 +888,10 @@ def per_user_rate(run, stat=None, of=None):
     no change.
     """
     if of == MEAN_RATE:
-        rate, missing = worst_rate(run, MEAN_RATE)
+        rate, missing = slo_metric_value(run, MEAN_RATE, rate=True)
         return (None, "", None) if missing or not rate else (rate, "", None)
-    tpot, missing = (worst_itl_p99(run) if stat in (None, "p99")
-                     else worst_figure(run, f"tpot_{stat}_ms"))
+    tpot, missing = (slo_metric_value(run, "itl_p99_ms", legacy=True) if stat in (None, "p99")
+                     else slo_metric_value(run, f"tpot_{stat}_ms"))
     if missing or not tpot:
         return None, "", None
     return 1000.0 / tpot, "", tpot

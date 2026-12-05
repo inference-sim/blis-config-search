@@ -132,7 +132,8 @@ def validate_and_project(run_dir):
             # A spec that states the per-user statistic: say which figure the rate is on (DEV-8); a
             # rate (interactivity_mean) is the figure itself, a TPOT is 1000 over it.
             rate = str(floor["of"]).startswith("interactivity_")
-            floor_str += f" ({'' if rate else '1000 / '}worst-instance {floor['of']})"
+            scope = "cluster" if floor.get("scope") == "cluster" else "worst-instance"
+            floor_str += f" ({'' if rate else '1000 / '}{scope} {floor['of']})"
 
     # A ledger mixing seeds or stacks is not one comparison; say so on the card.
     split = report_py.provenance_split(runs)

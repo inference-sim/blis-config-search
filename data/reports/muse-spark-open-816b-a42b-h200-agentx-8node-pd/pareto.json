@@ -139,12 +139,12 @@
   "finalists": [
     {
       "at_c_use": {
-        "interactivity": 36.367,
-        "itl_p99_ms": 271.381,
-        "tok_per_s_per_user": 3.7,
-        "tokens_per_sec": 2379.9,
-        "tokens_per_sec_per_gpu": 37.19,
-        "total_tokens_per_sec_per_gpu": 3814.524
+        "interactivity": 33.781,
+        "itl_p99_ms": 302.615,
+        "tok_per_s_per_user": 3.3,
+        "tokens_per_sec": 2273.1,
+        "tokens_per_sec_per_gpu": 35.52,
+        "total_tokens_per_sec_per_gpu": 3650.016
       },
       "c_star": 128,
       "c_use": 128,
@@ -159,35 +159,35 @@
       "curve": [
         {
           "concurrency": 64,
-          "itl_p99_ms": 43.66,
+          "itl_p99_ms": 48.798,
           "preemption_count": 0,
-          "tok_per_s_per_user": 22.9,
-          "tokens_per_sec": 1689.4,
-          "ttft_p99_ms": 16242.2
+          "tok_per_s_per_user": 20.5,
+          "tokens_per_sec": 1637.6,
+          "ttft_p99_ms": 9012.4
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 271.381,
+          "itl_p99_ms": 302.615,
           "preemption_count": 0,
-          "tok_per_s_per_user": 3.7,
-          "tokens_per_sec": 2379.9,
-          "ttft_p99_ms": 31058.5
+          "tok_per_s_per_user": 3.3,
+          "tokens_per_sec": 2273.1,
+          "ttft_p99_ms": 29532.2
         },
         {
           "concurrency": 256,
-          "itl_p99_ms": 667.089,
+          "itl_p99_ms": 659.89,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
-          "tokens_per_sec": 862.2,
-          "ttft_p99_ms": 336697.4
+          "tokens_per_sec": 823.1,
+          "ttft_p99_ms": 250315.4
         },
         {
           "concurrency": 512,
-          "itl_p99_ms": 660.2,
-          "preemption_count": 0,
+          "itl_p99_ms": 673.64,
+          "preemption_count": 4,
           "tok_per_s_per_user": 1.5,
-          "tokens_per_sec": 657.2,
-          "ttft_p99_ms": 761384.6
+          "tokens_per_sec": 649.4,
+          "ttft_p99_ms": 714322.7
         }
       ],
       "gpus": 64,
@@ -197,12 +197,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 35.165,
-        "itl_p99_ms": 258.057,
-        "tok_per_s_per_user": 3.9,
-        "tokens_per_sec": 2392.8,
-        "tokens_per_sec_per_gpu": 37.39,
-        "total_tokens_per_sec_per_gpu": 3821.045
+        "interactivity": 33.836,
+        "itl_p99_ms": 247.805,
+        "tok_per_s_per_user": 4.0,
+        "tokens_per_sec": 2400.3,
+        "tokens_per_sec_per_gpu": 37.5,
+        "total_tokens_per_sec_per_gpu": 3833.291
       },
       "c_star": 128,
       "c_use": 128,
@@ -219,35 +219,35 @@
       "curve": [
         {
           "concurrency": 64,
-          "itl_p99_ms": 66.041,
+          "itl_p99_ms": 73.935,
           "preemption_count": 0,
-          "tok_per_s_per_user": 15.1,
-          "tokens_per_sec": 1686.6,
-          "ttft_p99_ms": 9742.6
+          "tok_per_s_per_user": 13.5,
+          "tokens_per_sec": 1637.0,
+          "ttft_p99_ms": 8951.3
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 258.057,
+          "itl_p99_ms": 247.805,
           "preemption_count": 0,
-          "tok_per_s_per_user": 3.9,
-          "tokens_per_sec": 2392.8,
-          "ttft_p99_ms": 33610.4
+          "tok_per_s_per_user": 4.0,
+          "tokens_per_sec": 2400.3,
+          "ttft_p99_ms": 31090.5
         },
         {
           "concurrency": 256,
-          "itl_p99_ms": 661.066,
+          "itl_p99_ms": 647.716,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.5,
-          "tokens_per_sec": 905.4,
-          "ttft_p99_ms": 274725.2
+          "tokens_per_sec": 903.4,
+          "ttft_p99_ms": 252593.5
         },
         {
           "concurrency": 512,
-          "itl_p99_ms": 664.556,
+          "itl_p99_ms": 665.357,
           "preemption_count": 161,
           "tok_per_s_per_user": 1.5,
-          "tokens_per_sec": 650.6,
-          "ttft_p99_ms": 533222.1
+          "tokens_per_sec": 637.8,
+          "ttft_p99_ms": 752772.1
         }
       ],
       "gpus": 64,
@@ -257,12 +257,12 @@
     },
     {
       "at_c_use": {
-        "interactivity": 40.011,
-        "itl_p99_ms": 31.535,
-        "tok_per_s_per_user": 31.7,
-        "tokens_per_sec": 1446.5,
-        "tokens_per_sec_per_gpu": 22.6,
-        "total_tokens_per_sec_per_gpu": 2330.142
+        "interactivity": 39.359,
+        "itl_p99_ms": 32.018,
+        "tok_per_s_per_user": 31.2,
+        "tokens_per_sec": 1412.8,
+        "tokens_per_sec_per_gpu": 22.07,
+        "total_tokens_per_sec_per_gpu": 2276.526
       },
       "c_star": 64,
       "c_use": 64,
@@ -282,67 +282,67 @@
       "curve": [
         {
           "concurrency": 64,
-          "itl_p99_ms": 31.535,
+          "itl_p99_ms": 32.018,
           "preemption_count": 0,
-          "tok_per_s_per_user": 31.7,
-          "tokens_per_sec": 1446.5,
-          "ttft_p99_ms": 17255.6
+          "tok_per_s_per_user": 31.2,
+          "tokens_per_sec": 1412.8,
+          "ttft_p99_ms": 22053.4
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 33.35,
+          "itl_p99_ms": 33.474,
           "preemption_count": 0,
-          "tok_per_s_per_user": 30.0,
-          "tokens_per_sec": 1201.8,
-          "ttft_p99_ms": 201636.4
+          "tok_per_s_per_user": 29.9,
+          "tokens_per_sec": 1402.0,
+          "ttft_p99_ms": 181183.1
         },
         {
           "concurrency": 256,
-          "itl_p99_ms": 22.278,
+          "itl_p99_ms": 24.126,
           "preemption_count": 0,
-          "tok_per_s_per_user": 44.9,
-          "tokens_per_sec": 915.2,
-          "ttft_p99_ms": 448231.7
+          "tok_per_s_per_user": 41.4,
+          "tokens_per_sec": 932.8,
+          "ttft_p99_ms": 408587.4
         },
         {
           "concurrency": 512,
-          "itl_p99_ms": 23.592,
+          "itl_p99_ms": 24.767,
           "preemption_count": 0,
-          "tok_per_s_per_user": 42.4,
-          "tokens_per_sec": 1028.4,
-          "ttft_p99_ms": 899177.0
+          "tok_per_s_per_user": 40.4,
+          "tokens_per_sec": 1021.9,
+          "ttft_p99_ms": 888735.1
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 32.696,
+          "itl_p99_ms": 33.263,
           "preemption_count": 0,
-          "tok_per_s_per_user": 30.6,
-          "tokens_per_sec": 1439.5,
-          "ttft_p99_ms": 18887.1
+          "tok_per_s_per_user": 30.1,
+          "tokens_per_sec": 1411.7,
+          "ttft_p99_ms": 21421.8
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 33.926,
+          "itl_p99_ms": 36.225,
           "preemption_count": 0,
-          "tok_per_s_per_user": 29.5,
-          "tokens_per_sec": 1157.6,
-          "ttft_p99_ms": 191851.7
+          "tok_per_s_per_user": 27.6,
+          "tokens_per_sec": 1379.2,
+          "ttft_p99_ms": 191331.7
         },
         {
           "concurrency": 256,
-          "itl_p99_ms": 25.533,
+          "itl_p99_ms": 25.277,
           "preemption_count": 0,
-          "tok_per_s_per_user": 39.2,
-          "tokens_per_sec": 942.1,
-          "ttft_p99_ms": 457542.7
+          "tok_per_s_per_user": 39.6,
+          "tokens_per_sec": 940.4,
+          "ttft_p99_ms": 414744.9
         },
         {
           "concurrency": 512,
-          "itl_p99_ms": 26.603,
+          "itl_p99_ms": 27.821,
           "preemption_count": 0,
-          "tok_per_s_per_user": 37.6,
-          "tokens_per_sec": 1037.0,
-          "ttft_p99_ms": 825193.9
+          "tok_per_s_per_user": 35.9,
+          "tokens_per_sec": 1027.3,
+          "ttft_p99_ms": 927689.8
         }
       ],
       "gpus": 64,
@@ -372,11 +372,11 @@
               "tp": 8
             },
             "disaggregated": true,
-            "interactivity": 40.011,
+            "interactivity": 39.359,
             "label": "6P TP8 + EP / 1D TP16 + EP",
             "status": "front",
             "sweep": "pd-wide-decode",
-            "throughput_per_gpu": 90.405,
+            "throughput_per_gpu": 88.299,
             "variant": ""
           }
         ],
@@ -398,110 +398,14 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 35.165,
+            "interactivity": 33.836,
             "label": "8x TP8 + EP",
             "status": "front",
             "sweep": "colocated-tuned",
-            "throughput_per_gpu": 3821.045,
+            "throughput_per_gpu": 3833.291,
             "variant": "prefill chunk 2,048"
           },
           {
-            "concurrency": 128,
-            "config": {
-              "concurrency": 128,
-              "dp": 1,
-              "enable_expert_parallel": true,
-              "max_model_len": 262144,
-              "num_instances": 8,
-              "tp": 8
-            },
-            "disaggregated": false,
-            "interactivity": 36.367,
-            "label": "8x TP8 + EP",
-            "status": "front",
-            "sweep": "colocated",
-            "throughput_per_gpu": 3814.524,
-            "variant": ""
-          },
-          {
-            "concurrency": 128,
-            "config": {
-              "concurrency": 128,
-              "dp": 1,
-              "enable_expert_parallel": true,
-              "long_prefill_token_threshold": 0,
-              "max_model_len": 262144,
-              "max_num_batched_tokens": 8192,
-              "num_instances": 8,
-              "tp": 8
-            },
-            "disaggregated": false,
-            "interactivity": 36.367,
-            "label": "8x TP8 + EP",
-            "status": "front",
-            "sweep": "colocated-tuned",
-            "throughput_per_gpu": 3814.524,
-            "variant": ""
-          },
-          {
-            "concurrency": 64,
-            "config": {
-              "concurrency": 64,
-              "dp": 1,
-              "enable_expert_parallel": true,
-              "long_prefill_token_threshold": 2048,
-              "max_model_len": 262144,
-              "max_num_batched_tokens": 32768,
-              "num_instances": 8,
-              "tp": 8
-            },
-            "disaggregated": false,
-            "interactivity": 59.455,
-            "label": "8x TP8 + EP",
-            "status": "front",
-            "sweep": "colocated-tuned",
-            "throughput_per_gpu": 2751.59,
-            "variant": "batch tokens 32,768 \u00b7 prefill chunk 2,048"
-          },
-          {
-            "concurrency": 64,
-            "config": {
-              "concurrency": 64,
-              "dp": 1,
-              "enable_expert_parallel": true,
-              "max_model_len": 262144,
-              "num_instances": 8,
-              "tp": 8
-            },
-            "disaggregated": false,
-            "interactivity": 60.396,
-            "label": "8x TP8 + EP",
-            "status": "front",
-            "sweep": "colocated",
-            "throughput_per_gpu": 2751.381,
-            "variant": ""
-          },
-          {
-            "concurrency": 64,
-            "config": {
-              "concurrency": 64,
-              "dp": 1,
-              "enable_expert_parallel": true,
-              "long_prefill_token_threshold": 0,
-              "max_model_len": 262144,
-              "max_num_batched_tokens": 8192,
-              "num_instances": 8,
-              "tp": 8
-            },
-            "disaggregated": false,
-            "interactivity": 60.396,
-            "label": "8x TP8 + EP",
-            "status": "front",
-            "sweep": "colocated-tuned",
-            "throughput_per_gpu": 2751.381,
-            "variant": ""
-          },
-          {
             "concurrency": 64,
             "config": {
               "concurrency": 64,
@@ -514,11 +418,11 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 60.573,
+            "interactivity": 55.255,
             "label": "8x TP8 + EP",
             "status": "front",
             "sweep": "colocated-tuned",
-            "throughput_per_gpu": 2745.79,
+            "throughput_per_gpu": 2671.618,
             "variant": "batch tokens 32,768"
           }
         ],
@@ -547,11 +451,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 36.367,
+              "interactivity": 33.781,
               "label": "8x TP8 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 3814.524,
+              "throughput_per_gpu": 3650.016,
               "variant": ""
             },
             {
@@ -565,11 +469,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 60.396,
+              "interactivity": 55.103,
               "label": "8x TP8 + EP",
               "status": "front",
               "sweep": "colocated",
-              "throughput_per_gpu": 2751.381,
+              "throughput_per_gpu": 2666.464,
               "variant": ""
             }
           ],
@@ -599,74 +503,14 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 35.165,
+              "interactivity": 33.836,
               "label": "8x TP8 + EP",
               "status": "front",
               "sweep": "colocated-tuned",
-              "throughput_per_gpu": 3821.045,
+              "throughput_per_gpu": 3833.291,
               "variant": "prefill chunk 2,048"
             },
             {
-              "concurrency": 128,
-              "config": {
-                "concurrency": 128,
-                "dp": 1,
-                "enable_expert_parallel": true,
-                "long_prefill_token_threshold": 0,
-                "max_model_len": 262144,
-                "max_num_batched_tokens": 8192,
-                "num_instances": 8,
-                "tp": 8
-              },
-              "disaggregated": false,
-              "interactivity": 36.367,
-              "label": "8x TP8 + EP",
-              "status": "front",
-              "sweep": "colocated-tuned",
-              "throughput_per_gpu": 3814.524,
-              "variant": ""
-            },
-            {
-              "concurrency": 64,
-              "config": {
-                "concurrency": 64,
-                "dp": 1,
-                "enable_expert_parallel": true,
-                "long_prefill_token_threshold": 2048,
-                "max_model_len": 262144,
-                "max_num_batched_tokens": 32768,
-                "num_instances": 8,
-                "tp": 8
-              },
-              "disaggregated": false,
-              "interactivity": 59.455,
-              "label": "8x TP8 + EP",
-              "status": "front",
-              "sweep": "colocated-tuned",
-              "throughput_per_gpu": 2751.59,
-              "variant": "batch tokens 32,768 \u00b7 prefill chunk 2,048"
-            },
-            {
-              "concurrency": 64,
-              "config": {
-                "concurrency": 64,
-                "dp": 1,
-                "enable_expert_parallel": true,
-                "long_prefill_token_threshold": 0,
-                "max_model_len": 262144,
-                "max_num_batched_tokens": 8192,
-                "num_instances": 8,
-                "tp": 8
-              },
-              "disaggregated": false,
-              "interactivity": 60.396,
-              "label": "8x TP8 + EP",
-              "status": "front",
-              "sweep": "colocated-tuned",
-              "throughput_per_gpu": 2751.381,
-              "variant": ""
-            },
-            {
               "concurrency": 64,
               "config": {
                 "concurrency": 64,
@@ -679,11 +523,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 60.573,
+              "interactivity": 55.255,
               "label": "8x TP8 + EP",
               "status": "front",
               "sweep": "colocated-tuned",
-              "throughput_per_gpu": 2745.79,
+              "throughput_per_gpu": 2671.618,
               "variant": "batch tokens 32,768"
             }
           ],
@@ -736,11 +580,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 40.011,
+              "interactivity": 39.359,
               "label": "6P TP8 + EP / 1D TP16 + EP",
               "status": "front",
               "sweep": "pd-wide-decode",
-              "throughput_per_gpu": 90.405,
+              "throughput_per_gpu": 88.299,
               "variant": ""
             }
           ],
@@ -766,11 +610,11 @@
                 "tp": 8
               },
               "disaggregated": true,
-              "interactivity": 40.011,
+              "interactivity": 39.359,
               "label": "6P TP8 + EP / 1D TP16 + EP",
               "status": "front",
               "sweep": "pd-wide-decode",
-              "throughput_per_gpu": 2330.142,
+              "throughput_per_gpu": 2276.526,
               "variant": ""
             }
           ],
@@ -965,7 +809,7 @@
   "winner": {
     "chosen": "8x TP8 + EP (prefill chunk 2,048)",
     "label": "8x TP8 + EP",
-    "reason": "8x TP8 + EP (prefill chunk 2,048) in sweep 'colocated-tuned' gives the most tok/s/accelerator (37.39 tok/s/accelerator, 2392.8 tok/s fleet) while holding the scenario's SLOs, at concurrency 128.",
+    "reason": "8x TP8 + EP (prefill chunk 2,048) in sweep 'colocated-tuned' gives the most tok/s/accelerator (37.5 tok/s/accelerator, 2400.3 tok/s fleet) while holding the scenario's SLOs, at concurrency 128.",
     "sweep": "colocated-tuned",
     "variant": "prefill chunk 2,048"
   }

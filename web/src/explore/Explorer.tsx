@@ -24,8 +24,8 @@ const sloLabel = (k: string) => {
 export const sloBound = (k: string) => (k.startsWith('interactivity_') ? '≥' : '≤')
 /** What every tok/s-per-user figure on the page is, when the spec states its statistic (DEV-8): a rate
  *  figure (interactivity_mean, the mean of each request's tok/s) is the rate, a TPOT is 1000 over it. */
-export const perUserNote = (of?: string) =>
-  of ? `tok/s per user = ${of.startsWith('interactivity_') ? '' : '1000 / '}worst-instance ${of}` : null
+export const perUserNote = (of?: string, scope?: string) =>
+  of ? `tok/s per user = ${of.startsWith('interactivity_') ? '' : '1000 / '}${scope === 'cluster' ? 'cluster' : 'worst-instance'} ${of}` : null
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 export async function loadExplore(runId: string): Promise<ExploreData> {
@@ -63,7 +63,7 @@ export function ScenarioPage({ runId, scenarios, catalog, load = loadExplore }: 
         <CatRef href={catalogDoc(catalog, 'hardware', s.hardware)}>{s.gpu_budget} {s.hardware}</CatRef>
         <CatRef href={catalogDoc(catalog, 'workload', s.workload)}>{s.workload}</CatRef>
         {data && Object.entries(data.slo).map(([k, v]) => <span key={k} className="spec floor" title={`From the spec's scenario.slo (${k}); a run is servable only if it meets every SLO.`}>SLO {sloLabel(k)} {sloBound(k)} {v}</span>)}
-        {data && perUserNote(data.per_user_of) && <span className="spec floor" title="The spec states the per-user statistic: the floor, each run's tok/s per user and the ranking are on it.">{perUserNote(data.per_user_of)}</span>}
+        {data && perUserNote(data.per_user_of, data.slo_scope) && <span className="spec floor" title="The spec states the per-user statistic: the floor, each run's tok/s per user and the ranking are on it.">{perUserNote(data.per_user_of, data.slo_scope)}</span>}
         <a className="xf-speclink" href={`${REPO}/blob/main/experiments/${encodeURIComponent(runId)}.yaml`} target="_blank" rel="noreferrer">experiment spec ↗</a>
       </div>
       {s.caveat && <div className="warnnote">{s.caveat}</div>}

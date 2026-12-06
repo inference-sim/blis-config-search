@@ -763,3 +763,18 @@ The smoke jobs use the same runner. `deploy/openshift/arc/` sets one up on OpenS
 - Adding or removing router plugins via overrides — that takes another base file.
 - Defaults shared across sweeps — knobs two sweeps share are repeated in each.
 - More than one hardware type or workload per experiment.
+
+### Global request percentiles
+
+Set `scenario.slo_scope: cluster` to use pooled measured-window figures for latency SLOs,
+per-user rates and interactivity floors. When a per-user statistic is stated, the Pareto axis
+uses that same scope. Omitting the option, or setting `worst_instance`, keeps the existing
+instance guard. Per-instance diagnostics remain in the ledger.
+
+```yaml
+scenario:
+  slo_scope: cluster
+  slo:
+    ttft_p90: 15s
+    tpot_p90: 30ms
+```

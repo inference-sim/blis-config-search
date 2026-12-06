@@ -135,7 +135,10 @@ def _metric_any(run, key):
     """The WORST (max) value of `key` across the cluster aggregate AND every per-instance metric.
     A latency/count SLO can be met in the aggregate yet violated on one instance; taking the max over
     both (not just trusting the aggregate when present) is what keeps feasibility in parity with the
-    search, which drops a run if any instance breaches (QA G4). Returns (worst, missing_everywhere)."""
+    search, which drops a run if any instance breaches (QA G4).
+    Cluster-scoped latency gates read the pooled Result figure instead. Returns (value, missing)."""
+    if run_blis.slo_scope(run) == "cluster" and key.endswith("_ms"):
+        return run_blis.slo_metric_value(run, key, legacy=True)
     vals = []
     agg = _as_num((run.get("metrics") or {}).get(key))   # coerce; tolerate string/garbage (jgchn)
     if agg is not None:
@@ -238,7 +241,8 @@ def _feasible(run, floor, slos):
             viol.append(f"{what} missing (cannot verify interactivity floor)")
         elif rate < floor_rate:
             viol.append(f"tok_per_s_per_user = {rate:.1f} < {floor_rate:g} "
-                        + (f"(worst-instance {of})" if itl is None else f"(tpot {stat} {itl:.1f} ms)"))
+                        + (f"({'cluster' if run_blis.slo_scope(run) == 'cluster' else 'worst-instance'} {of})"
+                           if itl is None else f"(tpot {stat} {itl:.1f} ms)"))
     slos = dict(slos or {})
     # Experiment specs write throughput_per_gpu as a floor, not a cap.
     tput = _as_num(slos.pop("throughput_per_gpu", None))
@@ -265,7 +269,7 @@ def _feasible(run, floor, slos):
             continue
         # A legacy slot is read as it always was; a Result figure (tpot_p90_ms) from the Result.
         legacy = k in {f"{key}_ms" for key in slo.LEGACY} or not str(k).endswith("_ms")
-        val, missing = _metric_any(run, k) if legacy else run_blis.worst_figure(run, k)
+        val, missing = _metric_any(run, k) if legacy else run_blis.slo_metric_value(run, k)
         if missing:
             viol.append(f"{k} missing (cannot verify SLO <= {cap})")
         elif val > cap:

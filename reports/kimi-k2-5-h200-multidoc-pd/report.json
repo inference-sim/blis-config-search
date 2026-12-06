@@ -14,7 +14,7 @@
     },
     {
       "h": "What to run",
-      "html": "4x TP8xDP2 + EP (batch tokens 32,768) at concurrency 64. 438 of 950 runs held the SLOs.",
+      "html": "4x TP8xDP2 + EP (batch tokens 32,768) at concurrency 64. 432 of 950 runs held the SLOs.",
       "run": true
     }
   ],
@@ -45,7 +45,7 @@
       "num": 3,
       "prose": [
         "Prefill-heavy ratios should win on 10k prompts, and a threshold near the median prompt should beat splitting every request.",
-        "Measured: best was <strong>2P/6D TP8 + EP</strong> at 35.39 tok/s/accelerator (concurrency 32)."
+        "Measured: best was <strong>2P/6D TP8 + EP (prefill batch tokens 32,768)</strong> at 33.83 tok/s/accelerator (concurrency 32)."
       ],
       "title": "Sweep: pd-dp1"
     },
@@ -54,7 +54,7 @@
       "num": 4,
       "prose": [
         "Splitting every request should cost ITL headroom against the threshold arms, because each handoff stalls a decode slot.",
-        "Measured: best was <strong>4P/4D TP8 + EP</strong> at 32.8 tok/s/accelerator (concurrency 32)."
+        "Measured: best was <strong>4P/4D TP8 + EP (prefill batch tokens 32,768)</strong> at 31.48 tok/s/accelerator (concurrency 32)."
       ],
       "title": "Sweep: pd-always"
     }

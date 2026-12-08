@@ -20,6 +20,7 @@ Usage: python3 -I scripts/certify_search.py experiments/<name>.yaml --blis ./bli
          --out DIR --wall 2h --processors 4 --memory 24GiB --allowance 5
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -33,6 +34,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import certify_band as band  # noqa: E402
 import point_runner as pr  # noqa: E402
+import run_blis  # noqa: E402
 
 LEDGER_VERSION = 1
 GIB = pr.GIB
@@ -83,6 +85,17 @@ def steps_of(doc):
     if st.get("requests") and st.get("output_mean"):
         return float(st["requests"]) * float(st["output_mean"])
     return None
+
+
+def point_key(config):
+    """The name of a point: a hash of its configuration, in which a router-config file is named by its content and
+    base name, not its path, so the same case expanded into another directory (a resume, a copy) names the same points."""
+    c = dict(config)
+    rc = c.get("router_config")
+    if isinstance(rc, str) and os.path.isfile(rc):
+        with open(rc, "rb") as f:
+            c["router_config"] = {"file": os.path.basename(rc), "sha256": hashlib.sha256(f.read()).hexdigest()}
+    return run_blis._config_hash(c)
 
 
 def parse_duration(s):
@@ -199,6 +212,7 @@ class Search:
         self.entries, self.eps, self.lam, self.complete = {}, {}, 0.0, False
         self.status = {k: self._blank(k) for k in self.points}
         self.escalate_list, self.open_unlisted, self.open_ranked = [], 0, []
+        self.theorem_off = set()      # points step 2 certified off, while the eps they were certified under holds
 
     # -- files
     def _read_ledger(self):
@@ -275,9 +289,9 @@ class Search:
         return outs
 
     # -- eps per regime, from (estimate, run) pairs
-    def errors(self):
+    def errors(self, only=None):
         by = {}
-        for k in self.points:
+        for k in (self.points if only is None else only):
             e, r = self.est_v(k), self.run_v(k)
             if e and r:
                 by.setdefault(self.regime(k), []).append([abs(e[i] - r[i]) for i in range(3)])
@@ -299,7 +313,8 @@ class Search:
 
     # -- band
     def band_points(self):
-        keys = sorted(k for k in self.points if self.est_v(k))
+        # A point with no estimate cannot be put behind the estimate's front: it enters the band at width 0 and is run.
+        keys = sorted(self.points)
         pts = [{"v": self.est_v(k), "eps": self.eps_for(k)} for k in keys]
         return keys, pts
 
@@ -349,7 +364,8 @@ class Search:
             self.calibration[reg] = {"points": chosen, "count": len(ks)}
             picked += chosen
         self._schedule(self._jobs(picked, "run"))
-        self.eps = self.eps_of()
+        # eps at step 2 is the calibration sample's alone, so that a finished search read again certifies the same points.
+        self.eps = self.eps_of(self.errors(only=picked))
         for reg, c in self.calibration.items():
             n = sum(1 for k in c["points"] if self.run_v(k))
             c.update(n=n, bound_probability=None if not n else ((1.0 / (n + 1)) if c["count"] > n else 0.0),
@@ -357,8 +373,10 @@ class Search:
 
     def s_certify_off(self):
         keys, _ = self.compute_band()
+        self.theorem_off = set()
         for k in keys:
             if self.entries[k] > 1.0:
+                self.theorem_off.add(k)
                 self.status[k].update(status="off", level="estimate", vs_run="off",
                                       margin=None, reason="more than 2 eps behind the estimate's front (band theorem)")
 
@@ -375,6 +393,7 @@ class Search:
 
     def s_run_band(self):
         batch = max(4 * self.processors, 4)
+        self.eps = self.eps_of()          # every run so far (a search resumed holds its earlier band runs)
         while not self.stopped:
             self.compute_band()
             todo = self.ordered_candidates()
@@ -390,6 +409,12 @@ class Search:
             if len(self.errors_flat()) == n0 and not self.stopped:
                 break
         self.compute_band()
+        for k in sorted(self.theorem_off):
+            if self.entries[k] <= 1.0:
+                # A run exceeded its regime's eps and widened the band over this point: its certificate no longer holds.
+                self.theorem_off.discard(k)
+                self.status[k].update(status="open", level=None, margin=None, vs_run="open",
+                                      reason="the regime's eps widened over this point after it was certified off")
         for k in self.entries:
             if self.status[k]["status"] == "open" and self.run_v(k) is not None:
                 self.status[k]["vs_run"] = "in band"
@@ -478,7 +503,7 @@ class Search:
             if self.bound is None and r["status"] == "open":
                 continue              # nothing is read against measurement; step 2's findings stand
             s = self.status[k]
-            if s["status"] == "off" and s["level"] == "estimate" and r["status"] == "open":
+            if k in self.theorem_off and r["status"] == "open":
                 continue              # step 2's finding is a theorem; a coarser reading cannot reopen it
             lvl = self.rd[k]["kind"]
             s.update(status={"on": "on", "off": "off", "open": "open"}[r["status"]], margin=r["margin"],
@@ -689,7 +714,7 @@ def spec_points(spec, blis, catalog, registry, work_dir, **kw):
     rows = [r for s in rep["sweeps"] for r in s["rows"]]
     pts, keys = [], {}
     for (sname, args, kwargs), row in zip(seen, rows):
-        key = run_blis._config_hash(args[-1])
+        key = point_key(args[-1])
         if key in keys:
             continue                    # the same configuration in two sweeps is evaluated once
         keys[key] = 1
@@ -705,7 +730,7 @@ def assemble(spec, search, blis, catalog, registry, out_root, ledger, **kw):
     import run_blis
 
     def lookup(sname, args, kwargs):
-        k = run_blis._config_hash(args[-1])
+        k = point_key(args[-1])
         o = search.store.get(k, "run") or search.store.get(k, "estimate")
         if o and o.record:
             return json.loads(json.dumps(o.record))

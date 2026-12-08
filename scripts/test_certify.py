@@ -523,5 +523,201 @@ class BandMath(unittest.TestCase):
                 self.assertEqual([e <= lam for e in ent], B.in_band(pts, 0.02, lam))
 
 
+class AuditFixes(unittest.TestCase):
+    """Behaviour found wrong in audit: each of these fails on the code before the fix."""
+
+    def test_a_point_with_no_estimate_is_run_in_the_band(self):
+        """A point the estimate could not value cannot be put behind a front: it enters the band at width 0, so the
+        run front of the band still holds it."""
+        case = Case(30, 5)
+        victim = case.points[3].key
+        # make the victim the best point of the case in truth, and give it no estimate
+        case.truth[victim] = [5.0, 5.0, 5.0]
+
+        class NoEstimate(FakeRunner):
+            def run(self, job, limits):
+                if job.kind == "estimate" and job.key == victim:
+                    return P.Outcome(job.key, job.kind, P.ERROR, {"error": "refused"}, None, 0.0, 1, "refused")
+                return super().run(job, limits)
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = Clock()
+            s, _ = search(case, tmp, clock=clock, runner=NoEstimate(case, clock))
+            led = s.run()
+        self.assertTrue(led["points"][victim]["evaluated"]["run"])
+        self.assertIn(victim, led["run_front"])
+        self.assertEqual(led["run_front"], sorted(B.front(case.truth, sorted(case.truth))))
+
+    def test_a_timeout_caused_by_the_end_of_the_wall_is_not_stored_as_the_points_failure(self):
+        """A point cut off because the budget ran out is unfinished, not slow: a resumed search must run it."""
+        class Cut(P.Runner):
+            def run(self, job, limits):
+                if limits.timeout_s < 5.0:
+                    return P.Outcome(job.key, job.kind, P.TIMEOUT, {}, None, limits.timeout_s, 1, "timeout")
+                return P.Outcome(job.key, job.kind, P.OK, {}, {"ok": 1}, 1.0, 1)
+        clock = Clock()
+        with tempfile.TemporaryDirectory() as tmp:
+            st = P.PointStore(tmp)
+            _, stopped = P.schedule([P.Job("j", "run", P.Cost(0.1, C.GIB))], Cut(), st,
+                                    P.Budget(2.0, 1, 8 * C.GIB, clock))
+            self.assertIsNone(st.get("j", "run"))
+            self.assertEqual(stopped, "wall")
+            outs, _ = P.schedule([P.Job("j", "run", P.Cost(0.1, C.GIB))], Cut(), st, P.Budget(100.0, 1, 8 * C.GIB, clock))
+            self.assertEqual(outs[0].status, P.OK)
+
+    def test_a_point_really_too_slow_is_stored_as_failed_and_not_run_again(self):
+        class Slow(P.Runner):
+            def run(self, job, limits):
+                return P.Outcome(job.key, job.kind, P.TIMEOUT, {}, None, limits.timeout_s, 1, "timeout")
+        with tempfile.TemporaryDirectory() as tmp:
+            st = P.PointStore(tmp)
+            P.schedule([P.Job("j", "run", P.Cost(0.1, C.GIB))], Slow(), st, P.Budget(1e9, 1, 8 * C.GIB), 1.0)
+            self.assertEqual(st.get("j", "run").status, P.TIMEOUT)
+
+    def test_a_rerun_of_a_finished_search_changes_nothing_even_when_a_run_widened_a_regime(self):
+        """Resume is idempotent: the second command certifies the same points and returns the same ledger,
+        although band runs showed an error above the calibration sample's."""
+        regimes = {"a": [0.05, 0.10, 0.02]}
+        case = Case(40, 3, regimes)
+        # the truth differs from the estimate by more than the calibrated eps at some points of the regime
+        rng = random.Random(9)
+        for k in sorted(case.truth)[::4]:
+            case.est[k] = [case.truth[k][j] + 3 * regimes["a"][j] * rng.choice([-1, 1]) for j in range(3)]
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = Clock()
+            first = search(case, tmp, clock=clock)[0].run()
+            runner2 = FakeRunner(case, clock)
+            second = search(case, tmp, clock=clock, runner=runner2)[0].run()
+        self.assertEqual(runner2.calls, [], "a finished search ran something again")
+        for k in ("counts", "lambda", "complete", "run_front", "front", "eps", "escalate"):
+            self.assertEqual(second[k], first[k], k)
+        self.assertEqual({k: (p["status"], p["level"]) for k, p in second["points"].items()},
+                         {k: (p["status"], p["level"]) for k, p in first["points"].items()})
+
+    def test_a_point_certified_off_stays_off_when_it_is_read_again_against_a_smaller_bound(self):
+        """A theorem's finding is not reopened by a later reading, even one that first settled the point itself."""
+        case = Case(30, 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            s, _ = search(case, tmp, bound=1e6)
+            s.run()
+            off = sorted(s.theorem_off)
+            self.assertTrue(off)
+            for b in (1e6, 0.5, 0.0, None, 3.0):
+                s.bound = b
+                s.apply_reading()
+                for k in off:
+                    self.assertEqual(s.status[k]["status"], "off", (b, k))
+
+    def test_a_widened_regime_voids_the_certificate_of_a_point_it_now_reaches_and_the_point_is_run(self):
+        regimes = {"a": [0.05, 0.10, 0.02]}
+        case = Case(40, 3, regimes)
+        rng = random.Random(9)
+        for k in sorted(case.truth)[::4]:
+            case.est[k] = [case.truth[k][j] + 3 * regimes["a"][j] * rng.choice([-1, 1]) for j in range(3)]
+        with tempfile.TemporaryDirectory() as tmp:
+            s, _ = search(case, tmp)
+            led = s.run()
+        for k, p in led["points"].items():
+            if p["status"] == "certified_off":
+                self.assertFalse(p["evaluated"]["run"] and (p["entry"] or 0) <= 1.0, k)
+                self.assertGreater(p["entry"], 1.0, k)
+
+    def test_the_name_of_a_point_does_not_depend_on_the_directory_its_router_config_is_in(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            for d, text in ((a, "x: 1\n"), (b, "x: 1\n")):
+                os.makedirs(os.path.join(d, "routing"))
+                with open(os.path.join(d, "routing", "rr.yaml"), "w") as f:
+                    f.write(text)
+            cfg = lambda d: {"tp": 4, "concurrency": 8, "router_config": os.path.join(d, "routing", "rr.yaml")}
+            self.assertEqual(C.point_key(cfg(a)), C.point_key(cfg(b)))
+            with open(os.path.join(b, "routing", "rr.yaml"), "w") as f:
+                f.write("x: 2\n")
+            self.assertNotEqual(C.point_key(cfg(a)), C.point_key(cfg(b)))
+            self.assertNotEqual(C.point_key({**cfg(a), "tp": 8}), C.point_key(cfg(a)))
+
+
+class Laws(unittest.TestCase):
+    """The band theorem and the search's invariants, as laws over random cases."""
+
+    def _exact_front_ids(self, case, ids):
+        return sorted(B.front({k: case.truth[k] for k in ids}, sorted(ids)))
+
+    def test_the_band_holds_the_exact_front_when_the_estimates_error_is_within_eps(self):
+        rng = random.Random(4)
+        for seed in range(25):
+            n = rng.choice([8, 20, 45])
+            case = Case(n, 100 + seed)
+            pts = [{"v": case.est[k], "eps": REGIMES[case.regime[k]]} for k in sorted(case.truth)]
+            keys = sorted(case.truth)
+            ent = B.entry(pts)
+            band = [k for k, e in zip(keys, ent) if e <= 1.0]
+            exact = B.front(case.truth, keys)
+            self.assertTrue(set(exact) <= set(band), seed)
+            self.assertEqual(sorted(B.front(case.truth, band)), sorted(exact), seed)
+
+    def test_entry_is_unchanged_by_the_order_of_the_points(self):
+        rng = random.Random(8)
+        for _ in range(20):
+            pts = [{"v": [rng.uniform(-1, 1) for _ in range(3)], "eps": [rng.choice([0, .1, .3]) for _ in range(3)]}
+                   for _ in range(14)]
+            ent = B.entry(pts)
+            perm = list(range(len(pts)))
+            rng.shuffle(perm)
+            ent2 = B.entry([pts[i] for i in perm])
+            self.assertEqual([ent2[perm.index(i)] for i in range(len(pts))], ent)
+
+    def test_larger_eps_never_certifies_more_points_off(self):
+        rng = random.Random(12)
+        for _ in range(20):
+            pts = [{"v": [rng.uniform(-1, 1) for _ in range(3)], "eps": [rng.choice([0, .1, .3]) for _ in range(3)]}
+                   for _ in range(14)]
+            wide = [{"v": p["v"], "eps": [2 * e + 0.05 for e in p["eps"]]} for p in pts]
+            off = {i for i, e in enumerate(B.entry(pts)) if e > 1}
+            off_wide = {i for i, e in enumerate(B.entry(wide)) if e > 1}
+            self.assertTrue(off_wide <= off)
+
+    def test_adding_a_dominated_point_never_changes_the_front(self):
+        rng = random.Random(3)
+        for _ in range(25):
+            vals = {f"p{i}": [rng.uniform(-1, 1) for _ in range(3)] for i in range(12)}
+            ks = sorted(vals)
+            before = sorted(B.front(vals, ks))
+            host = rng.choice(ks)
+            vals["new"] = [x - rng.uniform(0.01, 0.5) for x in vals[host]]
+            after = sorted(B.front(vals, sorted(vals)))
+            self.assertEqual(after, before)
+
+    def test_lambda_never_falls_as_more_points_are_run(self):
+        case = Case(40, 6)
+        with tempfile.TemporaryDirectory() as tmp:
+            s, _ = search(case, tmp)
+            s.run("certify_off")
+            keys, _ = s.compute_band()
+            order = sorted(keys, key=lambda k: (s.entries[k], k))
+            ran, last = [False] * len(keys), 0.0
+            ent = [s.entries[k] for k in keys]
+            for k in order:
+                ran[keys.index(k)] = True
+                lam, _ = B.lam_reached(ent, ran)
+                self.assertGreaterEqual(lam, last)
+                last = lam
+            ran = [True] * len(keys)
+            self.assertEqual(B.lam_reached(ent, ran), (1.0, True))
+
+    def test_permuting_the_points_changes_nothing_in_the_search(self):
+        case = Case(30, 14)
+        outs = []
+        for perm in (False, True):
+            c2 = Case(30, 14)
+            if perm:
+                c2.points = list(reversed(c2.points))
+            with tempfile.TemporaryDirectory() as tmp:
+                led = search(c2, tmp)[0].run()
+            outs.append(led)
+        for k in ("counts", "lambda", "run_front", "eps", "front"):
+            self.assertEqual(outs[0][k], outs[1][k], k)
+        self.assertEqual({k: p["status"] for k, p in outs[0]["points"].items()},
+                         {k: p["status"] for k, p in outs[1]["points"].items()})
+
+
 if __name__ == "__main__":
     unittest.main()

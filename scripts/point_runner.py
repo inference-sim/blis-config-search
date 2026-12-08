@@ -45,6 +45,7 @@ class Job:
 class Limits:
     timeout_s: float
     rss_cap_bytes: int
+    budget_limited: bool = False     # the timeout is what the wall budget has left, shorter than the point's own allowance
 
 
 @dataclass
@@ -194,16 +195,23 @@ def schedule(jobs, runner, store, budget, per_point_timeout=600.0, on_done=None)
 
     def limits_for(job, retry):
         cap = budget.memory_bytes if (retry or job.isolated) else max(2 * job.cost.rss_bytes, GIB)
-        wall = max(0.0, min(per_point_timeout if (retry or job.isolated) else
-                            max(10 * job.cost.wall_s, 30.0), budget.remaining()))
-        return Limits(wall, min(cap, budget.memory_bytes))
+        own = per_point_timeout if (retry or job.isolated) else max(10 * job.cost.wall_s, 30.0)
+        left = budget.remaining()
+        return Limits(max(0.0, min(own, left)), min(cap, budget.memory_bytes), left < own)
 
     def work(job, retry):
-        out = runner.run(job, limits_for(job, retry))
+        lim = limits_for(job, retry)
+        out = runner.run(job, lim)
         if out.status in (TIMEOUT, RSS_CAP) and not retry and budget.remaining() > 0:
             job.isolated = True
-            out = runner.run(job, limits_for(job, True))
-        if out.status == OK or out.status in (TIMEOUT, RSS_CAP, ERROR):
+            lim = limits_for(job, True)
+            out = runner.run(job, lim)
+        if out.status == TIMEOUT and lim.budget_limited:
+            # Cut off by the end of the wall budget, not by the point's own allowance: the point is unfinished,
+            # not slow, so nothing is stored and a search resumed with a wall to spend runs it again.
+            nonlocal stopped
+            stopped = "wall"
+        elif out.status == OK or out.status in (TIMEOUT, RSS_CAP, ERROR):
             store.put(out)
         with done_lock:
             outcomes.append(out)

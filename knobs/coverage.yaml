@@ -190,6 +190,10 @@ knobs:
     sweep: "sweeps[].num-instances (nodes follow the layout)"
   deployment:pools[].labels:
     reason: "router selectors are derived from the pool's role"
+  deployment:pools[].gpu_placements[].node:
+    reason: "a search places each pool on whole nodes; an explicit per-GPU placement (gpu_placements) is not a searched setting"
+  deployment:pools[].gpu_placements[].gpu:
+    reason: "a search places each pool on whole nodes; an explicit per-GPU placement (gpu_placements) is not a searched setting"
   deployment:pools[].engine:
     sweep: "sweeps[].engine.<setting> (the engine rows)"
   deployment:pools[].parallel.tp:

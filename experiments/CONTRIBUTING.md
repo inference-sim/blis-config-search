@@ -113,14 +113,15 @@ start. Nothing else catches them, so the author and the spec reviewer must keep 
 - `max_model_len` at most the model's context window.
 - EPLB redundancy that keeps expert divisibility (above).
 
-**Run as inert columns.** MoE knobs (`all2all_backend`, `moe_backend`) on a dense model, and mamba
-knobs on a non-recurrent one, run as no-ops: a column of identical numbers.
+**Run as inert columns.** MoE knobs (`all2all_backend`, `moe_backend`) on a dense model, mamba
+knobs on a non-recurrent one, and `engram_config` on a model without Engram layers run as no-ops:
+a column of identical numbers.
 
 **Refused by the simulator**, which spends a run to learn nothing:
 
 - `dcp` divides `tp`; `block_size` is at least `cp_kv_cache_interleave_size` and divisible by it.
-- `engram_config` only on a model with Engram layers; `dp_shared_memory` needs `cpu_offload`, and
-  `use_thp` cannot go with `dp_shared_memory`. `dbo` is refused with Engram layers.
+- In `engram_config`, `dp_shared_memory` needs `cpu_offload`, and `use_thp` cannot go with
+  `dp_shared_memory`. `dbo` is refused with Engram layers.
 - DeepSeek-V4.1 refuses every MTP-family draft method (it drafts with `dspark`).
 
 **Not yet checked against the pin**, so treat them as priced anyway: `all2all_backend: moonep` only

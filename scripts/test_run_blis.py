@@ -1261,6 +1261,13 @@ class SpeculativeDecoding(unittest.TestCase):
         self.assertIn("        num_speculative_tokens: 5", y)
         self.assertNotIn('{"method"', y)
 
+    def test_a_block_nested_deeper_is_rendered_as_yaml_at_every_level(self):
+        y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS),
+                                   {"quantization": "online",
+                                    "quantization_config": {"moe": {"weight": "mxfp8"}}}, "n")
+        self.assertIn('      quantization_config:\n        moe:\n          weight: "mxfp8"\n', y)
+        self.assertNotIn('{"weight"', y)
+
     def test_the_engine_block_takes_vllms_names_and_the_sweeps_record_keeps_its_own(self):
         """The pin at inference-sim PR 5 refuses the earlier names ("engine key cudagraph_mode is now
         compilation_config.cudagraph_mode"); the move happens where the scenario is rendered."""

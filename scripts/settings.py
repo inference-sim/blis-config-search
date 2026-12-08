@@ -116,8 +116,10 @@ def vocabulary_from(field_list, deployment_schema, renames=None):
     blocks = {}
     for n in sorted(names - flat):
         block, _, inner = n.partition(".")
-        if block not in flat and "." not in inner:
-            blocks.setdefault(block, set()).add(inner)
+        if block not in flat:
+            # quantization_config.moe.weight makes moe a field of quantization_config; the
+            # validator checks the names below it against `status`.
+            blocks.setdefault(block, set()).add(inner.partition(".")[0])
     try:
         parallel = deployment_schema["$defs"]["deployment.Parallelism"]["properties"]
     except (KeyError, TypeError) as e:

@@ -324,6 +324,19 @@ def _check_nested_block(block, where, fields, errs):
             errs.append(f"{where}.{field}: empty list")
 
 
+def _check_below(value, name, where, status, errs):
+    """A mapping given for a block's field (`quantization_config.moe`): each key must be one the
+    field list names below `name` (`quantization_config.moe.weight`), at every depth."""
+    below = sorted({n[len(name) + 1:].partition(".")[0] for n in status if n.startswith(name + ".")})
+    if not isinstance(value, dict) or not below:
+        return
+    for key, val in value.items():
+        if key not in below:
+            errs.append(f"{where}.{key}: not a field of this block{_suggest(key, below) or f_valid(below)}")
+        else:
+            _check_below(val, f"{name}.{key}", f"{where}.{key}", status, errs)
+
+
 def f_valid(fields):
     """" (valid: a, b, c)" -- kept a helper so the message reads the same everywhere."""
     return " (valid: " + ", ".join(fields) + ")"
@@ -1534,6 +1547,9 @@ def validate(spec, blis, routing_dir=ROUTING_DIR, catalog=None, fields=None, rou
                     if field not in inner:
                         errs.append(f"scenario.engine.{block}.{field}: not a field of this "
                                     f"block{_suggest(field, inner) or f_valid(sorted(inner))}")
+                    else:
+                        _check_below(val[field], f"{block}.{field}", f"scenario.engine.{block}.{field}",
+                                     vocab.status, errs)
         seed = sc.get("seed")
         if seed is not None and (not isinstance(seed, int) or isinstance(seed, bool) or seed < 0):
             errs.append("scenario.seed: must be a non-negative integer")
@@ -1686,6 +1702,9 @@ def _check_engine(engine, where, vocab, errs):
     for block, fields in vocab.blocks.items():
         if block in (engine or {}):
             _check_nested_block(engine[block], f"{where}.{block}", sorted(fields), errs)
+            for field, values in (engine[block] if isinstance(engine[block], dict) else {}).items():
+                for value in (values if field in fields and _is_list(values) else []):
+                    _check_below(value, f"{block}.{field}", f"{where}.{block}.{field}", vocab.status, errs)
     # A swept setting the field list marks inert measures the same number in every arm.
     for key, val in (engine or {}).items():
         names = [f"{key}.{f}" for f in val] if isinstance(val, dict) else [key]

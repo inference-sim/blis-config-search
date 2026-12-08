@@ -124,7 +124,7 @@ export function RunsTable({ x, load = loadCommands }: { x: Explorer; load?: (id:
                   <tr className={`${r.ok ? '' : 'bad'}${r.cfg === x.picked ? ' sel' : ''}`}>
                     <td className="xf-cfgcol">
                       <button type="button" className="xf-cfglink" onClick={() => x.pick(r.cfg)} title="Filter the page to this config"><ConfigName label={r.topo} variant={x.caption(r)} /></button>
-                      {r.warning && <span className="xf-warn">BLIS warns: {r.warning}</span>}
+                      {r.warning && <span className="xf-warn">BLIS notes: {r.warning}</span>}
                     </td>
                     {COLS.map((c) => <td key={c.k} className={`num${c.k === m ? ' xf-on' : ''}`}>{fmt(val(r, c.k), c.digits)}</td>)}
                     <td className="xf-status">{r.ok ? 'met' : miss(r)}</td>

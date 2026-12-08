@@ -202,9 +202,9 @@ The validator still refuses two combinations the engine accepts and real vLLM re
 model (its context window, expert count or attention kind) are not checked here, because they
 would read catalog files directly (design §5). The engine does not refuse all of them: at the
 pin it prices `max_model_len` past the context window and an EPLB layout whose experts do not
-divide the EP width. It does report them, as each pool's `skipped_rule_findings`, and the runner
-reads only that report: an `error` finding (the EPLB layout) makes the run `refused`, and a
-`warning` (the window) is shown beside the configuration. Keep both out of the grid
+divide the EP width. It reports the EPLB layout as an `error` in each pool's
+`skipped_rule_findings`, and the runner refuses that run. From the release after v0.22.0 it also
+reports the window as a `warning`, which is shown beside the configuration. Keep both out of the grid
 ([CONTRIBUTING.md](CONTRIBUTING.md#combinations-vllm-refuses)).
 
 ### `model` and `hardware` must name something real

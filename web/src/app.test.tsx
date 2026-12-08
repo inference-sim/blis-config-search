@@ -507,7 +507,7 @@ describe('report explorer page', () => {
     render(<ScenarioPage runId="a" scenarios={[mk('a', 'm1', 'H100', 'chatbot', 16)]} load={() => Promise.resolve(data)} />)
     await waitFor(() => expect(cards().length).toBeGreaterThan(0))
     const warns = [...document.querySelectorAll('.xf-runs tbody .xf-warn')].map((w) => w.textContent)
-    expect(warns).toEqual(['BLIS warns: max_model_len exceeds the window'])
+    expect(warns).toEqual(['BLIS notes: max_model_len exceeds the window'])
   })
 
   it('reserves the caption line on an uncaptioned top config card so the numbers line up', async () => {

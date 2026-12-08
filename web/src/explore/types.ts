@@ -80,7 +80,7 @@ export interface Run {
   topo: string
   /** How the config differs from its sweep's baseline, as the dashboard captions it; "" for none. */
   variant: string
-  /** The rules BLIS does not enforce that warned on this run (vLLM may still refuse it); "" for none. */
+  /** The rules BLIS does not enforce that warned on this run; "" for none. */
   warning: string
   /** Identity of the config across loads: every knob value. */
   cfg: string

@@ -867,7 +867,8 @@ def _report_replay(replay, workload_spec, out_dir, dry_run):
 
 def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dry_run=False,
                    run_timeout=600, max_parallel=1, verbose=True, fields=None, data_override=False,
-                   router_cfg=None, shard=None, recorded=None, checkpoint_runs=None, spec_dir=None):
+                   router_cfg=None, shard=None, recorded=None, checkpoint_runs=None, spec_dir=None,
+                   run_point=None):
     """Expand, filter, run and rank one spec. Returns the assembled report dict.
 
     `spec_dir` is the spec's directory, where a ./ router file or workload file is read from.
@@ -1093,14 +1094,15 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
             # `_overrides` and `workload_document` are provenance for the report (which catalog
             # settings the spec replaced; the workload file as read), not replay fields -- keep
             # them out of the command and out of every run record.
-            rec = run_blis.run_one(blis, catalog, registry, scenarios_dir, model, hardware,
-                                   engine_version, workload, nreq, seed,
-                                   None, cfg, phase=sname, timeout=run_timeout,
-                                   replay={k: v for k, v in replay.items()
-                                           if k not in RECORD_ONLY_REPLAY} if replay else None,
-                                   fabric=fabric, gpus_per_node=gpus_per_node, fields=fields,
-                                   data_override=data_override, acceptance=acceptance_pin,
-                                   routing=routing_pin)
+            kw = dict(phase=sname, timeout=run_timeout,
+                      replay={k: v for k, v in replay.items()
+                              if k not in RECORD_ONLY_REPLAY} if replay else None,
+                      fabric=fabric, gpus_per_node=gpus_per_node, fields=fields,
+                      data_override=data_override, acceptance=acceptance_pin, routing=routing_pin)
+            args_ = (blis, catalog, registry, scenarios_dir, model, hardware,
+                     engine_version, workload, nreq, seed, None, cfg)
+            # `run_point(sweep, args, kwargs)` stands in for run_one: the certify tool's hook.
+            rec = (run_point(sname, args_, kw) if run_point else run_blis.run_one(*args_, **kw))
             if journal:
                 apply_slo_scope(rec, slo_scope, slo_ms)
                 journal.append({**rec, "sweep": sname})

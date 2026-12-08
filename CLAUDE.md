@@ -18,6 +18,7 @@ Scripts are always invoked with `-I`.
 python3 -I scripts/test_build.py
 python3 -I scripts/test_experiment.py
 python3 -I scripts/test_run_blis.py
+python3 -I scripts/test_certify.py       # the band search: theorem, ledger, lambda, resume
 python3 -I scripts/test_blis_pin.py
 
 # Single test: test_experiment.py / test_run_blis.py are unittest (run from the script's dir)

@@ -2012,7 +2012,7 @@ def outcome_of(rec):
 def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_version,
             workload, num_requests, seed, horizon, config, phase="probe", timeout=120, defaults=None,
             replay=None, fabric=DEFAULT_FABRIC, gpus_per_node=None, fields=None,
-            data_override=False, acceptance=None, routing=None):
+            data_override=False, acceptance=None, routing=None, verb="run", execute=None):
     """Run one kernel-priced BLIS config and return a record dict. No runs.jsonl I/O (caller writes).
 
     `replay` selects the trace-REPLAY path (`blis replay --agentic-scenario`) instead of
@@ -2031,6 +2031,10 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     true: otherwise it prices with its embedded data (CFG-1) and the record says so.
 
     `fields` is the file holding the engine's field list (--fields), or None to ask the binary.
+
+    `verb` "estimate" asks the fast form of the same scenario (a run's flags, `blis estimate`).
+    `execute(cmd, timeout, env)` returns (stdout, stderr, returncode) in place of a bare subprocess,
+    so a caller can cap memory and kill a slow point; the default is unchanged.
     """
     rec = _record_shell(config, phase)
     rec["data"] = "override" if data_override else "embedded"
@@ -2101,12 +2105,17 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     else:
         cmd = build_cmd(blis, sim_catalog, sim_registry, scenarios_dir, scenario_name, workload,
                         num_requests, seed, horizon, defaults, cli, shape)
+    if verb == "estimate":
+        cmd[1] = "estimate"
     t0 = time.time()
-    try:
-        pr = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=sim_env(data_override))
-        stdout, stderr, rc = pr.stdout, pr.stderr, pr.returncode
-    except subprocess.TimeoutExpired:
-        stdout, stderr, rc = "", "timeout", -1
+    if execute is not None:
+        stdout, stderr, rc = execute(cmd, timeout, sim_env(data_override))
+    else:
+        try:
+            pr = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=sim_env(data_override))
+            stdout, stderr, rc = pr.stdout, pr.stderr, pr.returncode
+        except subprocess.TimeoutExpired:
+            stdout, stderr, rc = "", "timeout", -1
     invalid = result_invalid(blis, stdout) if rc == 0 else None
     doc = _result_doc(stdout) if rc == 0 and not invalid else None
     metrics = parse_metrics(stdout) if rc == 0 and not invalid else {}

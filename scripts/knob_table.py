@@ -81,7 +81,7 @@ def engine_rows(kind, field_list, deployment_schema):
             row["sweep"] = f"engine.{spec}"
         else:
             row["sweep"] = None
-            if e["source"] == "env":
+            if e["source"] == "env" and not spec:
                 row["reason"] = "a launch environment variable; a spec does not set the environment"
             elif status == "modelled":
                 row["reason"] = "modelled, but the spec vocabulary does not name it"

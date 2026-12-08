@@ -4,7 +4,7 @@ import { Dropdown } from './Dropdown'
 import { SPEC_DOC, fnum } from '../lib'
 
 const REPO = 'https://github.com/inference-sim/blis-config-search'
-const SKILL_DOC = `${REPO}/blob/main/.claude/skills/blis-experiment/SKILL.md`
+const GUIDE_DOC = `${REPO}/blob/main/experiments/CONTRIBUTING.md`
 // Per-instance footprints stay within one 8-GPU node, so no shape straddles a node boundary.
 const TP_CHOICES = [8, 4, 2, 1]
 const ROUTERS = ['random.yaml', 'queue.yaml', 'load-aware.yaml', 'queue-kv.yaml', 'prefix-affinity.yaml']
@@ -359,7 +359,7 @@ export function Submit({ catalog }: { catalog: Catalog }) {
             <pre className="yaml cmd">{`python3 -I scripts/validate_experiment.py ${file}\npython3 -I scripts/run_experiment.py ${file} --dry-run`}</pre>
             <pre className="yaml cmd">{`python3 -I scripts/run_experiment.py ${file} --blis /path/to/blis --catalog "$SUBSTRATE_CATALOG" --registry "$SUBSTRATE_REGISTRY"`}</pre>
             <p>
-              Need help with knobs? The <a href={SKILL_DOC} target="_blank" rel="noreferrer"><span className="mono">blis-experiment</span></a> skill drafts a spec from a one-line question; the <a href={SPEC_DOC} target="_blank" rel="noreferrer">spec guide</a> lists every rule.
+              Need help with knobs? The <a href={GUIDE_DOC} target="_blank" rel="noreferrer">guide to writing a spec</a> goes from a question to a grid, with a prompt for any AI assistant; the <a href={SPEC_DOC} target="_blank" rel="noreferrer">spec reference</a> lists every rule.
             </p>
           </details>
         </aside>

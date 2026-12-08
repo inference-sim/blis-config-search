@@ -375,7 +375,7 @@ def classify_config(config, vocab, node_size=None, pool_offload=False):
     # of the catalog's 42 models declare. A model without it is NOT refused: measured on
     # qwen3-14b, tp2 x pp2 runs rc=0 and prices the stages while omitting the wire between them.
     # That is a mispricing this layer cannot detect without reading every graph, and it is not an
-    # error, so it is left to the spec author (knobs.md says which models carry the field) and to
+    # error, so it is left to the spec author (the model's graph.yaml declares it or not) and to
     # the run's own pipeline_stages / pipeline_binding_stage assumption warnings.
     fp = footprint_gpus(parallel)
     # A multi-node single instance IS supported: the generated scenario names a fabric once the

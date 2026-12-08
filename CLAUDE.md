@@ -47,7 +47,8 @@ One pipeline feeds one static site:
 - **Experiments:** `experiments/<name>.yaml` (schema: `experiments/schema.json`,
   doc: `experiments/README.md`) → `scripts/validate_experiment.py` → `scripts/run_experiment.py`
   (deterministic sweeper, no LLM; runs BLIS via `scripts/run_blis.py`) → `reports/<name>/`.
-  The `blis-experiment` skill only *writes* specs; it is the sole LLM step.
+  A person writes the spec, by hand or with any AI assistant; `experiments/CONTRIBUTING.md` is the
+  guide to writing one.
 - **Site:** `reports/` (committed run dirs, the source of truth) → `scripts/build_gallery.py`
   (+ `build_catalog.py` for model/GPU/workload spec-sheets; `report.py` provides the run-dir and
   feasibility helpers) → `site/` → `web/` (Vite + React SPA, static on GitHub Pages, `base: './'`).

@@ -25,7 +25,7 @@ A designer reading only the catalog row gets no speculator, no sliding window, n
 and no capability gating -- so they either guess or omit a real axis. This reports them.
 
 NOT a recommender: it says what is legal and applicable, never what will win. Leverage is
-measured, and lives in the skill's references/knobs.md.
+measured, and lives in experiments/CONTRIBUTING.md.
 """
 import argparse
 import json

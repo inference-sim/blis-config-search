@@ -8,23 +8,23 @@ experiments/<name>.yaml  ──▶  scripts/run_experiment.py  ──▶  report
 ```
 
 An **experiment** is one scenario plus a few sweeps that tell one story: colocated vs.
-disaggregated, drafting off vs. on, one routing policy vs. another. An LLM (or you) writes the
-spec; everything after it is deterministic and runs in CI.
+disaggregated, drafting off vs. on, one routing policy vs. another. You write the spec, by hand or
+with any AI assistant ([how to create a spec](experiments/CONTRIBUTING.md)); everything after it is
+deterministic and runs in CI.
 
 | Path | What it is |
 |---|---|
-| `experiments/` | the specs, their [JSON Schema](experiments/schema.json), and the [contributor doc](experiments/README.md) |
+| `experiments/` | the specs, their [JSON Schema](experiments/schema.json), the [format reference](experiments/README.md) and the [guide to writing one](experiments/CONTRIBUTING.md) |
 | `scripts/validate_experiment.py` | rejects a bad spec before any run (unknown knobs, impossible GPU arithmetic, SLOs without units) |
 | `scripts/run_experiment.py` | the sweeper, **no LLM**: same spec + same [`pins.env`](pins.env) gives the same report |
 | `scripts/run_blis.py` | runs one BLIS config and records it |
 | `reports/` | committed run dirs, the source of truth the site is built from |
 | `scripts/build_gallery.py` | `reports/` → `site/` (JSON + one HTML report per run dir, rendered by `scripts/report.py`) |
 | `web/` | the Vite + React site, static on GitHub Pages |
-| `.claude/skills/blis-experiment/` | the skill that *designs* a spec; the only LLM in the path |
 
 ## Submit an experiment
 
-Write `experiments/<name>.yaml` (the site's Submit tab drafts one), then:
+Write `experiments/<name>.yaml` (the site's Submit tab drafts one; [experiments/CONTRIBUTING.md](experiments/CONTRIBUTING.md) goes from a question to a spec), then:
 
 ```bash
 python3 -I scripts/fetch_fields.py fields.json   # optional: without --fields the binary is asked (`blis fields --scenario`)

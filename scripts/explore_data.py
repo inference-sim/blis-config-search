@@ -330,6 +330,9 @@ def build(run_dir):
         routers["default"] = {"path": "built into llm-d-router (no config passed)", "family": "default",
                               "override": "", "summary": ROUTER_SUMMARY["default"], "yaml": DEFAULT_ROUTER,
                               "chain": parse_router(DEFAULT_ROUTER)}
+    # Each row's skipped-rule warnings as one caption, indexed like `variant`; present only when a row has one.
+    texts = ["; ".join(r.get("rule_warnings") or []) for _, r in rows_in]
+    warnings = {t: i for i, t in enumerate(dict.fromkeys(texts))}
     sc = exp["scenario"]
     sweeps = [{"name": s["name"], "narrative": s.get("narrative", ""), "configs": s.get("configs", 0),
                "dropped": s.get("dropped") or [],
@@ -351,6 +354,7 @@ def build(run_dir):
         # the dashboard's caption for each row, as an index into one list of distinct strings
         "variants": list(variants),
         "variant": [variants[r.get("variant") or ""] for _, r in rows_in],
+        **({"warnings": list(warnings), "warning": [warnings[t] for t in texts]} if any(texts) else {}),
         "routers": routers,
         "spec_yaml": spec_text,
         "setup": setup(exp, run_dir),

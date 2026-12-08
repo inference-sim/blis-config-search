@@ -4810,6 +4810,26 @@ class Refusals(unittest.TestCase):
         self.assertEqual(rep["refusals"], out["refusals"])
         self.assertEqual({"refused": 2}, out["sweep_outcomes"][0]["outcomes"])
 
+    def test_skipped_rule_findings_refuse_on_error_and_show_a_warning(self):
+        """An `error` finding groups like any refusal and never ranks; a `warning` rides on the row."""
+        eplb = {"rule": "expert-divisibility-under-eplb", "severity": "error", "message": "EPLB needs even experts"}
+        window = {"rule": "max-model-len-within-context-window", "severity": "warning",
+                  "message": "max_model_len exceeds the context window"}
+
+        def fake(cfg):
+            if cfg.get("prefill_instances"):
+                return {**_ran(100.0, 5.0), "error": "refused by a rule BLIS does not enforce: x",
+                        "metrics": {}, "skipped_rule_findings": {"decode": [eplb]}}
+            return {**_ran(100.0, 5.0), "skipped_rule_findings": {"colocated": [window, window]}}
+        rep = _sweep_with(_pd_and_agg_spec(), fake)
+        [group] = rep["refusals"]
+        self.assertEqual(("engine", "EPLB needs even experts", 2), (group["source"], group["reason"], group["runs"]))
+        pd_rows, agg_rows = rep["sweeps"][0]["rows"], rep["sweeps"][1]["rows"]
+        self.assertTrue(all(r["outcome"] == "refused" and not r["servable"] for r in pd_rows))
+        self.assertTrue(all("rule_warnings" not in r for r in pd_rows))
+        self.assertTrue(all(r["outcome"] != "refused" for r in agg_rows))
+        self.assertEqual([[window["message"]]] * 2, [r["rule_warnings"] for r in agg_rows])
+
     def test_a_sweep_of_only_refused_candidates_is_not_called_an_slo_miss(self):
         rep = _sweep_with(_pd_and_agg_spec(), lambda cfg: _refused())
         text = " ".join(h["html"] for h in E._report_json(rep)["hero"])

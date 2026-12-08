@@ -900,6 +900,14 @@ def test_explore_data():
         check(d["rows"][0][-1] == 1 and d["rows"][1][-1] == 0, "servable is the last column")
         check([d["variants"][i] for i in d["variant"]] == ["", "pd-prefix (nonCachedTokens 256)"],
               "each row keeps the variant caption the dashboard shows")
+        check("warnings" not in d and "warning" not in d, "a report with no skipped-rule warning adds no field")
+        exp["sweeps"][0]["rows"][0]["rule_warnings"] = ["max_model_len exceeds the window", "another"]
+        json.dump(exp, open(os.path.join(rd, "experiment.json"), "w"))
+        w = explore_data.build(rd)
+        check([w["warnings"][i] for i in w["warning"]] == ["max_model_len exceeds the window; another", ""],
+              "each row keeps its skipped-rule warnings as one caption")
+        del exp["sweeps"][0]["rows"][0]["rule_warnings"]
+        json.dump(exp, open(os.path.join(rd, "experiment.json"), "w"))
         check(explore_data.build(tmp) is None, "a dir without experiment.json has no explorer data")
         check(d["routers"]["default"]["chain"]["profiles"][0]["steps"][2]
               == {"ref": "prefix-cache-scorer", "weight": 3},

@@ -48,6 +48,9 @@ export interface ExploreData {
   /** Distinct variant captions, and each row's index into them. */
   variants?: string[]
   variant?: number[]
+  /** Distinct skipped-rule warnings BLIS reported (a row's joined with "; "), and each row's index into them. */
+  warnings?: string[]
+  warning?: number[]
   routers: Record<string, Router>
   /** The spec.yaml this report was swept from, as written. */
   spec_yaml: string
@@ -77,6 +80,8 @@ export interface Run {
   topo: string
   /** How the config differs from its sweep's baseline, as the dashboard captions it; "" for none. */
   variant: string
+  /** The rules BLIS does not enforce that warned on this run; "" for none. */
+  warning: string
   /** Identity of the config across loads: every knob value. */
   cfg: string
 }

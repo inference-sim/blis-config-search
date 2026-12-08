@@ -40,6 +40,11 @@ describe('unpack and labels', () => {
     expect(v.map((r) => r.variant).slice(0, 3)).toEqual(['', '', 'max seqs 256'])
     expect(runs[0].variant).toBe('')
   })
+  it('carries the skipped-rule warning BLIS reported on a run', () => {
+    const w = unpack({ ...FIXTURE, warnings: ['', 'max_model_len exceeds the window'], warning: [0, 1, 0, 0, 0, 0, 0] })
+    expect(w.map((r) => r.warning).slice(0, 2)).toEqual(['', 'max_model_len exceeds the window'])
+    expect(runs[0].warning).toBe('')
+  })
   it('shows a generated router arm as its family and the parameter it overrides', () => {
     expect(routerLabel('pd-prefix-0123456789', R)).toBe('pd-prefix nonCachedTokens=256')
     expect(routerLabel(null, R)).toBe('default')

@@ -63,7 +63,7 @@ facts decide most of the grid:
 | Model or workload fact | Knobs it unlocks, or rules out |
 |---|---|
 | MoE, with experts | `dp`, `enable_expert_parallel`, `all2all_backend`, `moe_backend`, `eplb`. A dense model takes none of them. |
-| expert count | with EPLB on, `experts + num_redundant_experts` must be divisible by the EP width (`tp x dp`), or the layout does not start in vLLM; BLIS prices it anyway |
+| expert count | with EPLB on, `experts + num_redundant_experts` must be divisible by the EP width (`tp x dp`), or the layout does not start in vLLM; the runner refuses it from BLIS's own finding |
 | MLA or sparse attention | KV is already small, so `cache_dtype` is a weak lever; GQA with a large KV makes `cache_dtype` and `gpu_memory_utilization` matter more |
 | recurrent (Mamba-family) layers | `mamba_cache_dtype`, `mamba_ssm_cache_dtype`, `mamba_cache_mode`; on any other model they size a state that does not exist |
 | context window | the ceiling for `max_model_len`, and so for `long_prefill_token_threshold` |
@@ -107,11 +107,16 @@ These are real vLLM start-up rules; keep them all out of the grid. The validator
 (the long-prefill threshold against `max_model_len`, and the CUDA-graph capture plan). Of the rest,
 the pinned simulator refuses some and prices others anyway.
 
-**Priced anyway.** BLIS runs these and publishes a plausible number for a layout vLLM cannot
-start. Nothing else catches them, so the author and the spec reviewer must keep them out:
+**Priced, then refused or flagged by the runner.** BLIS runs these, and each pool's
+`skipped_rule_findings` in its Result names the rule that fired. `run_blis.py` reads them: a
+finding of severity `error` makes the run `refused`, grouped with the other refusals and never
+ranked; a `warning` is kept and shown beside the configuration in the explorer. Keep both out of
+the grid anyway, since a refused arm spends a run to learn nothing:
 
-- `max_model_len` at most the model's context window.
-- EPLB redundancy that keeps expert divisibility (above).
+- EPLB redundancy that keeps expert divisibility (above): an `error`, so refused at the pin.
+- `max_model_len` at most the model's context window: a `warning`, because
+  `VLLM_ALLOW_LONG_MAX_MODEL_LEN` admits a longer one. BLIS reports it only from the release after
+  v0.22.0, so at the pin nothing flags it: check it yourself.
 
 **Run as inert columns.** MoE knobs (`all2all_backend`, `moe_backend`) on a dense model, mamba
 knobs on a non-recurrent one, and `engram_config` on a model without Engram layers run as no-ops:

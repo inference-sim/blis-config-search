@@ -502,6 +502,14 @@ describe('report explorer page', () => {
     expect(names.map((n) => n.querySelector('.winsub')?.textContent)).toContain('pd-prefix nonCachedTokens=1024')
   })
 
+  it('shows a skipped-rule warning beside the run it fired on', async () => {
+    const data = { ...FIXTURE, warnings: ['', 'max_model_len exceeds the window'], warning: FIXTURE.rows.map((_, i) => (i === 0 ? 1 : 0)) }
+    render(<ScenarioPage runId="a" scenarios={[mk('a', 'm1', 'H100', 'chatbot', 16)]} load={() => Promise.resolve(data)} />)
+    await waitFor(() => expect(cards().length).toBeGreaterThan(0))
+    const warns = [...document.querySelectorAll('.xf-runs tbody .xf-warn')].map((w) => w.textContent)
+    expect(warns).toEqual(['BLIS notes: max_model_len exceeds the window'])
+  })
+
   it('reserves the caption line on an uncaptioned top config card so the numbers line up', async () => {
     page()
     await waitFor(() => expect(cards().length).toBeGreaterThan(0))

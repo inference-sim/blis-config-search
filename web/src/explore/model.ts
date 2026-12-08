@@ -127,7 +127,7 @@ export function unpack(d: ExploreData): Run[] {
     return {
       id, sweep: d.sweeps[a[0] as number]?.name ?? '', conc: a[1] as number, knobs,
       tpg: m(0), cl: m(1), pu: m(2), itl: m(3), ttft: m(4), ok: a[2 + nk + 5] === 1,
-      mode, defaults: d.defaults ?? {}, topo: topoLabel(knobs), variant: d.variants?.[d.variant?.[id] ?? -1] ?? '', cfg: d.keys.map((k) => JSON.stringify(knobs[k] ?? null)).join('|'),
+      mode, defaults: d.defaults ?? {}, topo: topoLabel(knobs), variant: d.variants?.[d.variant?.[id] ?? -1] ?? '', warning: d.warnings?.[d.warning?.[id] ?? -1] ?? '', cfg: d.keys.map((k) => JSON.stringify(knobs[k] ?? null)).join('|'),
     }
   })
 }

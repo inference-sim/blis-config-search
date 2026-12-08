@@ -613,7 +613,7 @@ def test_pins_are_the_single_source_of_the_sim_version():
     pinned_refs = {pins.get(k) for k in ("BLIS_REF", "SUBSTRATE_REF", "KERNEL_REF")}
     superseded = {"v0.10.0", "0.2.1", "v0.1.1"} - pinned_refs
     for rel in ("README.md", os.path.join("experiments", "README.md"),
-                os.path.join(".claude", "skills", "blis-experiment", "SKILL.md")):
+                os.path.join("experiments", "CONTRIBUTING.md")):
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             continue

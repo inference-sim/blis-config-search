@@ -177,7 +177,7 @@ jobs:
                 "with no LOUD (now fails) or SILENT (knob now inert) findings.\n"
                 "- [ ] Release notes read for behaviour the runner should learn even where "
                 "no committed report exercises it (`run_blis.py`, "
-                "`.claude/skills/blis-experiment/references/knobs.md`).\n"
+                "`experiments/CONTRIBUTING.md`).\n"
                 "- [ ] Any spec that must change to keep running (a field the new stack "
                 "refuses) is changed here, with the reason in its # comment.\n")
           print(f"**On merge**, `regen-reports.yml` regenerates all {len(plan['reports'])} committed "

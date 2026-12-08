@@ -2,12 +2,13 @@
 
 An **experiment** is one scenario plus a few **sweeps** that tell one story — colocated vs.
 disaggregated serving, drafting off vs. on, one routing policy vs. another. You write the spec;
-a deterministic sweeper runs it and publishes the report.
+a deterministic sweeper runs it and publishes the report. This page is the format reference;
+[CONTRIBUTING.md](CONTRIBUTING.md) is the guide to going from a question to a good spec.
 
 The pipeline splits at exactly one seam:
 
 ```
-          you (or the blis-experiment skill)          deterministic, no LLM, runs in CI
+          you (by hand or with any assistant)         deterministic, no LLM, runs in CI
    ──────────────────────────────────────────── │ ────────────────────────────────────────────
    experiments/<name>.yaml  ────────────────────┼──▶  run_experiment.py  ──▶  reports/<name>/
             the Experiment Spec                 │     expand · filter · run · rank
@@ -199,7 +200,10 @@ The validator still refuses two combinations the engine accepts and real vLLM re
 `long_prefill_token_threshold` above `max_model_len`, and a CUDA-graph capture plan that no
 `max_num_batched_tokens` or `cudagraph_mode` in the sweep can use. Rules that depend on the
 model (its context window, expert count or attention kind) are not checked here, because they
-would read catalog files directly (design §5); the engine refuses those runs itself.
+would read catalog files directly (design §5). The engine does not refuse all of them: at the
+pin it prices `max_model_len` past the context window and an EPLB layout whose experts do not
+divide the EP width, so keep those out of the grid yourself
+([CONTRIBUTING.md](CONTRIBUTING.md#combinations-vllm-refuses)).
 
 ### `model` and `hardware` must name something real
 
@@ -307,9 +311,8 @@ A knob can be accepted and still measure byte-identical — `enable_prefix_cachi
 *synthetic shape* workload, because generated prompts share no prefix (it only matters on a
 replay), and `all2all_backend` does with expert parallelism off. Sweeping one of those produces a
 column of identical numbers that reads as "this knob does nothing", which costs runs and teaches
-nothing. The skill's
-[`references/knobs.md`](../.claude/skills/blis-experiment/references/knobs.md) records the
-measured leverage and each knob's precondition — worth reading before choosing a grid.
+nothing. [CONTRIBUTING.md](CONTRIBUTING.md#every-knob-needs-a-reason-it-could-move-here) records
+the measured leverage and each knob's precondition, worth reading before choosing a grid.
 
 ## Replay workloads: the catalog already describes them
 

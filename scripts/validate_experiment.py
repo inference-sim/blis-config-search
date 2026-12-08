@@ -890,7 +890,7 @@ def advisories(spec, path=None):
                 f"header: {n} comment lines before the first key -- aim for under "
                 f"{HEADER_LINES}. Keep the question, the two or three facts that picked the "
                 f"axes, and anything deliberately left out; drop transcribed profile output "
-                f"and anything references/knobs.md already covers")
+                f"and anything experiments/CONTRIBUTING.md already covers")
     # A replay workload is fully described by its catalog descriptor, so a spec that restates
     # part of it has made a copy that can only drift. Verified: BLIS reads the digest, window,
     # grace period and context filter from blis-catalog/workloads/<name>.yaml, and still refuses

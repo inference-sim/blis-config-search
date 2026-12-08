@@ -1636,7 +1636,12 @@ VLLM_BLOCK_MOVES = (
     ("speculative.rejection_sample_method", "speculative_config.rejection_sample_method"),
     ("speculative.synthetic_acceptance_length", "speculative_config.synthetic_acceptance_length"),
     ("speculative.enable_adaptive_verification", "speculative_config.enable_adaptive_verification"),
+    ("speculative.attention_backend", "speculative_config.attention_backend"),
 )
+
+# The engine block takes the frontend only as the variable vLLM reads ("engine key \"frontend\" is
+# vLLM's environment variable VLLM_USE_RUST_FRONTEND: write env: {VLLM_USE_RUST_FRONTEND: \"1\"}").
+FRONTEND_ENV = {"rust": "1", "python": "0"}
 
 
 def to_vllm_block(eng):
@@ -1659,6 +1664,8 @@ def to_vllm_block(eng):
             out.setdefault(dgrp, {})[dleaf] = value
         else:
             out[dgrp] = value
+    if out.get("frontend") in FRONTEND_ENV:
+        out.setdefault("env", {})["VLLM_USE_RUST_FRONTEND"] = FRONTEND_ENV[out.pop("frontend")]
     return out
 
 

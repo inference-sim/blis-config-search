@@ -200,7 +200,7 @@ def test_engine_rows_follow_the_field_list_status():
     rows = {r["setting"]: r for r in table["knobs"] if r["kind"] == "engine"}
     assert rows["block_size"]["sweep"] == "engine.block_size"
     assert rows["moe_backend"]["sweep"] is None and rows["moe_backend"]["issue"] == "inference-sim/blis-vllm#9"
-    assert rows["VLLM_X"]["sweep"] is None and "environment" in rows["VLLM_X"]["reason"]
+    assert rows["VLLM_X"]["sweep"] is None and "not_modelled" in rows["VLLM_X"]["reason"]
 
 
 def test_a_capability_must_resolve_to_rows_that_are_swept_or_explained():

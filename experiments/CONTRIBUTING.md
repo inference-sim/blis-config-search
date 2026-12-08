@@ -111,7 +111,11 @@ which spends a run to learn nothing. Keep them out of the grid:
 - EPLB redundancy that keeps expert divisibility (above).
 - MoE knobs only on an MoE model; mamba knobs only on a recurrent one.
 - `dcp` divides `tp`; `block_size` is at least `cp_kv_cache_interleave_size` and divisible by it.
-- `all2all_backend: moonep` only on an unquantized BF16 model without EPLB.
+- `all2all_backend: moonep` only on an unquantized BF16 model without EPLB; `passthrough` only with
+  the FlashInfer MoE-EP megakernels.
+- `engram_config` only on a model with Engram layers; `dp_shared_memory` needs `cpu_offload`, and
+  `use_thp` cannot go with `dp_shared_memory`. `dbo` is refused with Engram layers.
+- DeepSeek-V4.1 refuses every MTP-family draft method (it drafts with `dspark`).
 - Don't set `block_size` by hand: `run_blis.py` fills it per model and hardware.
 
 ## 4. Sweep interactions, not coordinates

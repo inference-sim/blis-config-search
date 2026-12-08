@@ -1074,7 +1074,7 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
                 row["router"] = router_rec
             if why:
                 row["not_servable_because"] = why
-            # Skipped rules that warn but do not refuse, shown beside the configuration (#240).
+            # Skipped rules that warn but do not refuse, shown beside the configuration.
             warnings = list(dict.fromkeys(run_blis.finding_text(f) for f in run_blis.findings_of(
                 rec.get("skipped_rule_findings"), run_blis.WARNING_SEVERITY)))
             if warnings:

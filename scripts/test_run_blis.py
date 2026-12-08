@@ -1558,7 +1558,7 @@ class PredictedMemory(unittest.TestCase):
 
 class SkippedRuleFindings(unittest.TestCase):
     """A clean exit whose reports.kernel.<pool>.skipped_rule_findings has an `error` finding is a layout
-    vLLM refuses, so the run is refused with the finding's message; a `warning` is recorded and the run kept (#240)."""
+    vLLM refuses, so the run is refused with the finding's message; a `warning` is recorded and the run kept."""
 
     EPLB = {"rule": "expert-divisibility-under-eplb", "severity": "error",
             "message": "EPLB currently only supports even distribution of experts across ranks"}

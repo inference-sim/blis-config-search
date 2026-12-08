@@ -4811,7 +4811,7 @@ class Refusals(unittest.TestCase):
         self.assertEqual({"refused": 2}, out["sweep_outcomes"][0]["outcomes"])
 
     def test_skipped_rule_findings_refuse_on_error_and_show_a_warning(self):
-        """An `error` finding groups like any refusal and never ranks; a `warning` rides on the row (#240)."""
+        """An `error` finding groups like any refusal and never ranks; a `warning` rides on the row."""
         eplb = {"rule": "expert-divisibility-under-eplb", "severity": "error", "message": "EPLB needs even experts"}
         window = {"rule": "max-model-len-within-context-window", "severity": "warning",
                   "message": "max_model_len exceeds the context window"}

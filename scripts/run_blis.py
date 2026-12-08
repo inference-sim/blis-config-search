@@ -2018,7 +2018,7 @@ def outcome_of(rec):
     rc = rec.get("returncode")
     refusing = findings_of(rec.get("skipped_rule_findings"), REFUSING_SEVERITY)
     if rc == 0 and refusing:
-        # The run priced a layout vLLM refuses: BLIS's own finding is the refusal (#240).
+        # The run priced a layout vLLM refuses: BLIS's own finding is the refusal.
         reason, issue = refusal_reason(finding_text(refusing[0]))
         return "refused", {"source": "engine", "reason": reason, "issue": issue}
     if not err:

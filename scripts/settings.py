@@ -35,7 +35,7 @@ def spec_engine_kind(spec):
 # at e68846f) spells these differently from vLLM's EngineArgs and envs, which X1 does not allow.
 # A spec must use the engine block's name, or the block does not decode; the field list gives the
 # setting's status. Each entry goes when the engine block takes vLLM's name. Engine-block names
-# with no field-list entry (allreduce_backend, env) are not settable here.
+# with no field-list entry (allreduce_backend) are not settable here.
 ENGINE_BLOCK_NAMES = {
     "cache_dtype": "config:kv_cache_dtype",
     "cudagraph_mode": "config:compilation_config.cudagraph_mode",
@@ -65,6 +65,7 @@ ENGINE_BLOCK_NAMES = {
     "speculative.synthetic_acceptance_length": "config:speculative_config.synthetic_acceptance_length",
     "speculative.enable_adaptive_verification":
         "config:speculative_config.enable_adaptive_verification",
+    "speculative.attention_backend": "config:speculative_config.attention_backend",
 }
 
 
@@ -98,8 +99,8 @@ def vocabulary_from(field_list, deployment_schema, renames=None):
     """A Vocabulary from a parsed field list and the deployment document's JSON Schema.
 
     A field that ENGINE_BLOCK_NAMES renames is named only by its engine-block name, because the
-    engine block refuses vLLM's name for it. Environment variables are named only through
-    ENGINE_BLOCK_NAMES; a spec does not set the launch environment.
+    engine block refuses vLLM's name for it. vLLM's environment variables are the fields of the
+    engine block's `env` (env.NCCL_NVLS_ENABLE), except those ENGINE_BLOCK_NAMES renames.
     """
     entries = {f"{f['source']}:{f['name']}": f for f in field_list["fields"]}
     if renames is None:
@@ -111,6 +112,8 @@ def vocabulary_from(field_list, deployment_schema, renames=None):
             status[renamed[key]] = entry
         elif entry["source"] == "config":
             status[entry["name"]] = entry
+        elif entry["source"] == "env" and field_list["engine"]["kind"] == "vllm":
+            status[f"env.{entry['name']}"] = entry
     names = set(status)
     flat = {n for n in names if "." not in n}
     blocks = {}

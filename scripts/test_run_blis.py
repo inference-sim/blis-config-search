@@ -1268,6 +1268,21 @@ class SpeculativeDecoding(unittest.TestCase):
         self.assertIn('      quantization_config:\n        moe:\n          weight: "mxfp8"\n', y)
         self.assertNotIn('{"weight"', y)
 
+    def test_frontend_is_written_as_the_environment_variable_vllm_reads(self):
+        """The engine block refuses `frontend` ("engine key \"frontend\" is vLLM's environment variable
+        VLLM_USE_RUST_FRONTEND: write env: {VLLM_USE_RUST_FRONTEND: \"1\"}"), so the scenario says it so."""
+        y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS),
+                                   {"frontend": "rust", "env": {"NCCL_NVLS_ENABLE": "0"}}, "n")
+        self.assertIn('      env:\n        NCCL_NVLS_ENABLE: "0"\n        VLLM_USE_RUST_FRONTEND: "1"', y)
+        self.assertNotIn("frontend:", y)
+        self.assertEqual({"env": {"VLLM_USE_RUST_FRONTEND": "0"}}, run_blis.to_vllm_block({"frontend": "python"}))
+
+    def test_the_drafters_attention_backend_is_written_in_vllms_name(self):
+        out = run_blis.to_vllm_block({"speculative": {"method": "dspark", "num_spec_tokens": 8,
+                                                      "attention_backend": "FLASH_ATTN"}})
+        self.assertEqual({"method": "dspark", "num_speculative_tokens": 8, "attention_backend": "FLASH_ATTN"},
+                         out["speculative_config"])
+
     def test_the_engine_block_takes_vllms_names_and_the_sweeps_record_keeps_its_own(self):
         """The pin at inference-sim PR 5 refuses the earlier names ("engine key cudagraph_mode is now
         compilation_config.cudagraph_mode"); the move happens where the scenario is rendered."""

@@ -1647,6 +1647,26 @@ class EngineNameChecking(unittest.TestCase):
             self.assertTrue(any("quantization_config.moe" in e and "inert_unproven" in e for e in errs),
                             (moe, errs))
 
+    def test_the_engines_environment_variables_are_an_env_block(self):
+        """The engine block's env holds the variables the field list names (source env). The one it
+        renames, VLLM_USE_RUST_FRONTEND, is stated as frontend."""
+        doc = spec()
+        doc["scenario"]["engine"] = {"env": {"VLLM_ENABLE_GEMM_RS": "1", "VLLM_ENGINE_READY_TIMEOUT_S": "1800"}}
+        self.assertEqual([], V.validate(doc, BLIS, ROUTING))
+        self.assertEqual([], self.errs({"env": {"VLLM_ENABLE_GEMM_RS": ["0", "1"]}}))
+        for env in ({"VLLM_ENABLE_GEMM_R": "1"}, {"VLLM_USE_RUST_FRONTEND": "1"}):
+            doc["scenario"]["engine"] = {"env": env}
+            errs = V.validate(doc, BLIS, ROUTING)
+            self.assertTrue(any(f"scenario.engine.env.{next(iter(env))}: not a field" in e for e in errs), errs)
+        errs = self.errs({"env": {"VLLM_ENGINE_READY_TIMEOUT_S": ["600", "1800"]}})
+        self.assertTrue(any("env.VLLM_ENGINE_READY_TIMEOUT_S" in e and "inert" in e for e in errs), errs)
+
+    def test_the_drafters_attention_backend_is_a_field_of_the_speculative_block(self):
+        doc = spec()
+        doc["scenario"]["engine"] = {"speculative": {"attention_backend": "FLASH_ATTN"}}
+        self.assertEqual([], V.validate(doc, BLIS, ROUTING))
+        self.assertIn("attention_backend", V.knob_vocabulary(BLIS).blocks["speculative"])
+
     def test_an_inert_setting_is_refused_by_its_field_list_status(self):
         """The field list says which settings change no decision (VLM-3 statuses). Sweeping one
         reports the same number in every arm, so the validator refuses it with that status."""

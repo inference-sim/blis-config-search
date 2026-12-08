@@ -284,11 +284,16 @@ engine:
   engram_config: {cpu_offload: [true, false]}
 ```
 
+`env` holds vLLM's environment variables, the field list's `env` entries, as strings:
+`env: {NCCL_NVLS_ENABLE: ["0"]}`. `frontend: [rust]` is written to the scenario as
+`env: {VLLM_USE_RUST_FRONTEND: "1"}`, the only form the engine block takes, so state the frontend
+as `frontend`, not under `env`.
+
 `speculative` is also nested and needs **both** `method` and `num_spec_tokens`; acceptance comes
 from the registry, not a knob. It carries the engine's native fields (`blis fields`; eight at the
 current engine), and `method`, `num_spec_tokens` and `draft_model` change a run. The other fields
 (`draft_sample_method`, `rejection_sample_method`, `synthetic_acceptance_length`,
-`enable_adaptive_verification`, `kv_cache_dtype`) stay nested in the run's engine block; the
+`enable_adaptive_verification`, `kv_cache_dtype`, `attention_backend`) stay nested in the run's engine block; the
 validator refuses a sweep over one the field list marks inert. A field stated in `scenario.engine`
 and others swept under a sweep's `engine.speculative` merge field by field. `draft_model` names a
 separate drafter checkpoint by its catalog name. The validator refuses one the catalog does not

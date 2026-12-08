@@ -752,6 +752,35 @@ def predicted_memory_record(doc):
     return out or None
 
 
+# A skipped rule's finding at this severity is a layout vLLM refuses at start-up, so the run is refused;
+# a `warning` (max_model_len past the window, which VLLM_ALLOW_LONG_MAX_MODEL_LEN admits) is shown only.
+REFUSING_SEVERITY = "error"
+WARNING_SEVERITY = "warning"
+
+
+def rule_findings_record(doc):
+    """Each pool's reports.kernel.<pool>.skipped_rule_findings verbatim, or None when no pool lists one.
+
+    They are the release rules BLIS does not enforce that fired on this run (#240)."""
+    kernel = (doc.get("reports") or {}).get("kernel")
+    if not isinstance(kernel, dict):
+        return None
+    out = {role: [f for f in prov["skipped_rule_findings"] if isinstance(f, dict)]
+           for role, prov in kernel.items()
+           if isinstance(prov, dict) and isinstance(prov.get("skipped_rule_findings"), list)}
+    return {role: fs for role, fs in out.items() if fs} or None
+
+
+def findings_of(findings, severity):
+    """The findings of `severity` in a rule_findings_record, over every pool in its order."""
+    return [f for fs in (findings or {}).values() for f in fs if f.get("severity") == severity]
+
+
+def finding_text(finding):
+    """What a finding says: its message, else the rule it names."""
+    return str(finding.get("message") or finding.get("rule") or json.dumps(finding, sort_keys=True))
+
+
 def draft_depth(run):
     """The draft depth a recorded run actually ran at, 0 when drafting was off.
 
@@ -1975,8 +2004,9 @@ def outcome_of(rec):
 
     outcome is one of
       ran            the simulator returned a usable Result (an SLO verdict is the caller's)
-      refused        the simulator (a fatal log line, exit 1) or this runner (an unsupported or
-                     unrenderable candidate, never run) declined the candidate
+      refused        the simulator (a fatal log line, exit 1, or an `error` skipped-rule finding on a
+                     clean exit) or this runner (an unsupported or unrenderable candidate, never
+                     run) declined the candidate
       overloaded     it ran but did not finish its requests, so it is no capacity point
       timeout        it hit the run timeout
       crash          it died without a refusal message (a panic, or an exit with no fatal line)
@@ -1986,6 +2016,11 @@ def outcome_of(rec):
     else None."""
     err = rec.get("error")
     rc = rec.get("returncode")
+    refusing = findings_of(rec.get("skipped_rule_findings"), REFUSING_SEVERITY)
+    if rc == 0 and refusing:
+        # The run priced a layout vLLM refuses: BLIS's own finding is the refusal (#240).
+        reason, issue = refusal_reason(finding_text(refusing[0]))
+        return "refused", {"source": "engine", "reason": reason, "issue": issue}
     if not err:
         return "ran", None
     if rc is None:
@@ -2110,10 +2145,16 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     doc = _result_doc(stdout) if rc == 0 and not invalid else None
     metrics = parse_metrics(stdout) if rc == 0 and not invalid else {}
     seen = data_of(doc) if doc is not None else None
+    findings = rule_findings_record(doc) if doc is not None else None
+    refusing = findings_of(findings, REFUSING_SEVERITY)
     if rc != 0:
         error = _failure_line(stderr) or f"rc={rc}"
     elif invalid:
         error = f"Result refused: {invalid}"
+    elif refusing:
+        # vLLM would not start this layout, so its figures are no capacity point (outcome_of: refused).
+        error = f"refused by a rule BLIS does not enforce: {finding_text(refusing[0])}"
+        metrics = {}
     elif doc is not None and figure_form_problems(doc):
         error = "Result figures cannot be ranked on: " + "; ".join(figure_form_problems(doc))
         metrics = {}
@@ -2166,6 +2207,9 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     if memory:
         # Each pool's predicted GPU memory at start-up; absent when the Result has no such block.
         rec["predicted_memory"] = memory
+    if findings:
+        # Each pool's fired skipped rules, verbatim; absent when none fired.
+        rec["skipped_rule_findings"] = findings
     if finite_grace(replay) and metrics:
         # Requests the grace cutoff ended mid-flight: not in any figure, and not an overload.
         rec["in_flight_at_cutoff"] = metrics.get("still_running") or 0

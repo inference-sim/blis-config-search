@@ -1556,6 +1556,67 @@ class PredictedMemory(unittest.TestCase):
         self.assertEqual(new["predicted_memory"], runs[1]["predicted_memory"])
 
 
+class SkippedRuleFindings(unittest.TestCase):
+    """A clean exit whose reports.kernel.<pool>.skipped_rule_findings has an `error` finding is a layout
+    vLLM refuses, so the run is refused with the finding's message; a `warning` is recorded and the run kept (#240)."""
+
+    EPLB = {"rule": "expert-divisibility-under-eplb", "severity": "error",
+            "message": "EPLB currently only supports even distribution of experts across ranks"}
+    WINDOW = {"rule": "max-model-len-within-context-window", "severity": "warning",
+              "message": "max_model_len 262144 exceeds the model's context window 131072"}
+
+    def run_one(self, findings):
+        kernel = {role: {"skipped_rule_findings": fs} for role, fs in findings.items()}
+        doc = json.loads(RESULT_DOC)
+        doc["reports"]["kernel"] = kernel
+        real = run_blis.subprocess.run
+
+        class Done:
+            returncode, stderr = 0, ""
+            stdout = json.dumps(doc)
+
+        def fake(cmd, **k):
+            return Done() if cmd[1:2] in (["run"], ["replay"]) else real(cmd, **k)
+        run_blis.subprocess.run = fake
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = run_blis.run_one(FIXTURE_BLIS, None, "/reg", d, "m", "h100", "0.32.0", None, None, 0,
+                                       None, {"tp": 8, "concurrency": 4}, replay=ServerSeries.REPLAY,
+                                       gpus_per_node=8)
+        finally:
+            run_blis.subprocess.run = real
+        return rec
+
+    def test_an_error_finding_refuses_the_run_with_its_message(self):
+        rec = self.run_one({"colocated": [self.EPLB]})
+        self.assertEqual({"colocated": [self.EPLB]}, rec["skipped_rule_findings"])
+        self.assertIn(self.EPLB["message"], rec["error"])
+        self.assertEqual({}, rec["metrics"], "a refused layout has no figures to rank")
+        outcome, refusal = run_blis.outcome_of(rec)
+        self.assertEqual("refused", outcome)
+        self.assertEqual({"source": "engine", "reason": self.EPLB["message"], "issue": None}, refusal)
+
+    def test_an_error_finding_in_one_pool_refuses_a_pd_run(self):
+        rec = self.run_one({"prefill": [self.WINDOW], "decode": [self.EPLB]})
+        self.assertEqual("refused", run_blis.outcome_of(rec)[0])
+
+    def test_a_warning_finding_is_recorded_and_the_run_kept(self):
+        rec = self.run_one({"colocated": [self.WINDOW]})
+        self.assertIsNone(rec["error"])
+        self.assertTrue(rec["metrics"])
+        self.assertEqual({"colocated": [self.WINDOW]}, rec["skipped_rule_findings"])
+        self.assertEqual(("ran", None), run_blis.outcome_of(rec))
+
+    def test_a_result_without_findings_leaves_the_field_out(self):
+        self.assertNotIn("skipped_rule_findings", self.run_one({"colocated": []}))
+        self.assertIsNone(run_blis.rule_findings_record({}))
+        self.assertIsNone(run_blis.rule_findings_record({"reports": {"kernel": {"colocated": {}}}}))
+
+    def test_a_finding_without_a_message_names_its_rule(self):
+        self.assertEqual("expert-divisibility-under-eplb",
+                         run_blis.finding_text({"rule": "expert-divisibility-under-eplb", "severity": "error"}))
+
+
 class GeneratedScenario(unittest.TestCase):
     def test_names_the_engine_by_kind_and_no_version(self):
         """A generated scenario names its engine as engine: {kind} (SIM-1); the build fixes the release

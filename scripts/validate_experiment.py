@@ -1707,11 +1707,12 @@ def _check_engine(engine, where, vocab, errs):
                     _check_below(value, f"{block}.{field}", f"{where}.{block}.{field}", vocab.status, errs)
     # A swept setting the field list marks inert measures the same number in every arm.
     for key, val in (engine or {}).items():
-        names = [f"{key}.{f}" for f in val] if isinstance(val, dict) else [key]
-        for name in names:
-            why = settings.inert_reason(vocab, name)
-            if why:
-                errs.append(f"{where}.{name}: {why}")
+        swept = ([(f"{key}.{f}", v) for f, vs in val.items() for v in (vs if _is_list(vs) else [vs])]
+                 if isinstance(val, dict) else [(key, None)])
+        found = {}
+        for name, value in swept:
+            found.update(_inert_below(name, value, vocab))
+        errs.extend(f"{where}.{name}: {why}" for name, why in found.items())
     spec = (engine or {}).get("speculative")
     # BOTH are required: BLIS refuses a drafting scenario whose acceptance does not resolve, and
     # acceptance is selected by the method AND the depth.
@@ -1720,6 +1721,22 @@ def _check_engine(engine, where, vocab, errs):
             if key not in spec:
                 errs.append(f"{where}.speculative: needs both method and num_spec_tokens "
                             f"(missing {key})")
+
+
+def _inert_below(name, value, vocab):
+    """{name: why} for each field a swept value sets that the field list marks inert, at every depth.
+    A scalar for a name the list gives only fields below (vLLM's shorthand `moe: mxfp8`) sets one of
+    them, so it measures nothing when none of them is modelled."""
+    if isinstance(value, dict):
+        return {n: w for k, v in value.items() for n, w in _inert_below(f"{name}.{k}", v, vocab).items()}
+    if name in vocab.status:
+        why = settings.inert_reason(vocab, name)
+        return {name: why} if why else {}
+    below = sorted(n for n in vocab.status if n.startswith(name + "."))
+    inert = [n for n in below if settings.inert_reason(vocab, n)]
+    if inert and not any(vocab.status[n].get("status") == "modelled" for n in below):
+        return {name: settings.inert_reason(vocab, inert[0])}
+    return {}
 
 
 def draft_model_errors(engine, where, model, blis, catalog=None):

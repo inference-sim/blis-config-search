@@ -200,7 +200,10 @@ The validator still refuses two combinations the engine accepts and real vLLM re
 `long_prefill_token_threshold` above `max_model_len`, and a CUDA-graph capture plan that no
 `max_num_batched_tokens` or `cudagraph_mode` in the sweep can use. Rules that depend on the
 model (its context window, expert count or attention kind) are not checked here, because they
-would read catalog files directly (design §5); the engine refuses those runs itself.
+would read catalog files directly (design §5). The engine does not refuse all of them: at the
+pin it prices `max_model_len` past the context window and an EPLB layout whose experts do not
+divide the EP width, so keep those out of the grid yourself
+([CONTRIBUTING.md](CONTRIBUTING.md#combinations-vllm-refuses)).
 
 ### `model` and `hardware` must name something real
 

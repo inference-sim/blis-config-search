@@ -371,12 +371,11 @@ def classify_config(config, vocab, node_size=None, pool_offload=False):
     # is a property of that workload; it is not a bound, and pp should be swept against the
     # topology rather than assumed to cost a fixed amount.
     #
-    # The boundary SEND is priced from the graph's pipeline_boundary_bytes_per_token, which only 5
-    # of the catalog's 42 models declare. A model without it is NOT refused: measured on
-    # qwen3-14b, tp2 x pp2 runs rc=0 and prices the stages while omitting the wire between them.
-    # That is a mispricing this layer cannot detect without reading every graph, and it is not an
-    # error, so it is left to the spec author (the model's graph.yaml declares it or not) and to
-    # the run's own pipeline_stages / pipeline_binding_stage assumption warnings.
+    # The boundary SEND is priced from the graph's pipeline_boundary_bytes_per_token when the
+    # graph declares it; a graph without it is priced at vLLM's standard 2 x hidden_size
+    # activations (inference-sim substrate/kernel/pipeline.go). So a model without the field is
+    # not refused here, and the run's pipeline_stages / pipeline_binding_stage assumption warnings
+    # say how the stages were priced.
     fp = footprint_gpus(parallel)
     # A multi-node single instance IS supported: the generated scenario names a fabric once the
     # pool spans nodes (see scenario_yaml), and BLIS prices the cross-node collectives from it.

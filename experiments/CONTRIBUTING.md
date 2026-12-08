@@ -63,7 +63,7 @@ facts decide most of the grid:
 | Model or workload fact | Knobs it unlocks, or rules out |
 |---|---|
 | MoE, with experts | `dp`, `enable_expert_parallel`, `all2all_backend`, `moe_backend`, `eplb`. A dense model takes none of them. |
-| expert count | with EPLB on, `experts + num_redundant_experts` must be divisible by the EP width (`tp x dp`), or the layout does not start |
+| expert count | with EPLB on, `experts + num_redundant_experts` must be divisible by the EP width (`tp x dp`), or the layout does not start in vLLM; BLIS prices it anyway |
 | MLA or sparse attention | KV is already small, so `cache_dtype` is a weak lever; GQA with a large KV makes `cache_dtype` and `gpu_memory_utilization` matter more |
 | recurrent (Mamba-family) layers | `mamba_cache_dtype`, `mamba_ssm_cache_dtype`, `mamba_cache_mode`; on any other model they size a state that does not exist |
 | context window | the ceiling for `max_model_len`, and so for `long_prefill_token_threshold` |
@@ -84,7 +84,7 @@ size only; re-measure on your own scenario:
 
 | Knob | Measured | Precondition |
 |---|---|---|
-| `cudagraph_mode` | `NONE` -44%, `FULL` +5% over the `PIECEWISE` default | none; usually worth one sweep |
+| `cudagraph_mode` | `NONE` -44%, `FULL` +5% over `PIECEWISE`, the default at that pin | none; usually worth one sweep |
 | `quantization` | `fp8` +17%, `modelopt_fp4` +30% over a bf16 checkpoint | omit it for the checkpoint's own format, the honest baseline |
 | `max_num_seqs`, `max_num_batched_tokens` | bind downward: `max_num_seqs` 256 -> 64 cost 29%; raising past the default measured flat | load high enough to fill the batch |
 | `max_num_active_seqs` | inert at low load, a large cut once a queue forms | concurrency high enough to queue |
@@ -101,22 +101,33 @@ size only; re-measure on your own scenario:
 The validator refuses a setting the field list marks inert, and the engine refuses a bad value at
 start-up. Neither knows whether your workload meets the precondition.
 
-### Combinations the engine refuses
+### Combinations vLLM refuses
 
-These are real vLLM start-up rules. The validator checks two of them (the long-prefill threshold
-against `max_model_len`, and the CUDA-graph capture plan); for the rest the engine refuses the run,
-which spends a run to learn nothing. Keep them out of the grid:
+These are real vLLM start-up rules; keep them all out of the grid. The validator checks two of them
+(the long-prefill threshold against `max_model_len`, and the CUDA-graph capture plan). Of the rest,
+the pinned simulator refuses some and prices others anyway.
+
+**Priced anyway.** BLIS runs these and publishes a plausible number for a layout vLLM cannot
+start. Nothing else catches them, so the author and the spec reviewer must keep them out:
 
 - `max_model_len` at most the model's context window.
 - EPLB redundancy that keeps expert divisibility (above).
-- MoE knobs only on an MoE model; mamba knobs only on a recurrent one.
+
+**Run as inert columns.** MoE knobs (`all2all_backend`, `moe_backend`) on a dense model, and mamba
+knobs on a non-recurrent one, run as no-ops: a column of identical numbers.
+
+**Refused by the simulator**, which spends a run to learn nothing:
+
 - `dcp` divides `tp`; `block_size` is at least `cp_kv_cache_interleave_size` and divisible by it.
-- `all2all_backend: moonep` only on an unquantized BF16 model without EPLB; `passthrough` only with
-  the FlashInfer MoE-EP megakernels.
 - `engram_config` only on a model with Engram layers; `dp_shared_memory` needs `cpu_offload`, and
   `use_thp` cannot go with `dp_shared_memory`. `dbo` is refused with Engram layers.
 - DeepSeek-V4.1 refuses every MTP-family draft method (it drafts with `dspark`).
-- Don't set `block_size` by hand: `run_blis.py` fills it per model and hardware.
+
+**Not yet checked against the pin**, so treat them as priced anyway: `all2all_backend: moonep` only
+on an unquantized BF16 model without EPLB; `passthrough` only with the FlashInfer MoE-EP
+megakernels.
+
+Don't set `block_size` by hand: `run_blis.py` fills it per model and hardware.
 
 ## 4. Sweep interactions, not coordinates
 
@@ -213,6 +224,6 @@ Rules:
 - each sweep's narrative is one sentence under 200 characters, the prediction only
 - a # header under 12 lines: the question, the facts that picked the axes, where the starting
   configs came from, and what was left out
-- check it: python3 -I scripts/validate_experiment.py experiments/<name>.yaml --blis ./blis, then
+- check it: python3 -I scripts/validate_experiment.py experiments/<name>.yaml --blis ./blis --fields fields.json, then
   --dry-run with run_experiment.py, and keep it within the run budget
 ````

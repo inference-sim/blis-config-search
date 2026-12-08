@@ -1623,6 +1623,30 @@ class EngineNameChecking(unittest.TestCase):
     def test_valid_nested_block_passes(self):
         self.assertEqual([], self.errs({"engram_config": {"cpu_offload": [True, False]}}))
 
+    def test_a_block_field_with_fields_of_its_own_is_named_to_its_depth(self):
+        """The field list names quantization_config.moe.weight, three levels deep. vLLM's shorthand
+        {moe: mxfp8} is the weight key alone, so moe is a field of the block and weight one of moe."""
+        doc = spec()
+        for qc in ({"moe": "mxfp8"}, {"moe": {"weight": "mxfp8"}}):
+            doc["scenario"]["engine"] = {"quantization": "online", "quantization_config": qc}
+            self.assertEqual([], V.validate(doc, BLIS, ROUTING), qc)
+        errs = self.errs({"quantization_config": {"moe": ["mxfp8", {"weight": "mxfp8"}]}})
+        self.assertFalse([e for e in errs if "not a field" in e], errs)
+        errs = self.errs({"quantization_config": {"moe": [{"wieght": "mxfp8"}]}})
+        self.assertTrue(any("quantization_config.moe.wieght" in e for e in errs), errs)
+        doc["scenario"]["engine"] = {"quantization_config": {"moe": {"wieght": "mxfp8"}}}
+        errs = V.validate(doc, BLIS, ROUTING)
+        self.assertTrue(any("scenario.engine.quantization_config.moe.wieght" in e and "'weight'" in e
+                            for e in errs), errs)
+
+    def test_a_swept_field_below_a_block_is_refused_when_the_fields_it_sets_are_inert(self):
+        """The field list marks quantization_config.moe.weight and .activation inert_unproven, so a
+        sweep of moe measures nothing, in the shorthand or the mapping form."""
+        for moe in (["mxfp8"], [{"weight": "mxfp8"}], ["mxfp8", {"weight": "mxfp8"}]):
+            errs = self.errs({"quantization_config": {"moe": moe}})
+            self.assertTrue(any("quantization_config.moe" in e and "inert_unproven" in e for e in errs),
+                            (moe, errs))
+
     def test_an_inert_setting_is_refused_by_its_field_list_status(self):
         """The field list says which settings change no decision (VLM-3 statuses). Sweeping one
         reports the same number in every arm, so the validator refuses it with that status."""

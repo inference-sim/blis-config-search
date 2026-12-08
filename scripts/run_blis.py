@@ -1671,20 +1671,21 @@ def scenario_yaml(model, hardware, parallel, engine, name, num_instances=1,
     A `pd` block on `parallel` (written by resolve_pd) renders a DISAGGREGATED deployment: two
     role pools plus the `pd_transfer` connector, instead of one colocated pool.
     """
-    def block(d, indent):
-        """Render a flat mapping, plus the one NESTED value the engine takes (`speculative`).
+    def block(d, indent, top=True):
+        """Render a mapping, each nested one (`speculative`, `quantization_config.moe`) as such.
 
         json.dumps on a dict would emit JSON-flow style, which the strict loader rejects for this
-        field, so a dict value is rendered as an indented sub-block instead.
+        field, so a dict value is rendered as an indented sub-block instead, at any depth.
         """
         pad = " " * indent
         out = []
         for k, v in d.items():
-            if k in ("pd", "offload"):
+            if top and k in ("pd", "offload"):
                 continue                  # not schema fields of the pool: they SELECT the layout / the offload block below
             if isinstance(v, dict):
                 out.append(f"{pad}{k}:")
-                out.extend(f"{pad}  {kk}: {json.dumps(vv)}" for kk, vv in v.items())
+                if v:
+                    out.append(block(v, indent + 2, top=False))
             else:
                 out.append(f"{pad}{k}: {json.dumps(v)}")
         return "\n".join(out)

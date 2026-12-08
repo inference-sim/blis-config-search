@@ -324,6 +324,19 @@ def _check_nested_block(block, where, fields, errs):
             errs.append(f"{where}.{field}: empty list")
 
 
+def _check_below(value, name, where, status, errs):
+    """A mapping given for a block's field (`quantization_config.moe`): each key must be one the
+    field list names below `name` (`quantization_config.moe.weight`), at every depth."""
+    below = sorted({n[len(name) + 1:].partition(".")[0] for n in status if n.startswith(name + ".")})
+    if not isinstance(value, dict) or not below:
+        return
+    for key, val in value.items():
+        if key not in below:
+            errs.append(f"{where}.{key}: not a field of this block{_suggest(key, below) or f_valid(below)}")
+        else:
+            _check_below(val, f"{name}.{key}", f"{where}.{key}", status, errs)
+
+
 def f_valid(fields):
     """" (valid: a, b, c)" -- kept a helper so the message reads the same everywhere."""
     return " (valid: " + ", ".join(fields) + ")"
@@ -1534,6 +1547,9 @@ def validate(spec, blis, routing_dir=ROUTING_DIR, catalog=None, fields=None, rou
                     if field not in inner:
                         errs.append(f"scenario.engine.{block}.{field}: not a field of this "
                                     f"block{_suggest(field, inner) or f_valid(sorted(inner))}")
+                    else:
+                        _check_below(val[field], f"{block}.{field}", f"scenario.engine.{block}.{field}",
+                                     vocab.status, errs)
         seed = sc.get("seed")
         if seed is not None and (not isinstance(seed, int) or isinstance(seed, bool) or seed < 0):
             errs.append("scenario.seed: must be a non-negative integer")
@@ -1686,13 +1702,17 @@ def _check_engine(engine, where, vocab, errs):
     for block, fields in vocab.blocks.items():
         if block in (engine or {}):
             _check_nested_block(engine[block], f"{where}.{block}", sorted(fields), errs)
+            for field, values in (engine[block] if isinstance(engine[block], dict) else {}).items():
+                for value in (values if field in fields and _is_list(values) else []):
+                    _check_below(value, f"{block}.{field}", f"{where}.{block}.{field}", vocab.status, errs)
     # A swept setting the field list marks inert measures the same number in every arm.
     for key, val in (engine or {}).items():
-        names = [f"{key}.{f}" for f in val] if isinstance(val, dict) else [key]
-        for name in names:
-            why = settings.inert_reason(vocab, name)
-            if why:
-                errs.append(f"{where}.{name}: {why}")
+        swept = ([(f"{key}.{f}", v) for f, vs in val.items() for v in (vs if _is_list(vs) else [vs])]
+                 if isinstance(val, dict) else [(key, None)])
+        found = {}
+        for name, value in swept:
+            found.update(_inert_below(name, value, vocab))
+        errs.extend(f"{where}.{name}: {why}" for name, why in found.items())
     spec = (engine or {}).get("speculative")
     # BOTH are required: BLIS refuses a drafting scenario whose acceptance does not resolve, and
     # acceptance is selected by the method AND the depth.
@@ -1701,6 +1721,22 @@ def _check_engine(engine, where, vocab, errs):
             if key not in spec:
                 errs.append(f"{where}.speculative: needs both method and num_spec_tokens "
                             f"(missing {key})")
+
+
+def _inert_below(name, value, vocab):
+    """{name: why} for each field a swept value sets that the field list marks inert, at every depth.
+    A scalar for a name the list gives only fields below (vLLM's shorthand `moe: mxfp8`) sets one of
+    them, so it measures nothing when none of them is modelled."""
+    if isinstance(value, dict):
+        return {n: w for k, v in value.items() for n, w in _inert_below(f"{name}.{k}", v, vocab).items()}
+    if name in vocab.status:
+        why = settings.inert_reason(vocab, name)
+        return {name: why} if why else {}
+    below = sorted(n for n in vocab.status if n.startswith(name + "."))
+    inert = [n for n in below if settings.inert_reason(vocab, n)]
+    if inert and not any(vocab.status[n].get("status") == "modelled" for n in below):
+        return {name: settings.inert_reason(vocab, inert[0])}
+    return {}
 
 
 def draft_model_errors(engine, where, model, blis, catalog=None):

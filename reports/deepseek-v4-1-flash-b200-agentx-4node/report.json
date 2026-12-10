@@ -10,11 +10,11 @@
     },
     {
       "h": "What was found",
-      "html": "<strong>4x TP8 + EP (3 draft tokens)</strong>, from the <em>drafting</em> sweep, reached 145.21 tok/s/accelerator (4646.8 tok/s across the fleet) at concurrency 128 while holding the scenario's SLOs. 63 runs were refused and are not counted as misses: 15 configurations (45 runs): scenario: kernelmodel: the kernel reports 210.4 GiB of per-rank fixed occupancy on a 178.4 GiB device (deepseek-v4.1-flash, tp=4, expert-parallel width 4), of which the weights are 70.1 GiB. The weights fit, so a term other than the weights is larger than the part, and a sharding term in the kernel's memory path may be wrong. No budget is guessed: one divided out of an impossible occupancy would look plausible and set the wrong resident batch; 3 configurations (9 runs): scenario: kernelmodel: the kernel reports 213.1 GiB of per-rank fixed occupancy on a 178.4 GiB device (deepseek-v4.1-flash, tp=4, expert-parallel width 4), of which the weights are 72.1 GiB. The weights fit, so a term other than the weights is larger than the part, and a sharding term in the kernel's memory path may be wrong. No budget is guessed: one divided out of an impossible occupancy would look plausible and set the wrong resident batch; 1 configuration (3 runs): scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 178.4 GiB device at utilization 0.92 gives a 164.1 GiB budget against 178.0 GiB of fixed occupancy per rank); 2 more reasons. Ranking: max output tok/s per accelerator subject to the scenario's SLOs."
+      "html": "<strong>4x TP8 + EP (3 draft tokens)</strong>, from the <em>drafting</em> sweep, reached 144.64 tok/s/accelerator (4628.4 tok/s across the fleet) at concurrency 128 while holding the scenario's SLOs. 66 runs were refused and are not counted as misses: 15 configurations (45 runs): scenario: kernelmodel: the kernel reports 210.4 GiB of per-rank fixed occupancy on a 178.4 GiB device (deepseek-v4.1-flash, tp=4, expert-parallel width 4), of which the weights are 70.1 GiB. The weights fit, so a term other than the weights is larger than the part, and a sharding term in the kernel's memory path may be wrong. No budget is guessed: one divided out of an impossible occupancy would look plausible and set the wrong resident batch; 3 configurations (9 runs): scenario: kernelmodel: the kernel reports 212.5 GiB of per-rank fixed occupancy on a 178.4 GiB device (deepseek-v4.1-flash, tp=4, expert-parallel width 4), of which the weights are 72.1 GiB. The weights fit, so a term other than the weights is larger than the part, and a sharding term in the kernel's memory path may be wrong. No budget is guessed: one divided out of an impossible occupancy would look plausible and set the wrong resident batch; 1 configuration (3 runs): scenario: kernelmodel: No available memory for the cache blocks. The extensible KV cache already takes all device memory left after the model, its activations, CUDA graphs and warmup; decrease `max_model_len` or `max_num_seqs`, or the model needs a device with more memory. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 178.4 GiB device at utilization 1.00 against 145.9 GiB of fixed occupancy per rank); 3 more reasons. Ranking: max output tok/s per accelerator subject to the scenario's SLOs."
     },
     {
       "h": "What to run",
-      "html": "4x TP8 + EP (3 draft tokens) at concurrency 128. 78 of 177 runs held the SLOs.",
+      "html": "4x TP8 + EP (3 draft tokens) at concurrency 128. 71 of 177 runs held the SLOs.",
       "run": true
     }
   ],
@@ -36,7 +36,7 @@
       "num": 2,
       "prose": [
         "Mid-width tp4 instances should win at the SLO, and EP should matter little at dp 1 but cost throughput once dp spreads experts wider.",
-        "Measured: best was <strong>4x TP8 + EP</strong> at 134.65 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>4x TP8 + EP</strong> at 134.25 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: topology-ep"
     },
@@ -45,7 +45,7 @@
       "num": 3,
       "prose": [
         "The per-step token cap should bind harder on four wide instances than on eight narrow ones, since long agentic prompts concentrate per instance.",
-        "Measured: best was <strong>8x TP4 + EP (batch tokens 4,096)</strong> at 135.68 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>4x TP8 + EP (batch tokens 4,096)</strong> at 135.58 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: batch-tokens"
     },
@@ -54,7 +54,7 @@
       "num": 4,
       "prose": [
         "Capping prefill chunks should cost throughput at both widths, more where fewer decodes share each instance's token budget.",
-        "Measured: best was <strong>4x TP8 + EP</strong> at 134.92 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>4x TP8 + EP</strong> at 135.26 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: prefill-chunking"
     },
@@ -63,7 +63,7 @@
       "num": 5,
       "prose": [
         "nvfp4 KV and a higher memory fraction both buy cache, so on a prefix-heavy replay they should substitute rather than add.",
-        "Measured: best was <strong>4x TP8 + EP (KV dtype nvfp4_ds_mla)</strong> at 135.72 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>4x TP8 + EP (KV dtype nvfp4_ds_mla)</strong> at 135.31 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: kv-capacity"
     },
@@ -81,7 +81,7 @@
       "num": 7,
       "prose": [
         "dspark should raise throughput more on narrow instances, while K=5 may push wide shapes past the 20ms ITL floor.",
-        "Measured: best was <strong>4x TP8 + EP (3 draft tokens)</strong> at 145.21 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>4x TP8 + EP (3 draft tokens)</strong> at 144.64 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: drafting"
     },
@@ -90,7 +90,7 @@
       "num": 8,
       "prose": [
         "Prefix-affinity with caching on should lead and random with caching off trail, and the gap should widen from four instances to eight.",
-        "Measured: best was <strong>4x TP8 + EP (prefix-affinity routing)</strong> at 133.83 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>4x TP8 + EP (prefix-affinity routing)</strong> at 133.82 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: routing-prefix-cache"
     },
@@ -99,7 +99,7 @@
       "num": 9,
       "prose": [
         "Full capture should edge out the PIECEWISE default by a few percent.",
-        "Measured: best was <strong>8x TP4 + EP</strong> at 134.76 tok/s/accelerator (concurrency 128)."
+        "Measured: best was <strong>8x TP4 + EP</strong> at 134.24 tok/s/accelerator (concurrency 128)."
       ],
       "title": "Sweep: cudagraph"
     },

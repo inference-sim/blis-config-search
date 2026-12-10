@@ -109,12 +109,12 @@
   "finalists": [
     {
       "at_c_use": {
-        "interactivity": 23.444,
-        "itl_p99_ms": 116.044,
-        "tok_per_s_per_user": 8.6,
-        "tokens_per_sec": 2013.0,
-        "tokens_per_sec_per_gpu": 31.45,
-        "total_tokens_per_sec_per_gpu": 3331.451
+        "interactivity": 25.068,
+        "itl_p99_ms": 83.089,
+        "tok_per_s_per_user": 12.0,
+        "tokens_per_sec": 2159.0,
+        "tokens_per_sec_per_gpu": 33.73,
+        "total_tokens_per_sec_per_gpu": 3493.338
       },
       "c_star": 128,
       "c_use": 128,
@@ -130,40 +130,136 @@
       "curve": [
         {
           "concurrency": 64,
-          "itl_p99_ms": 56.051,
+          "itl_p99_ms": 47.513,
           "preemption_count": 0,
-          "tok_per_s_per_user": 17.8,
-          "tokens_per_sec": 1427.2,
-          "ttft_p99_ms": 2502.3
+          "tok_per_s_per_user": 21.0,
+          "tokens_per_sec": 1440.6,
+          "ttft_p99_ms": 2350.1
         },
         {
           "concurrency": 128,
-          "itl_p99_ms": 116.044,
+          "itl_p99_ms": 83.089,
           "preemption_count": 0,
-          "tok_per_s_per_user": 8.6,
-          "tokens_per_sec": 2013.0,
-          "ttft_p99_ms": 5042.3
+          "tok_per_s_per_user": 12.0,
+          "tokens_per_sec": 2159.0,
+          "ttft_p99_ms": 4118.4
         },
         {
           "concurrency": 256,
-          "itl_p99_ms": 714.784,
+          "itl_p99_ms": 689.62,
           "preemption_count": 0,
-          "tok_per_s_per_user": 1.4,
-          "tokens_per_sec": 757.0,
-          "ttft_p99_ms": 128963.4
+          "tok_per_s_per_user": 1.5,
+          "tokens_per_sec": 808.1,
+          "ttft_p99_ms": 138289.9
         },
         {
           "concurrency": 512,
-          "itl_p99_ms": 722.089,
+          "itl_p99_ms": 693.483,
           "preemption_count": 0,
           "tok_per_s_per_user": 1.4,
-          "tokens_per_sec": 535.7,
-          "ttft_p99_ms": 623032.4
+          "tokens_per_sec": 565.4,
+          "ttft_p99_ms": 348526.4
         }
       ],
       "gpus": 64,
       "label": "2x TP8xPP4 + EP",
       "sweep": "pipeline",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 44.503,
+        "itl_p99_ms": 29.019,
+        "tok_per_s_per_user": 34.5,
+        "tokens_per_sec": 838.6,
+        "tokens_per_sec_per_gpu": 13.1,
+        "total_tokens_per_sec_per_gpu": 1267.987
+      },
+      "c_star": 64,
+      "c_use": 64,
+      "config": {
+        "concurrency": 64,
+        "decode_enable_expert_parallel": true,
+        "decode_instances": 1,
+        "decode_tp": 16,
+        "gpu_memory_utilization": 0.95,
+        "max_model_len": 262144,
+        "num_instances": 7,
+        "prefill_enable_expert_parallel": true,
+        "prefill_instances": 6,
+        "prefill_tp": 8,
+        "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-h100-agentx-8node/routing/pd-prefix-based-d2878efc34.yaml",
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 26.51,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 37.7,
+          "tokens_per_sec": 837.4,
+          "ttft_p99_ms": 94482.0
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 28.907,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 34.6,
+          "tokens_per_sec": 852.3,
+          "ttft_p99_ms": 222996.8
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 30.466,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 32.8,
+          "tokens_per_sec": 880.2,
+          "ttft_p99_ms": 382925.9
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 30.044,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 33.3,
+          "tokens_per_sec": 986.1,
+          "ttft_p99_ms": 806810.9
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 29.019,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 34.5,
+          "tokens_per_sec": 838.6,
+          "ttft_p99_ms": 93285.9
+        },
+        {
+          "concurrency": 128,
+          "itl_p99_ms": 31.45,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 31.8,
+          "tokens_per_sec": 860.1,
+          "ttft_p99_ms": 212745.2
+        },
+        {
+          "concurrency": 256,
+          "itl_p99_ms": 30.494,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 32.8,
+          "tokens_per_sec": 883.9,
+          "ttft_p99_ms": 396906.0
+        },
+        {
+          "concurrency": 512,
+          "itl_p99_ms": 37.974,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 26.3,
+          "tokens_per_sec": 995.7,
+          "ttft_p99_ms": 807005.6
+        }
+      ],
+      "gpus": 64,
+      "label": "6P TP8 + EP / 1D TP16 + EP",
+      "sweep": "pd-wide-decode",
       "variant": ""
     }
   ],
@@ -171,8 +267,33 @@
     "interval": null,
     "overall": {
       "decode": {
-        "members": [],
-        "points": 0,
+        "members": [
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 1,
+              "decode_tp": 16,
+              "gpu_memory_utilization": 0.95,
+              "max_model_len": 262144,
+              "num_instances": 7,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 6,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-h100-agentx-8node/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 44.503,
+            "label": "6P TP8 + EP / 1D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-wide-decode",
+            "throughput_per_gpu": 52.409,
+            "variant": ""
+          }
+        ],
+        "points": 1,
         "unrated": 9
       },
       "total": {
@@ -189,11 +310,11 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 23.444,
+            "interactivity": 25.068,
             "label": "2x TP8xPP4 + EP",
             "status": "front",
             "sweep": "pipeline",
-            "throughput_per_gpu": 3331.451,
+            "throughput_per_gpu": 3493.338,
             "variant": ""
           },
           {
@@ -208,15 +329,39 @@
               "tp": 8
             },
             "disaggregated": false,
-            "interactivity": 43.448,
+            "interactivity": 44.206,
             "label": "4x TP8xPP2 + EP",
             "status": "front",
             "sweep": "pipeline",
-            "throughput_per_gpu": 2429.955,
+            "throughput_per_gpu": 2468.896,
+            "variant": ""
+          },
+          {
+            "concurrency": 64,
+            "config": {
+              "concurrency": 64,
+              "decode_enable_expert_parallel": true,
+              "decode_instances": 1,
+              "decode_tp": 16,
+              "gpu_memory_utilization": 0.95,
+              "max_model_len": 262144,
+              "num_instances": 7,
+              "prefill_enable_expert_parallel": true,
+              "prefill_instances": 6,
+              "prefill_tp": 8,
+              "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-h100-agentx-8node/routing/pd-prefix-based-d2878efc34.yaml",
+              "tp": 8
+            },
+            "disaggregated": true,
+            "interactivity": 44.503,
+            "label": "6P TP8 + EP / 1D TP16 + EP",
+            "status": "front",
+            "sweep": "pd-wide-decode",
+            "throughput_per_gpu": 1267.987,
             "variant": ""
           }
         ],
-        "points": 9,
+        "points": 10,
         "unrated": 0
       }
     },
@@ -268,11 +413,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 23.444,
+              "interactivity": 25.068,
               "label": "2x TP8xPP4 + EP",
               "status": "front",
               "sweep": "pipeline",
-              "throughput_per_gpu": 3331.451,
+              "throughput_per_gpu": 3493.338,
               "variant": ""
             },
             {
@@ -287,11 +432,11 @@
                 "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 43.448,
+              "interactivity": 44.206,
               "label": "4x TP8xPP2 + EP",
               "status": "front",
               "sweep": "pipeline",
-              "throughput_per_gpu": 2429.955,
+              "throughput_per_gpu": 2468.896,
               "variant": ""
             }
           ],
@@ -392,14 +537,64 @@
       },
       {
         "decode": {
-          "members": [],
-          "points": 0,
+          "members": [
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 1,
+                "decode_tp": 16,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 6,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-h100-agentx-8node/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 44.503,
+              "label": "6P TP8 + EP / 1D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 52.409,
+              "variant": ""
+            }
+          ],
+          "points": 1,
           "unrated": 0
         },
         "name": "pd-wide-decode",
         "total": {
-          "members": [],
-          "points": 0,
+          "members": [
+            {
+              "concurrency": 64,
+              "config": {
+                "concurrency": 64,
+                "decode_enable_expert_parallel": true,
+                "decode_instances": 1,
+                "decode_tp": 16,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 7,
+                "prefill_enable_expert_parallel": true,
+                "prefill_instances": 6,
+                "prefill_tp": 8,
+                "router_config": "../../_temp/regen/muse-spark-open-816b-a42b-h100-agentx-8node/routing/pd-prefix-based-d2878efc34.yaml",
+                "tp": 8
+              },
+              "disaggregated": true,
+              "interactivity": 44.503,
+              "label": "6P TP8 + EP / 1D TP16 + EP",
+              "status": "front",
+              "sweep": "pd-wide-decode",
+              "throughput_per_gpu": 1267.987,
+              "variant": ""
+            }
+          ],
+          "points": 1,
           "unrated": 0
         }
       },
@@ -451,9 +646,9 @@
     }
   },
   "outcomes": {
-    "overloaded": 3,
-    "refused": 228,
-    "served": 9
+    "overloaded": 134,
+    "refused": 96,
+    "served": 10
   },
   "ranking": {
     "description": "max output tok/s per accelerator subject to the scenario's SLOs",
@@ -462,27 +657,27 @@
   },
   "refusals": [
     {
-      "configs": 47,
+      "configs": 15,
       "examples": [
         "8x TP8 + EP",
-        "8x TP8 + EP (all-to-all deepep_low_latency)",
-        "8x TP8 + EP (all-to-all deepep_v2)"
+        "8x TP8",
+        "8x TP8 + EP (all-to-all deepep_low_latency)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-      "runs": 188,
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "runs": 60,
       "source": "engine"
     },
     {
-      "configs": 6,
+      "configs": 4,
       "examples": [
-        "8x TP8 + EP (batch tokens 16,384)",
-        "8x TP8 + EP (max seqs 256 \u00b7 batch tokens 16,384)",
-        "2P/6D TP8 + EP (prefill batch tokens 16,384)"
+        "2P/6D TP8 + EP (prefill batch tokens 16,384)",
+        "2P/6D TP8 + EP (decode prefill chunk 2,048 \u00b7 prefill batch tokens 16,384)",
+        "4P/4D TP8 + EP (prefill batch tokens 16,384)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 84.4 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-      "runs": 24,
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.8 GiB KV cache is needed, which is larger than the available KV cache memory (2.1 GiB). Based on the available memory, the estimated maximum model length is 170880. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "runs": 16,
       "source": "engine"
     },
     {
@@ -492,27 +687,28 @@
         "8x TP8 + EP (max seqs 256)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.5 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.23 GiB KV cache is needed, which is larger than the available KV cache memory (1.69 GiB). Based on the available memory, the estimated maximum model length is 191232. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "runs": 8,
+      "source": "engine"
+    },
+    {
+      "configs": 2,
+      "examples": [
+        "8x TP8 + EP (batch tokens 16,384)",
+        "8x TP8 + EP (max seqs 256 \u00b7 batch tokens 16,384)"
+      ],
+      "issue": null,
+      "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 73.1 GiB of fixed occupancy per rank)",
       "runs": 8,
       "source": "engine"
     },
     {
       "configs": 1,
       "examples": [
-        "8x TP8"
+        "8x TP8 + EP (KV dtype fp8)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 1): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-      "runs": 4,
-      "source": "engine"
-    },
-    {
-      "configs": 1,
-      "examples": [
-        "8x TP8 + EP"
-      ],
-      "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.0 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (1.21 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 101952. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
       "runs": 4,
       "source": "engine"
     }
@@ -531,7 +727,7 @@
             "8x TP8 + EP"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 4,
           "source": "engine"
         }
@@ -549,7 +745,7 @@
             "8x TP8"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 1): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 4,
           "source": "engine"
         }
@@ -577,7 +773,7 @@
             "8x TP8 + EP (all-to-all deepep_v2)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 16,
           "source": "engine"
         }
@@ -590,14 +786,23 @@
       },
       "refusals": [
         {
-          "configs": 2,
+          "configs": 1,
           "examples": [
-            "8x TP8 + EP",
             "8x TP8 + EP (KV dtype fp8)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 8,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (1.21 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 101952. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 4,
+          "source": "engine"
+        },
+        {
+          "configs": 1,
+          "examples": [
+            "8x TP8 + EP"
+          ],
+          "issue": null,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 4,
           "source": "engine"
         }
       ]
@@ -615,7 +820,7 @@
             "8x TP8 + EP (max seqs 256)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.5 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.23 GiB KV cache is needed, which is larger than the available KV cache memory (1.69 GiB). Based on the available memory, the estimated maximum model length is 191232. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 8,
           "source": "engine"
         },
@@ -626,7 +831,7 @@
             "8x TP8 + EP (max seqs 256 \u00b7 batch tokens 16,384)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 84.4 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 73.1 GiB of fixed occupancy per rank)",
           "runs": 8,
           "source": "engine"
         }
@@ -646,7 +851,7 @@
             "8x TP8 + EP (prefix-affinity routing)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 24,
           "source": "engine"
         }
@@ -664,7 +869,7 @@
             "8x TP8 + EP"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 4,
           "source": "engine"
         }
@@ -673,81 +878,32 @@
     {
       "name": "pd-ratio",
       "outcomes": {
-        "refused": 64
+        "overloaded": 64
       },
-      "refusals": [
-        {
-          "configs": 16,
-          "examples": [
-            "1P/7D TP8 + EP",
-            "2P/6D TP8 + EP",
-            "3P/5D TP8 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 64,
-          "source": "engine"
-        }
-      ]
+      "refusals": []
     },
     {
       "name": "pd-always",
       "outcomes": {
-        "refused": 16
+        "overloaded": 16
       },
-      "refusals": [
-        {
-          "configs": 4,
-          "examples": [
-            "1P/7D TP8 + EP",
-            "2P/6D TP8 + EP",
-            "3P/5D TP8 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 16,
-          "source": "engine"
-        }
-      ]
+      "refusals": []
     },
     {
       "name": "pd-wide-decode",
       "outcomes": {
-        "refused": 24
+        "overloaded": 23,
+        "served": 1
       },
-      "refusals": [
-        {
-          "configs": 6,
-          "examples": [
-            "2P TP8 + EP / 3D TP16 + EP",
-            "4P TP8 + EP / 2D TP16 + EP",
-            "6P TP8 + EP / 1D TP16 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 24,
-          "source": "engine"
-        }
-      ]
+      "refusals": []
     },
     {
       "name": "pd-pool-engine",
       "outcomes": {
-        "refused": 32
+        "overloaded": 16,
+        "refused": 16
       },
       "refusals": [
-        {
-          "configs": 4,
-          "examples": [
-            "2P/6D TP8 + EP",
-            "2P/6D TP8 + EP (decode prefill chunk 2,048)",
-            "4P/4D TP8 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 16,
-          "source": "engine"
-        },
         {
           "configs": 4,
           "examples": [
@@ -756,7 +912,7 @@
             "4P/4D TP8 + EP (prefill batch tokens 16,384)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 84.4 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.8 GiB KV cache is needed, which is larger than the available KV cache memory (2.1 GiB). Based on the available memory, the estimated maximum model length is 170880. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 16,
           "source": "engine"
         }
@@ -765,45 +921,24 @@
     {
       "name": "pd-decode-cudagraph",
       "outcomes": {
-        "refused": 8
+        "overloaded": 8
       },
-      "refusals": [
-        {
-          "configs": 2,
-          "examples": [
-            "3P/5D TP8 + EP",
-            "3P/5D TP8 + EP (decode graph capture full decode only)"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 8,
-          "source": "engine"
-        }
-      ]
+      "refusals": []
     },
     {
       "name": "cudagraph",
       "outcomes": {
-        "refused": 8
+        "overloaded": 4,
+        "refused": 4
       },
       "refusals": [
-        {
-          "configs": 1,
-          "examples": [
-            "8x TP8 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.0 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 4,
-          "source": "engine"
-        },
         {
           "configs": 1,
           "examples": [
             "8x TP8 + EP (graph capture full)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 4,
           "source": "engine"
         }
@@ -813,7 +948,7 @@
   "winner": {
     "chosen": "2x TP8xPP4 + EP",
     "label": "2x TP8xPP4 + EP",
-    "reason": "2x TP8xPP4 + EP in sweep 'pipeline' gives the most tok/s/accelerator (31.45 tok/s/accelerator, 2013 tok/s fleet) while holding the scenario's SLOs, at concurrency 128.",
+    "reason": "2x TP8xPP4 + EP in sweep 'pipeline' gives the most tok/s/accelerator (33.73 tok/s/accelerator, 2159 tok/s fleet) while holding the scenario's SLOs, at concurrency 128.",
     "sweep": "pipeline",
     "variant": ""
   }

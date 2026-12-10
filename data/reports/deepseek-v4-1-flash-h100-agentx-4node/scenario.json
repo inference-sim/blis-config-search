@@ -51,13 +51,13 @@
   "model": "deepseek-v4.1-flash",
   "objective": "max output tok/s per accelerator subject to the scenario's SLOs",
   "pinned_stack": {
-    "blis": "v0.22.0",
+    "blis": "v0.24.0",
     "data": "embedded",
-    "engine_version": "0.34.0+0fda86a35419",
+    "engine_version": "0.35.0+3b3ffc977c2a",
     "kernel": "unpinned",
     "resolved": {
       "blis": {
-        "sha256": "3da56d00e7caa3368fc1642a38fe4af441ed2a1da5c575b2d67c9d4c2acaa768",
+        "sha256": "c7b09faf9ff361117e53aea73838bc4ab5dcb24112f2f58e71f6fdecd68b04e0",
         "version": "unknown"
       }
     },

@@ -94,88 +94,88 @@
   "finalists": [
     {
       "at_c_use": {
-        "interactivity": 24.13,
-        "itl_p99_ms": 205.317,
+        "interactivity": 25.896,
+        "itl_p99_ms": 205.082,
         "tok_per_s_per_user": 4.9,
-        "tokens_per_sec": 48.7,
-        "tokens_per_sec_per_gpu": 6.09,
-        "total_tokens_per_sec_per_gpu": 774.166
+        "tokens_per_sec": 88.6,
+        "tokens_per_sec_per_gpu": 11.08,
+        "total_tokens_per_sec_per_gpu": 1171.127
       },
-      "c_star": 4,
-      "c_use": 4,
+      "c_star": 8,
+      "c_use": 8,
       "config": {
-        "concurrency": 4,
-        "enable_expert_parallel": false,
+        "concurrency": 8,
+        "enable_expert_parallel": true,
         "gpu_memory_utilization": 0.95,
         "max_model_len": 262144,
         "num_instances": 1,
-        "pp": 4,
-        "tp": 2
+        "pp": 2,
+        "tp": 4
       },
       "curve": [
         {
           "concurrency": 4,
-          "itl_p99_ms": 205.317,
-          "preemption_count": 187,
-          "tok_per_s_per_user": 4.9,
-          "tokens_per_sec": 48.7,
-          "ttft_p99_ms": 114512.3
+          "itl_p99_ms": 120.72,
+          "preemption_count": 4,
+          "tok_per_s_per_user": 8.3,
+          "tokens_per_sec": 79.3,
+          "ttft_p99_ms": 44160.5
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 179.055,
-          "preemption_count": 5,
-          "tok_per_s_per_user": 5.6,
-          "tokens_per_sec": 46.6,
-          "ttft_p99_ms": 419470.2
+          "itl_p99_ms": 205.082,
+          "preemption_count": 15,
+          "tok_per_s_per_user": 4.9,
+          "tokens_per_sec": 88.6,
+          "ttft_p99_ms": 214765.7
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 393.525,
+          "itl_p99_ms": 346.382,
           "preemption_count": 3,
-          "tok_per_s_per_user": 2.5,
-          "tokens_per_sec": 45.8,
-          "ttft_p99_ms": 373881.7
+          "tok_per_s_per_user": 2.9,
+          "tokens_per_sec": 71.3,
+          "ttft_p99_ms": 231598.8
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 579.901,
-          "preemption_count": 0,
-          "tok_per_s_per_user": 1.7,
-          "tokens_per_sec": 49.6,
-          "ttft_p99_ms": 741230.4
+          "itl_p99_ms": 299.07,
+          "preemption_count": 5,
+          "tok_per_s_per_user": 3.3,
+          "tokens_per_sec": 83.7,
+          "ttft_p99_ms": 589366.3
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 410.63,
-          "preemption_count": 2,
-          "tok_per_s_per_user": 2.4,
-          "tokens_per_sec": 64.0,
-          "ttft_p99_ms": 1657590.7
+          "itl_p99_ms": 464.524,
+          "preemption_count": 3,
+          "tok_per_s_per_user": 2.2,
+          "tokens_per_sec": 95.3,
+          "ttft_p99_ms": 1163833.3
         }
       ],
       "gpus": 8,
-      "label": "1x TP2xPP4",
+      "label": "1x TP4xPP2 + EP",
       "sweep": "pipeline-topology",
       "variant": ""
     },
     {
       "at_c_use": {
-        "interactivity": 36.755,
-        "itl_p99_ms": 101.573,
-        "tok_per_s_per_user": 9.8,
-        "tokens_per_sec": 62.7,
-        "tokens_per_sec_per_gpu": 7.84,
-        "total_tokens_per_sec_per_gpu": 1081.839
+        "interactivity": 23.534,
+        "itl_p99_ms": 146.425,
+        "tok_per_s_per_user": 6.8,
+        "tokens_per_sec": 93.8,
+        "tokens_per_sec_per_gpu": 11.72,
+        "total_tokens_per_sec_per_gpu": 1260.636
       },
-      "c_star": 4,
-      "c_use": 4,
+      "c_star": 8,
+      "c_use": 8,
       "config": {
-        "concurrency": 4,
+        "concurrency": 8,
         "enable_expert_parallel": true,
         "gpu_memory_utilization": 0.95,
         "max_model_len": 262144,
-        "max_num_batched_tokens": 2048,
+        "max_num_batched_tokens": 4096,
         "max_num_seqs": 8,
         "num_instances": 1,
         "pp": 2,
@@ -184,58 +184,58 @@
       "curve": [
         {
           "concurrency": 4,
-          "itl_p99_ms": 101.573,
+          "itl_p99_ms": 83.318,
           "preemption_count": 0,
-          "tok_per_s_per_user": 9.8,
-          "tokens_per_sec": 62.7,
-          "ttft_p99_ms": 59197.3
+          "tok_per_s_per_user": 12.0,
+          "tokens_per_sec": 91.3,
+          "ttft_p99_ms": 16897.7
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 131.534,
-          "preemption_count": 2,
-          "tok_per_s_per_user": 7.6,
-          "tokens_per_sec": 65.8,
-          "ttft_p99_ms": 324409.6
+          "itl_p99_ms": 146.425,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 6.8,
+          "tokens_per_sec": 93.8,
+          "ttft_p99_ms": 168449.0
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 193.146,
+          "itl_p99_ms": 347.02,
           "preemption_count": 0,
-          "tok_per_s_per_user": 5.2,
-          "tokens_per_sec": 59.3,
-          "ttft_p99_ms": 324127.9
+          "tok_per_s_per_user": 2.9,
+          "tokens_per_sec": 77.8,
+          "ttft_p99_ms": 213652.7
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 211.493,
+          "itl_p99_ms": 236.677,
           "preemption_count": 0,
-          "tok_per_s_per_user": 4.7,
-          "tokens_per_sec": 69.7,
-          "ttft_p99_ms": 595590.3
+          "tok_per_s_per_user": 4.2,
+          "tokens_per_sec": 87.3,
+          "ttft_p99_ms": 485496.2
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 139.668,
+          "itl_p99_ms": 338.512,
           "preemption_count": 0,
-          "tok_per_s_per_user": 7.2,
-          "tokens_per_sec": 77.5,
-          "ttft_p99_ms": 1259962.3
+          "tok_per_s_per_user": 3.0,
+          "tokens_per_sec": 100.2,
+          "ttft_p99_ms": 1042560.4
         }
       ],
       "gpus": 8,
       "label": "1x TP4xPP2 + EP",
       "sweep": "batch-caps",
-      "variant": ""
+      "variant": "batch tokens 4,096"
     },
     {
       "at_c_use": {
-        "interactivity": 28.171,
-        "itl_p99_ms": 155.713,
-        "tok_per_s_per_user": 6.4,
-        "tokens_per_sec": 88.6,
-        "tokens_per_sec_per_gpu": 11.08,
-        "total_tokens_per_sec_per_gpu": 1164.733
+        "interactivity": 26.778,
+        "itl_p99_ms": 173.606,
+        "tok_per_s_per_user": 5.8,
+        "tokens_per_sec": 126.2,
+        "tokens_per_sec_per_gpu": 15.77,
+        "total_tokens_per_sec_per_gpu": 1555.137
       },
       "c_star": 8,
       "c_use": 8,
@@ -252,43 +252,43 @@
       "curve": [
         {
           "concurrency": 4,
-          "itl_p99_ms": 106.484,
-          "preemption_count": 16,
-          "tok_per_s_per_user": 9.4,
-          "tokens_per_sec": 78.8,
-          "ttft_p99_ms": 33611.5
+          "itl_p99_ms": 58.243,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 17.2,
+          "tokens_per_sec": 98.6,
+          "ttft_p99_ms": 13048.0
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 155.713,
-          "preemption_count": 4,
-          "tok_per_s_per_user": 6.4,
-          "tokens_per_sec": 88.6,
-          "ttft_p99_ms": 266672.9
+          "itl_p99_ms": 173.606,
+          "preemption_count": 5,
+          "tok_per_s_per_user": 5.8,
+          "tokens_per_sec": 126.2,
+          "ttft_p99_ms": 31778.2
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 204.304,
-          "preemption_count": 5,
-          "tok_per_s_per_user": 4.9,
-          "tokens_per_sec": 71.0,
-          "ttft_p99_ms": 253377.0
+          "itl_p99_ms": 316.651,
+          "preemption_count": 1,
+          "tok_per_s_per_user": 3.2,
+          "tokens_per_sec": 85.7,
+          "ttft_p99_ms": 167914.1
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 331.244,
-          "preemption_count": 3,
-          "tok_per_s_per_user": 3.0,
-          "tokens_per_sec": 82.6,
-          "ttft_p99_ms": 613745.9
+          "itl_p99_ms": 528.63,
+          "preemption_count": 7,
+          "tok_per_s_per_user": 1.9,
+          "tokens_per_sec": 86.6,
+          "ttft_p99_ms": 287823.1
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 395.65,
-          "preemption_count": 2,
-          "tok_per_s_per_user": 2.5,
-          "tokens_per_sec": 93.9,
-          "ttft_p99_ms": 1232167.7
+          "itl_p99_ms": 294.819,
+          "preemption_count": 1,
+          "tok_per_s_per_user": 3.4,
+          "tokens_per_sec": 120.6,
+          "ttft_p99_ms": 702275.3
         }
       ],
       "gpus": 8,
@@ -298,70 +298,273 @@
     },
     {
       "at_c_use": {
-        "interactivity": 23.191,
-        "itl_p99_ms": 140.338,
-        "tok_per_s_per_user": 7.1,
-        "tokens_per_sec": 50.3,
-        "tokens_per_sec_per_gpu": 6.29,
-        "total_tokens_per_sec_per_gpu": 820.882
+        "interactivity": 25.896,
+        "itl_p99_ms": 205.082,
+        "tok_per_s_per_user": 4.9,
+        "tokens_per_sec": 88.6,
+        "tokens_per_sec_per_gpu": 11.08,
+        "total_tokens_per_sec_per_gpu": 1171.127
       },
-      "c_star": 4,
-      "c_use": 4,
+      "c_star": 8,
+      "c_use": 8,
       "config": {
-        "concurrency": 4,
+        "all2all_backend": "deepep_high_throughput",
+        "concurrency": 8,
+        "enable_expert_parallel": true,
+        "gpu_memory_utilization": 0.95,
+        "max_model_len": 262144,
+        "num_instances": 1,
+        "pp": 2,
+        "tp": 4
+      },
+      "curve": [
+        {
+          "concurrency": 4,
+          "itl_p99_ms": 120.72,
+          "preemption_count": 4,
+          "tok_per_s_per_user": 8.3,
+          "tokens_per_sec": 79.3,
+          "ttft_p99_ms": 44160.5
+        },
+        {
+          "concurrency": 8,
+          "itl_p99_ms": 205.082,
+          "preemption_count": 15,
+          "tok_per_s_per_user": 4.9,
+          "tokens_per_sec": 88.6,
+          "ttft_p99_ms": 214765.7
+        },
+        {
+          "concurrency": 16,
+          "itl_p99_ms": 346.382,
+          "preemption_count": 3,
+          "tok_per_s_per_user": 2.9,
+          "tokens_per_sec": 71.3,
+          "ttft_p99_ms": 231598.8
+        },
+        {
+          "concurrency": 32,
+          "itl_p99_ms": 299.07,
+          "preemption_count": 5,
+          "tok_per_s_per_user": 3.3,
+          "tokens_per_sec": 83.7,
+          "ttft_p99_ms": 589366.3
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 464.524,
+          "preemption_count": 3,
+          "tok_per_s_per_user": 2.2,
+          "tokens_per_sec": 95.3,
+          "ttft_p99_ms": 1163833.3
+        }
+      ],
+      "gpus": 8,
+      "label": "1x TP4xPP2 + EP",
+      "sweep": "moe-collective",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 23.557,
+        "itl_p99_ms": 124.486,
+        "tok_per_s_per_user": 8.0,
+        "tokens_per_sec": 79.6,
+        "tokens_per_sec_per_gpu": 9.96,
+        "total_tokens_per_sec_per_gpu": 1131.743
+      },
+      "c_star": 8,
+      "c_use": 8,
+      "config": {
+        "concurrency": 8,
         "enable_expert_parallel": true,
         "enable_prefix_caching": false,
         "gpu_memory_utilization": 0.95,
         "max_model_len": 262144,
         "num_instances": 1,
-        "pp": 4,
-        "tp": 2
+        "pp": 2,
+        "tp": 4
       },
       "curve": [
         {
           "concurrency": 4,
-          "itl_p99_ms": 140.338,
+          "itl_p99_ms": 113.571,
           "preemption_count": 0,
-          "tok_per_s_per_user": 7.1,
-          "tokens_per_sec": 50.3,
-          "ttft_p99_ms": 50721.5
+          "tok_per_s_per_user": 8.8,
+          "tokens_per_sec": 60.7,
+          "ttft_p99_ms": 30951.3
         },
         {
           "concurrency": 8,
-          "itl_p99_ms": 163.732,
+          "itl_p99_ms": 124.486,
           "preemption_count": 0,
-          "tok_per_s_per_user": 6.1,
-          "tokens_per_sec": 46.6,
-          "ttft_p99_ms": 402662.2
+          "tok_per_s_per_user": 8.0,
+          "tokens_per_sec": 79.6,
+          "ttft_p99_ms": 237860.2
         },
         {
           "concurrency": 16,
-          "itl_p99_ms": 343.021,
+          "itl_p99_ms": 404.574,
           "preemption_count": 0,
-          "tok_per_s_per_user": 2.9,
-          "tokens_per_sec": 49.9,
-          "ttft_p99_ms": 371489.5
+          "tok_per_s_per_user": 2.5,
+          "tokens_per_sec": 71.9,
+          "ttft_p99_ms": 262459.9
         },
         {
           "concurrency": 32,
-          "itl_p99_ms": 680.443,
+          "itl_p99_ms": 200.657,
           "preemption_count": 0,
-          "tok_per_s_per_user": 1.5,
-          "tokens_per_sec": 53.2,
-          "ttft_p99_ms": 729001.8
+          "tok_per_s_per_user": 5.0,
+          "tokens_per_sec": 83.7,
+          "ttft_p99_ms": 586404.1
         },
         {
           "concurrency": 64,
-          "itl_p99_ms": 294.63,
+          "itl_p99_ms": 324.779,
           "preemption_count": 0,
-          "tok_per_s_per_user": 3.4,
-          "tokens_per_sec": 63.4,
-          "ttft_p99_ms": 1699166.1
+          "tok_per_s_per_user": 3.1,
+          "tokens_per_sec": 93.0,
+          "ttft_p99_ms": 1205822.5
         }
       ],
       "gpus": 8,
-      "label": "1x TP2xPP4 + EP",
+      "label": "1x TP4xPP2 + EP",
       "sweep": "prefix-cache",
+      "variant": ""
+    },
+    {
+      "at_c_use": {
+        "interactivity": 25.896,
+        "itl_p99_ms": 205.082,
+        "tok_per_s_per_user": 4.9,
+        "tokens_per_sec": 88.6,
+        "tokens_per_sec_per_gpu": 11.08,
+        "total_tokens_per_sec_per_gpu": 1171.127
+      },
+      "c_star": 8,
+      "c_use": 8,
+      "config": {
+        "concurrency": 8,
+        "enable_expert_parallel": true,
+        "gpu_memory_utilization": 0.95,
+        "long_prefill_token_threshold": 8192,
+        "max_model_len": 262144,
+        "num_instances": 1,
+        "pp": 2,
+        "tp": 4
+      },
+      "curve": [
+        {
+          "concurrency": 4,
+          "itl_p99_ms": 120.72,
+          "preemption_count": 4,
+          "tok_per_s_per_user": 8.3,
+          "tokens_per_sec": 79.3,
+          "ttft_p99_ms": 44160.5
+        },
+        {
+          "concurrency": 8,
+          "itl_p99_ms": 205.082,
+          "preemption_count": 15,
+          "tok_per_s_per_user": 4.9,
+          "tokens_per_sec": 88.6,
+          "ttft_p99_ms": 214765.7
+        },
+        {
+          "concurrency": 16,
+          "itl_p99_ms": 346.382,
+          "preemption_count": 3,
+          "tok_per_s_per_user": 2.9,
+          "tokens_per_sec": 71.3,
+          "ttft_p99_ms": 231598.8
+        },
+        {
+          "concurrency": 32,
+          "itl_p99_ms": 299.07,
+          "preemption_count": 5,
+          "tok_per_s_per_user": 3.3,
+          "tokens_per_sec": 83.7,
+          "ttft_p99_ms": 589366.3
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 464.524,
+          "preemption_count": 3,
+          "tok_per_s_per_user": 2.2,
+          "tokens_per_sec": 95.3,
+          "ttft_p99_ms": 1163833.3
+        }
+      ],
+      "gpus": 8,
+      "label": "1x TP4xPP2 + EP",
+      "sweep": "prefill-chunking",
+      "variant": "prefill chunk 8,192"
+    },
+    {
+      "at_c_use": {
+        "interactivity": 30.467,
+        "itl_p99_ms": 135.702,
+        "tok_per_s_per_user": 7.4,
+        "tokens_per_sec": 59.4,
+        "tokens_per_sec_per_gpu": 7.43,
+        "total_tokens_per_sec_per_gpu": 981.823
+      },
+      "c_star": 4,
+      "c_use": 4,
+      "config": {
+        "concurrency": 4,
+        "cudagraph_mode": "NONE",
+        "enable_expert_parallel": true,
+        "gpu_memory_utilization": 0.95,
+        "max_model_len": 262144,
+        "num_instances": 1,
+        "tp": 8
+      },
+      "curve": [
+        {
+          "concurrency": 4,
+          "itl_p99_ms": 135.702,
+          "preemption_count": 8,
+          "tok_per_s_per_user": 7.4,
+          "tokens_per_sec": 59.4,
+          "ttft_p99_ms": 67137.3
+        },
+        {
+          "concurrency": 8,
+          "itl_p99_ms": 119.181,
+          "preemption_count": 3,
+          "tok_per_s_per_user": 8.4,
+          "tokens_per_sec": 53.3,
+          "ttft_p99_ms": 390668.0
+        },
+        {
+          "concurrency": 16,
+          "itl_p99_ms": 374.7,
+          "preemption_count": 7,
+          "tok_per_s_per_user": 2.7,
+          "tokens_per_sec": 52.5,
+          "ttft_p99_ms": 367874.5
+        },
+        {
+          "concurrency": 32,
+          "itl_p99_ms": 556.771,
+          "preemption_count": 0,
+          "tok_per_s_per_user": 1.8,
+          "tokens_per_sec": 59.9,
+          "ttft_p99_ms": 617730.3
+        },
+        {
+          "concurrency": 64,
+          "itl_p99_ms": 203.189,
+          "preemption_count": 2,
+          "tok_per_s_per_user": 4.9,
+          "tokens_per_sec": 71.5,
+          "ttft_p99_ms": 1490045.8
+        }
+      ],
+      "gpus": 8,
+      "label": "1x TP8 + EP",
+      "sweep": "cudagraph",
       "variant": ""
     }
   ],
@@ -371,10 +574,30 @@
       "decode": {
         "members": [],
         "points": 0,
-        "unrated": 8
+        "unrated": 36
       },
       "total": {
         "members": [
+          {
+            "concurrency": 8,
+            "config": {
+              "cache_dtype": "fp8",
+              "concurrency": 8,
+              "enable_expert_parallel": true,
+              "gpu_memory_utilization": 0.95,
+              "max_model_len": 262144,
+              "num_instances": 1,
+              "pp": 2,
+              "tp": 4
+            },
+            "disaggregated": false,
+            "interactivity": 26.778,
+            "label": "1x TP4xPP2 + EP",
+            "status": "front",
+            "sweep": "kv-capacity",
+            "throughput_per_gpu": 1555.137,
+            "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
+          },
           {
             "concurrency": 4,
             "config": {
@@ -388,15 +611,15 @@
               "tp": 4
             },
             "disaggregated": false,
-            "interactivity": 37.517,
+            "interactivity": 44.234,
             "label": "1x TP4xPP2 + EP",
             "status": "front",
             "sweep": "kv-capacity",
-            "throughput_per_gpu": 1192.733,
+            "throughput_per_gpu": 1385.657,
             "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
           }
         ],
-        "points": 8,
+        "points": 36,
         "unrated": 0
       }
     },
@@ -405,7 +628,7 @@
         "decode": {
           "members": [],
           "points": 0,
-          "unrated": 1
+          "unrated": 4
         },
         "name": "pipeline-topology",
         "total": {
@@ -414,23 +637,42 @@
               "concurrency": 4,
               "config": {
                 "concurrency": 4,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 36.833,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "pipeline-topology",
+              "throughput_per_gpu": 1223.632,
+              "variant": ""
+            },
+            {
+              "concurrency": 4,
+              "config": {
+                "concurrency": 4,
                 "enable_expert_parallel": false,
                 "gpu_memory_utilization": 0.95,
                 "max_model_len": 262144,
                 "num_instances": 1,
-                "pp": 4,
-                "tp": 2
+                "pp": 2,
+                "tp": 4
               },
               "disaggregated": false,
-              "interactivity": 24.13,
-              "label": "1x TP2xPP4",
+              "interactivity": 38.104,
+              "label": "1x TP4xPP2",
               "status": "front",
               "sweep": "pipeline-topology",
-              "throughput_per_gpu": 774.166,
+              "throughput_per_gpu": 1191.638,
               "variant": ""
             }
           ],
-          "points": 1,
+          "points": 4,
           "unrated": 0
         }
       },
@@ -438,7 +680,7 @@
         "decode": {
           "members": [],
           "points": 0,
-          "unrated": 2
+          "unrated": 8
         },
         "name": "batch-caps",
         "total": {
@@ -450,19 +692,19 @@
                 "enable_expert_parallel": true,
                 "gpu_memory_utilization": 0.95,
                 "max_model_len": 262144,
-                "max_num_batched_tokens": 2048,
+                "max_num_batched_tokens": 4096,
                 "max_num_seqs": 8,
                 "num_instances": 1,
                 "pp": 2,
                 "tp": 4
               },
               "disaggregated": false,
-              "interactivity": 36.755,
+              "interactivity": 40.796,
               "label": "1x TP4xPP2 + EP",
               "status": "front",
               "sweep": "batch-caps",
-              "throughput_per_gpu": 1081.839,
-              "variant": ""
+              "throughput_per_gpu": 1329.466,
+              "variant": "batch tokens 4,096"
             },
             {
               "concurrency": 4,
@@ -471,22 +713,22 @@
                 "enable_expert_parallel": true,
                 "gpu_memory_utilization": 0.95,
                 "max_model_len": 262144,
-                "max_num_batched_tokens": 2048,
+                "max_num_batched_tokens": 4096,
                 "max_num_seqs": 16,
                 "num_instances": 1,
                 "pp": 2,
                 "tp": 4
               },
               "disaggregated": false,
-              "interactivity": 36.755,
+              "interactivity": 40.796,
               "label": "1x TP4xPP2 + EP",
               "status": "front",
               "sweep": "batch-caps",
-              "throughput_per_gpu": 1081.839,
-              "variant": "max seqs 16"
+              "throughput_per_gpu": 1329.466,
+              "variant": "max seqs 16 \u00b7 batch tokens 4,096"
             }
           ],
-          "points": 2,
+          "points": 8,
           "unrated": 0
         }
       },
@@ -494,11 +736,31 @@
         "decode": {
           "members": [],
           "points": 0,
-          "unrated": 4
+          "unrated": 9
         },
         "name": "kv-capacity",
         "total": {
           "members": [
+            {
+              "concurrency": 8,
+              "config": {
+                "cache_dtype": "fp8",
+                "concurrency": 8,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 26.778,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "kv-capacity",
+              "throughput_per_gpu": 1555.137,
+              "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
+            },
             {
               "concurrency": 4,
               "config": {
@@ -512,12 +774,194 @@
                 "tp": 4
               },
               "disaggregated": false,
-              "interactivity": 37.517,
+              "interactivity": 44.234,
               "label": "1x TP4xPP2 + EP",
               "status": "front",
               "sweep": "kv-capacity",
-              "throughput_per_gpu": 1192.733,
+              "throughput_per_gpu": 1385.657,
               "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
+            }
+          ],
+          "points": 9,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 8
+        },
+        "name": "moe-collective",
+        "total": {
+          "members": [
+            {
+              "concurrency": 4,
+              "config": {
+                "all2all_backend": "deepep_high_throughput",
+                "concurrency": 4,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 36.833,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "moe-collective",
+              "throughput_per_gpu": 1223.632,
+              "variant": ""
+            },
+            {
+              "concurrency": 4,
+              "config": {
+                "all2all_backend": "deepep_low_latency",
+                "concurrency": 4,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 36.833,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "moe-collective",
+              "throughput_per_gpu": 1223.632,
+              "variant": "all-to-all deepep_low_latency"
+            },
+            {
+              "concurrency": 4,
+              "config": {
+                "all2all_backend": "deepep_v2",
+                "concurrency": 4,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 36.833,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "moe-collective",
+              "throughput_per_gpu": 1223.632,
+              "variant": "all-to-all deepep_v2"
+            },
+            {
+              "concurrency": 4,
+              "config": {
+                "all2all_backend": "pplx",
+                "concurrency": 4,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 36.833,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "moe-collective",
+              "throughput_per_gpu": 1223.632,
+              "variant": "all-to-all pplx"
+            }
+          ],
+          "points": 8,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 2
+        },
+        "name": "prefix-cache",
+        "total": {
+          "members": [
+            {
+              "concurrency": 8,
+              "config": {
+                "concurrency": 8,
+                "enable_expert_parallel": true,
+                "enable_prefix_caching": false,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 23.557,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "prefix-cache",
+              "throughput_per_gpu": 1131.743,
+              "variant": ""
+            },
+            {
+              "concurrency": 4,
+              "config": {
+                "concurrency": 4,
+                "enable_expert_parallel": true,
+                "enable_prefix_caching": false,
+                "gpu_memory_utilization": 0.95,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 30.432,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "prefix-cache",
+              "throughput_per_gpu": 1032.135,
+              "variant": ""
+            }
+          ],
+          "points": 2,
+          "unrated": 0
+        }
+      },
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 4
+        },
+        "name": "prefill-chunking",
+        "total": {
+          "members": [
+            {
+              "concurrency": 4,
+              "config": {
+                "concurrency": 4,
+                "enable_expert_parallel": true,
+                "gpu_memory_utilization": 0.95,
+                "long_prefill_token_threshold": 8192,
+                "max_model_len": 262144,
+                "num_instances": 1,
+                "pp": 2,
+                "tp": 4
+              },
+              "disaggregated": false,
+              "interactivity": 36.833,
+              "label": "1x TP4xPP2 + EP",
+              "status": "front",
+              "sweep": "prefill-chunking",
+              "throughput_per_gpu": 1223.632,
+              "variant": "prefill chunk 8,192"
             }
           ],
           "points": 4,
@@ -528,72 +972,32 @@
         "decode": {
           "members": [],
           "points": 0,
-          "unrated": 0
-        },
-        "name": "moe-collective",
-        "total": {
-          "members": [],
-          "points": 0,
-          "unrated": 0
-        }
-      },
-      {
-        "decode": {
-          "members": [],
-          "points": 0,
           "unrated": 1
         },
-        "name": "prefix-cache",
+        "name": "cudagraph",
         "total": {
           "members": [
             {
               "concurrency": 4,
               "config": {
                 "concurrency": 4,
+                "cudagraph_mode": "NONE",
                 "enable_expert_parallel": true,
-                "enable_prefix_caching": false,
                 "gpu_memory_utilization": 0.95,
                 "max_model_len": 262144,
                 "num_instances": 1,
-                "pp": 4,
-                "tp": 2
+                "tp": 8
               },
               "disaggregated": false,
-              "interactivity": 23.191,
-              "label": "1x TP2xPP4 + EP",
+              "interactivity": 30.467,
+              "label": "1x TP8 + EP",
               "status": "front",
-              "sweep": "prefix-cache",
-              "throughput_per_gpu": 820.882,
+              "sweep": "cudagraph",
+              "throughput_per_gpu": 981.823,
               "variant": ""
             }
           ],
           "points": 1,
-          "unrated": 0
-        }
-      },
-      {
-        "decode": {
-          "members": [],
-          "points": 0,
-          "unrated": 0
-        },
-        "name": "prefill-chunking",
-        "total": {
-          "members": [],
-          "points": 0,
-          "unrated": 0
-        }
-      },
-      {
-        "decode": {
-          "members": [],
-          "points": 0,
-          "unrated": 0
-        },
-        "name": "cudagraph",
-        "total": {
-          "members": [],
-          "points": 0,
           "unrated": 0
         }
       }
@@ -606,9 +1010,9 @@
     }
   },
   "outcomes": {
-    "overloaded": 42,
-    "refused": 210,
-    "served": 8
+    "overloaded": 89,
+    "refused": 135,
+    "served": 36
   },
   "ranking": {
     "description": "max output tok/s per accelerator subject to the scenario's SLOs",
@@ -617,27 +1021,26 @@
   },
   "refusals": [
     {
-      "configs": 14,
+      "configs": 12,
       "examples": [
         "1x TP8 + EP",
-        "1x TP8 + EP (gpu mem util 0.95)",
-        "1x TP8 + EP (KV dtype fp8)"
+        "1x TP8",
+        "1x TP8 + EP (gpu mem util 0.95)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-      "runs": 70,
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "runs": 60,
       "source": "engine"
     },
     {
-      "configs": 10,
+      "configs": 2,
       "examples": [
-        "1x TP4xPP2 + EP",
-        "1x TP4xPP2",
-        "1x TP4xPP2 + EP (gpu mem util 0.95)"
+        "1x TP8 + EP (batch tokens 4,096)",
+        "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 4,096)"
       ],
       "issue": null,
-      "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.61 GiB KV cache is needed, which is larger than the available KV cache memory (2.49 GiB). Based on the available memory, the estimated maximum model length is 246240. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
-      "runs": 50,
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.23 GiB KV cache is needed, which is larger than the available KV cache memory (1.69 GiB). Based on the available memory, the estimated maximum model length is 191232. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "runs": 10,
       "source": "engine"
     },
     {
@@ -647,29 +1050,7 @@
         "1x TP4xPP2 + EP (max seqs 16 \u00b7 batch tokens 16,384)"
       ],
       "issue": null,
-      "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (3.17 GiB KV cache is needed, which is larger than the available KV cache memory (1.24 GiB). Based on the available memory, the estimated maximum model length is 40560. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
-      "runs": 10,
-      "source": "engine"
-    },
-    {
-      "configs": 2,
-      "examples": [
-        "1x TP2xPP4 + EP",
-        "1x TP2xPP4 + EP (KV dtype fp8)"
-      ],
-      "issue": null,
-      "reason": "scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.90 gives a 71.3 GiB budget against 71.3 GiB of fixed occupancy per rank)",
-      "runs": 10,
-      "source": "engine"
-    },
-    {
-      "configs": 2,
-      "examples": [
-        "1x TP4xPP2 + EP",
-        "1x TP4xPP2 + EP (KV dtype fp8)"
-      ],
-      "issue": null,
-      "reason": "scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.90 gives a 71.3 GiB budget against 72.7 GiB of fixed occupancy per rank)",
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (3.17 GiB KV cache is needed, which is larger than the available KV cache memory (3.05 GiB). Based on the available memory, the estimated maximum model length is 246128. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
       "runs": 10,
       "source": "engine"
     },
@@ -680,29 +1061,7 @@
         "1x TP4xPP2 + EP (max seqs 16 \u00b7 batch tokens 32,768)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 76.5 GiB of fixed occupancy per rank)",
-      "runs": 10,
-      "source": "engine"
-    },
-    {
-      "configs": 2,
-      "examples": [
-        "1x TP8 + EP",
-        "1x TP8 + EP (max seqs 16)"
-      ],
-      "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.2 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-      "runs": 10,
-      "source": "engine"
-    },
-    {
-      "configs": 2,
-      "examples": [
-        "1x TP8 + EP (batch tokens 4,096)",
-        "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 4,096)"
-      ],
-      "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.5 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 71.0 GiB of fixed occupancy per rank)",
       "runs": 10,
       "source": "engine"
     },
@@ -713,7 +1072,7 @@
         "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 16,384)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 84.4 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 73.1 GiB of fixed occupancy per rank)",
       "runs": 10,
       "source": "engine"
     },
@@ -724,27 +1083,48 @@
         "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 32,768)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 86.9 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 75.6 GiB of fixed occupancy per rank)",
+      "runs": 10,
+      "source": "engine"
+    },
+    {
+      "configs": 2,
+      "examples": [
+        "1x TP8 + EP",
+        "1x TP8 + EP (KV dtype fp8)"
+      ],
+      "issue": null,
+      "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.9; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.90 against 71.9 GiB of fixed occupancy per rank)",
       "runs": 10,
       "source": "engine"
     },
     {
       "configs": 1,
       "examples": [
-        "1x TP8"
+        "1x TP8 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 1): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (1.21 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 101952. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
       "runs": 5,
       "source": "engine"
     },
     {
       "configs": 1,
       "examples": [
-        "1x TP8 + EP"
+        "1x TP2xPP4 + EP (KV dtype fp8)"
       ],
       "issue": null,
-      "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.0 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (1.49 GiB KV cache is needed, which is larger than the available KV cache memory (1.4 GiB). Based on the available memory, the estimated maximum model length is 239184. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.9; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+      "runs": 5,
+      "source": "engine"
+    },
+    {
+      "configs": 1,
+      "examples": [
+        "1x TP2xPP4 + EP"
+      ],
+      "issue": null,
+      "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.98 GiB KV cache is needed, which is larger than the available KV cache memory (1.4 GiB). Based on the available memory, the estimated maximum model length is 55040. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.9; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
       "runs": 5,
       "source": "engine"
     }
@@ -754,40 +1134,20 @@
     {
       "name": "pipeline-topology",
       "outcomes": {
-        "overloaded": 9,
-        "refused": 20,
-        "served": 1
+        "overloaded": 16,
+        "refused": 10,
+        "served": 4
       },
       "refusals": [
         {
           "configs": 2,
           "examples": [
-            "1x TP4xPP2 + EP",
-            "1x TP4xPP2"
-          ],
-          "issue": null,
-          "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.61 GiB KV cache is needed, which is larger than the available KV cache memory (2.49 GiB). Based on the available memory, the estimated maximum model length is 246240. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
-          "runs": 10,
-          "source": "engine"
-        },
-        {
-          "configs": 1,
-          "examples": [
+            "1x TP8 + EP",
             "1x TP8"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 1): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 5,
-          "source": "engine"
-        },
-        {
-          "configs": 1,
-          "examples": [
-            "1x TP8 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 5,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 10,
           "source": "engine"
         }
       ]
@@ -795,11 +1155,22 @@
     {
       "name": "batch-caps",
       "outcomes": {
-        "overloaded": 18,
-        "refused": 60,
-        "served": 2
+        "overloaded": 22,
+        "refused": 50,
+        "served": 8
       },
       "refusals": [
+        {
+          "configs": 2,
+          "examples": [
+            "1x TP8 + EP (batch tokens 4,096)",
+            "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 4,096)"
+          ],
+          "issue": null,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.23 GiB KV cache is needed, which is larger than the available KV cache memory (1.69 GiB). Based on the available memory, the estimated maximum model length is 191232. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 10,
+          "source": "engine"
+        },
         {
           "configs": 2,
           "examples": [
@@ -807,7 +1178,7 @@
             "1x TP4xPP2 + EP (max seqs 16 \u00b7 batch tokens 16,384)"
           ],
           "issue": null,
-          "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (3.17 GiB KV cache is needed, which is larger than the available KV cache memory (1.24 GiB). Based on the available memory, the estimated maximum model length is 40560. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (3.17 GiB KV cache is needed, which is larger than the available KV cache memory (3.05 GiB). Based on the available memory, the estimated maximum model length is 246128. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 10,
           "source": "engine"
         },
@@ -818,29 +1189,7 @@
             "1x TP4xPP2 + EP (max seqs 16 \u00b7 batch tokens 32,768)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.95 gives a 75.2 GiB budget against 76.5 GiB of fixed occupancy per rank)",
-          "runs": 10,
-          "source": "engine"
-        },
-        {
-          "configs": 2,
-          "examples": [
-            "1x TP8 + EP",
-            "1x TP8 + EP (max seqs 16)"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.2 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 10,
-          "source": "engine"
-        },
-        {
-          "configs": 2,
-          "examples": [
-            "1x TP8 + EP (batch tokens 4,096)",
-            "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 4,096)"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.5 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 71.0 GiB of fixed occupancy per rank)",
           "runs": 10,
           "source": "engine"
         },
@@ -851,7 +1200,7 @@
             "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 16,384)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 84.4 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 73.1 GiB of fixed occupancy per rank)",
           "runs": 10,
           "source": "engine"
         },
@@ -862,7 +1211,7 @@
             "1x TP8 + EP (max seqs 16 \u00b7 batch tokens 32,768)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 86.9 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.95 against 75.6 GiB of fixed occupancy per rank)",
           "runs": 10,
           "source": "engine"
         }
@@ -871,52 +1220,59 @@
     {
       "name": "kv-capacity",
       "outcomes": {
-        "overloaded": 11,
-        "refused": 45,
-        "served": 4
+        "overloaded": 21,
+        "refused": 30,
+        "served": 9
       },
       "refusals": [
         {
-          "configs": 4,
+          "configs": 2,
           "examples": [
             "1x TP8 + EP",
-            "1x TP8 + EP (gpu mem util 0.95)",
             "1x TP8 + EP (KV dtype fp8)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 20,
-          "source": "engine"
-        },
-        {
-          "configs": 2,
-          "examples": [
-            "1x TP2xPP4 + EP",
-            "1x TP2xPP4 + EP (KV dtype fp8)"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.90 gives a 71.3 GiB budget against 71.3 GiB of fixed occupancy per rank)",
-          "runs": 10,
-          "source": "engine"
-        },
-        {
-          "configs": 2,
-          "examples": [
-            "1x TP4xPP2 + EP",
-            "1x TP4xPP2 + EP (KV dtype fp8)"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (no room for KV: a 79.2 GiB device at utilization 0.90 gives a 71.3 GiB budget against 72.7 GiB of fixed occupancy per rank)",
+          "reason": "scenario: kernelmodel: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.9; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details. (a 79.2 GiB device at utilization 0.90 against 71.9 GiB of fixed occupancy per rank)",
           "runs": 10,
           "source": "engine"
         },
         {
           "configs": 1,
           "examples": [
-            "1x TP4xPP2 + EP (gpu mem util 0.95)"
+            "1x TP8 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8)"
           ],
           "issue": null,
-          "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.61 GiB KV cache is needed, which is larger than the available KV cache memory (2.49 GiB). Based on the available memory, the estimated maximum model length is 246240. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (1.21 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 101952. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 5,
+          "source": "engine"
+        },
+        {
+          "configs": 1,
+          "examples": [
+            "1x TP2xPP4 + EP (KV dtype fp8)"
+          ],
+          "issue": null,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (1.49 GiB KV cache is needed, which is larger than the available KV cache memory (1.4 GiB). Based on the available memory, the estimated maximum model length is 239184. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.9; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 5,
+          "source": "engine"
+        },
+        {
+          "configs": 1,
+          "examples": [
+            "1x TP8 + EP (gpu mem util 0.95)"
+          ],
+          "issue": null,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
+          "runs": 5,
+          "source": "engine"
+        },
+        {
+          "configs": 1,
+          "examples": [
+            "1x TP2xPP4 + EP"
+          ],
+          "issue": null,
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.98 GiB KV cache is needed, which is larger than the available KV cache memory (1.4 GiB). Based on the available memory, the estimated maximum model length is 55040. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.9; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 5,
           "source": "engine"
         }
@@ -925,21 +1281,11 @@
     {
       "name": "moe-collective",
       "outcomes": {
-        "refused": 40
+        "overloaded": 12,
+        "refused": 20,
+        "served": 8
       },
       "refusals": [
-        {
-          "configs": 4,
-          "examples": [
-            "1x TP4xPP2 + EP",
-            "1x TP4xPP2 + EP (all-to-all deepep_low_latency)",
-            "1x TP4xPP2 + EP (all-to-all deepep_v2)"
-          ],
-          "issue": null,
-          "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.61 GiB KV cache is needed, which is larger than the available KV cache memory (2.49 GiB). Based on the available memory, the estimated maximum model length is 246240. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
-          "runs": 20,
-          "source": "engine"
-        },
         {
           "configs": 4,
           "examples": [
@@ -948,7 +1294,7 @@
             "1x TP8 + EP (all-to-all deepep_v2)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 20,
           "source": "engine"
         }
@@ -957,28 +1303,18 @@
     {
       "name": "prefix-cache",
       "outcomes": {
-        "overloaded": 4,
-        "refused": 10,
-        "served": 1
+        "overloaded": 8,
+        "refused": 5,
+        "served": 2
       },
       "refusals": [
-        {
-          "configs": 1,
-          "examples": [
-            "1x TP4xPP2 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.61 GiB KV cache is needed, which is larger than the available KV cache memory (2.49 GiB). Based on the available memory, the estimated maximum model length is 246240. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
-          "runs": 5,
-          "source": "engine"
-        },
         {
           "configs": 1,
           "examples": [
             "1x TP8 + EP"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 5,
           "source": "engine"
         }
@@ -987,20 +1323,11 @@
     {
       "name": "prefill-chunking",
       "outcomes": {
-        "refused": 20
+        "overloaded": 6,
+        "refused": 10,
+        "served": 4
       },
       "refusals": [
-        {
-          "configs": 2,
-          "examples": [
-            "1x TP4xPP2 + EP",
-            "1x TP4xPP2 + EP (prefill chunk 8,192)"
-          ],
-          "issue": null,
-          "reason": "scenario: engine vllm 0.34.0+0fda86a35419: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.61 GiB KV cache is needed, which is larger than the available KV cache memory (2.49 GiB). Based on the available memory, the estimated maximum model length is 246240. Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine (vllm/v1/core/kv_cache_utils.py:2636-2646@5df63a72)",
-          "runs": 10,
-          "source": "engine"
-        },
         {
           "configs": 2,
           "examples": [
@@ -1008,7 +1335,7 @@
             "1x TP8 + EP (prefill chunk 8,192)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 10,
           "source": "engine"
         }
@@ -1017,7 +1344,9 @@
     {
       "name": "cudagraph",
       "outcomes": {
-        "refused": 15
+        "overloaded": 4,
+        "refused": 10,
+        "served": 1
       },
       "refusals": [
         {
@@ -1027,18 +1356,8 @@
             "1x TP8 + EP (graph capture full+piecewise)"
           ],
           "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 83.1 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
+          "reason": "scenario: engine vllm 0.35.0+3b3ffc977c2a: vllm: kv: To serve at least one request with the model's max seq len (262144), (2.42 GiB KV cache is needed, which is larger than the available KV cache memory (0.6 GiB). Based on the available memory, the estimated maximum model length is 23296. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.95; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.",
           "runs": 10,
-          "source": "engine"
-        },
-        {
-          "configs": 1,
-          "examples": [
-            "1x TP8 + EP"
-          ],
-          "issue": null,
-          "reason": "scenario: kernelmodel: muse-spark-open-816b-a42b-nvfp4 does not fit 79.2 GiB devices at tp=8 (expert-parallel width 8): one rank's weights alone are 80.8 GiB, and its fixed occupancy 82.0 GiB; widen tensor or expert parallelism or use a larger part. No KV budget exists",
-          "runs": 5,
           "source": "engine"
         }
       ]
@@ -1047,7 +1366,7 @@
   "winner": {
     "chosen": "1x TP4xPP2 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8)",
     "label": "1x TP4xPP2 + EP",
-    "reason": "1x TP4xPP2 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8) in sweep 'kv-capacity' gives the most tok/s/accelerator (11.08 tok/s/accelerator, 88.6 tok/s fleet) while holding the scenario's SLOs, at concurrency 8.",
+    "reason": "1x TP4xPP2 + EP (gpu mem util 0.95 \u00b7 KV dtype fp8) in sweep 'kv-capacity' gives the most tok/s/accelerator (15.77 tok/s/accelerator, 126.2 tok/s fleet) while holding the scenario's SLOs, at concurrency 8.",
     "sweep": "kv-capacity",
     "variant": "gpu mem util 0.95 \u00b7 KV dtype fp8"
   }

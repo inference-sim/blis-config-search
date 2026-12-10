@@ -748,13 +748,13 @@
     }
   },
   "pinned_stack": {
-    "blis": "v0.24.0",
+    "blis": "v0.24.1",
     "data": "embedded",
     "engine_version": "0.35.0+3b3ffc977c2a",
     "kernel": "unpinned",
     "resolved": {
       "blis": {
-        "sha256": "c7b09faf9ff361117e53aea73838bc4ab5dcb24112f2f58e71f6fdecd68b04e0",
+        "sha256": "ccf3f40fd55a2493565613536475ae973815b4e07ed088472ba2a730d510a94c",
         "version": "unknown"
       }
     },

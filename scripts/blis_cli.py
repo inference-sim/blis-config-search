@@ -288,7 +288,9 @@ def check(cmd, timeout=120, env=None):
     --check: every start-up rule a full run applies, and no simulated step. The document is
     {"valid", "refusals", "warnings"}; the status is 0 valid, 1 refused, 2 could not run, and -1 with
 stderr "timeout" when the check outlived `timeout`. Raises
-    BlisCommandError when the binary prints no check document (a build before --check).
+    BlisCommandError when the build refuses --check as an unknown flag (a build before v0.25.0).
+    Any other run with no check document (a panic, a kill) returns its exit status, an invalid
+    document with no refusals, and its stderr, so one crashed candidate is one failed row.
     """
     try:
         pr = subprocess.run([*cmd, "--check"], capture_output=True, text=True, timeout=timeout, env=env)
@@ -302,9 +304,19 @@ stderr "timeout" when the check outlived `timeout`. Raises
         doc = None
     if not (isinstance(doc, dict) and isinstance(doc.get("valid"), bool) and isinstance(doc.get("refusals"), list)
             and pr.returncode in (CHECK_VALID, CHECK_REFUSED, CHECK_COULD_NOT_RUN)):
-        raise BlisCommandError(f"`{' '.join(cmd[:2])} --check` printed no check document (exit "
-                               f"{pr.returncode}): {_stderr(pr)}; BLIS v0.25.0 or later has --check")
+        if _lacks_check(pr.stderr):
+            raise BlisCommandError(f"`{' '.join(cmd[:2])} --check` printed no check document (exit "
+                                   f"{pr.returncode}): {_stderr(pr)}; BLIS v0.25.0 or later has --check")
+        # The build has --check but this check died (a Go panic, an OOM kill): one candidate's
+        # failure, which the caller records as a failed row with the exit status and stderr.
+        return pr.returncode, {"valid": False, "refusals": [], "warnings": []}, pr.stderr or ""
     return pr.returncode, doc, pr.stderr or ""
+
+
+def _lacks_check(stderr):
+    """True when the binary refuses --check as a flag it does not know (a build before v0.25.0)."""
+    text = stderr or ""
+    return "unknown flag: --check" in text or "flag provided but not defined: -check" in text
 
 
 def engine_refusal(blis, scenario_text, word=None, timeout=120):

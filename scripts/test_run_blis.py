@@ -897,6 +897,19 @@ class EmbeddedData(unittest.TestCase):
         self.assertEqual(1, len(runs))
         self.assertNotIn("--check", runs[0])
 
+    def test_a_check_that_crashes_is_one_failed_row_not_an_aborted_sweep(self):
+        panic = "panic: runtime error: index out of range [3] with length 3\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:19 +0x58\n"
+        rec, runs = self._checked(2, "", panic)
+        self.assertEqual([], runs, "a crashed check must not start a simulation")
+        self.assertEqual(2, rec["returncode"])
+        self.assertEqual("panic: runtime error: index out of range [3] with length 3", rec["error"])
+
+    def test_a_check_killed_by_a_signal_is_one_failed_row(self):
+        rec, runs = self._checked(-9, "", "")
+        self.assertEqual([], runs)
+        self.assertEqual(-9, rec["returncode"])
+        self.assertEqual("rc=-9", rec["error"])
+
     def test_a_build_without_check_is_refused_loudly(self):
         with self.assertRaises(blis_cli.BlisCommandError) as e:
             self._checked(1, "", 'Error: unknown flag: --check')

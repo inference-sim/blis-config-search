@@ -176,23 +176,10 @@ ROUTING_MOVED = (
 # --- P/D disaggregation ------------------------------------------------------------------------
 #
 # A disaggregated run states TWO pools -- one `role: prefill`, one `role: decode` -- and BLIS
-# routes each request's prefill and decode to the matching pool. The constraints below are
-# BLIS's own, read from blis-vllm compat/build/pools.go (openPools) and blis-schemas
-# spec/deployment/validate.go, not inferred:
-#
-#   * `--prefill-instances` + `--decode-instances` must equal `--num-instances`: "in a
-#     disaggregated run every instance is a prefill or a decode instance, so the counts must
-#     add up" (pools.go:155). An instance with no role would run the first pool's engine.
-#   * A prefill pool REQUIRES `pd_transfer.connector`, and BLIS models only NIXL's handoff:
-#     NixlConnector / NixlPullConnector / NixlPushConnector, or a MultiConnector over one
-#     (RequireNIXLHandoff, pools.go:218).
-#   * The two pools must AGREE on `block_size` (a handoff moves whole blocks), on KV cache
-#     format, on `dp` (one replica factor applies to both pools) and on the speculative config
-#     (one draft width per run). Each disagreement is a hard refusal upstream, so they are
-#     checked here -- a refusal costs a whole sweep of identical errors otherwise.
-#   * blis-schemas refuses a prefill pool with no decode pool, a decode pool with no prefill
-#     pool, and a colocated pool alongside either (validate.go:499-506).
-#   * Pools never share a node, so a P/D run always spans >= 2 nodes and needs `cluster.fabric`.
+# routes each request's prefill and decode to the matching pool. What BLIS requires of them (the
+# instance counts add up, a NIXL handoff, the pools agree on dp, block size, cache format and
+# drafting) is its own start-up rule: run_one applies it with `blis run --check` before any run.
+# Pools never share a node, so a P/D run always spans >= 2 nodes and needs `cluster.fabric`.
 PD_ROLES = ("prefill", "decode")
 # Per-role layout/engine knobs, as `<role>_<knob>` candidate keys (prefill_tp, decode_block_size).
 # Flat rather than nested so a candidate dict stays one level deep, like every other config.
@@ -209,17 +196,6 @@ PD_DEPLOYMENT = ("pd_connector",)
 # BLIS prices only NIXL handoffs; the default is the plain connector llm-d deploys.
 NIXL_CONNECTORS = ("NixlConnector", "NixlPullConnector", "NixlPushConnector", "MultiConnector")
 DEFAULT_PD_CONNECTOR = "NixlConnector"
-# Knobs a P/D run must hold IDENTICAL across its two pools (see the module note above). Drafting
-# is NOT here: it is one configuration per run rather than a per-pool knob, so a per-role
-# drafting key is refused outright (PD_SPECULATIVE) and the folded `speculative` block is
-# compared separately.
-# Transcribed from blis-vllm's v0.32.0 compat/build/pools.go, not guessed: block_size (:172) and
-# dp (:188) are each checked on their own, and requireSameKVCacheFormat (:329) compares exactly
-# four cache-format fields. `quantization` was listed here and is NOT compared by any of them --
-# it is the weights' format, which a handoff never moves -- so a P/D sweep over it is legitimate.
-PD_MUST_MATCH = ("dp", "block_size", "cache_dtype", "mamba_cache_dtype",
-                 "mamba_ssm_cache_dtype", "mamba_cache_mode")
-
 # Candidate keys this runner refuses, with the reason (do not silently drop).
 # The scheduler and preemption victim are the engine's scheduling_policy, an engine-block key a sweep
 # states like any other; inference-sim removed the flags that restated it.
@@ -414,9 +390,6 @@ def classify_config(config, vocab, node_size=None, pool_offload=False):
                           f"block needs a disaggregated deployment (prefill/decode pools)")
     elif offload.get("cpu_bytes"):
         parallel = {**parallel, "offload": offload}
-    if cli.get("pd_transfer_contention") and not pd:
-        raise ConfigError("pd_transfer_contention: concurrent handoffs only exist in a disaggregated "
-                          "run, and the simulator refuses the flag on any other")
     if pd:
         parallel = {**parallel, "pd": pd}
     return parallel, engine, cli, router
@@ -439,9 +412,8 @@ def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, vocab, n
     """Resolve a disaggregated candidate into {role: {parallel, engine, instances}}, or {}.
 
     Each role's layout is the shared `parallel`/`engine` overridden by that role's own
-    `prefill_*`/`decode_*` keys, so a sweep states only what differs between the pools. Every
-    constraint BLIS would refuse later is checked here instead -- a per-run refusal costs the
-    whole sweep the same error (see the P/D note at the top of this module).
+    `prefill_*`/`decode_*` keys, so a sweep states only what differs between the pools. What
+    BLIS requires of the pools is refused by `blis run --check` (see the P/D note at the top).
     """
     if not _pd_requested(cli, pd_parallel, pd_engine):
         return {}
@@ -466,16 +438,8 @@ def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, vocab, n
     if pi < 1 or di < 1:
         raise ConfigError(f"prefill_instances={pi}, decode_instances={di}: each role needs at "
                           f"least one instance in a disaggregated run")
-    # BLIS checks this itself and refuses, but the message there names only the three numbers;
-    # raising it here lets the sweeper drop the combo with the reason recorded.
-    ni = cli.get("num_instances")
-    if ni is None:
-        cli["num_instances"] = ni = pi + di
-    elif int(ni) != pi + di:
-        raise ConfigError(
-            f"num_instances={ni}, but prefill_instances={pi} + decode_instances={di}={pi + di}: "
-            f"in a disaggregated run every instance is a prefill or a decode instance, so the "
-            f"counts must add up")
+    # The pools' instances are the run's; a --num-instances that disagrees is BLIS's to refuse (--check).
+    cli.setdefault("num_instances", pi + di)
     out = {}
     for role, instances in (("prefill", pi), ("decode", di)):
         par = {**{k: v for k, v in base_parallel.items() if k != "pd"}, **pd_parallel[role]}
@@ -492,17 +456,8 @@ def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, vocab, n
                 f"pool must fill whole {node_size}-GPU nodes")
         out[role] = {"parallel": par, "engine": eng, "instances": instances,
                      "footprint_gpus_per_instance": fp}
-    # The pools must agree on everything a handoff depends on. Each of these is a hard refusal
-    # upstream; checking them together means one clear message instead of a sweep of them.
-    for knob in PD_MUST_MATCH:
-        a = out["prefill"]["parallel"].get(knob, out["prefill"]["engine"].get(knob))
-        b = out["decode"]["parallel"].get(knob, out["decode"]["engine"].get(knob))
-        if a != b:
-            raise ConfigError(_pd_mismatch_reason(knob, a, b))
-    if out["prefill"]["engine"].get("speculative") != out["decode"]["engine"].get("speculative"):
-        raise ConfigError(
-            "the prefill and decode pools state different speculative configurations: one "
-            "speculative configuration applies to the whole run, so the pools must agree")
+    # What the pools must agree on (block size, cache format) is BLIS's start-up rule, applied
+    # by `blis run --check` before any run (run_one).
     connector = cli.pop("pd_connector", DEFAULT_PD_CONNECTOR)
     if connector not in NIXL_CONNECTORS:
         raise ConfigError(
@@ -510,26 +465,6 @@ def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, vocab, n
             f"{', '.join(NIXL_CONNECTORS)})")
     out["connector"] = connector
     return out
-
-
-def _pd_mismatch_reason(knob, a, b):
-    """Why BLIS refuses two pools that disagree on `knob` -- its own reason, not a generic one."""
-    why = {
-        "dp": "one replica factor applies to both pools, so their dp must match",
-        "block_size": "a P/D handoff moves whole KV blocks, so the pools must page identically",
-        "cache_dtype": "the handoff moves the prefill pool's KV representation into the decode "
-                       "pool's blocks with no conversion modelled, so the cache formats must agree",
-        # No `quantization` entry: requireSameKVCacheFormat compares cache_dtype and the three
-        # mamba_* fields and does NOT compare quantization, so PD_MUST_MATCH dropped it. A reason
-        # for a knob that is never checked would be dead text.
-        "mamba_cache_dtype": "requireSameKVCacheFormat compares the recurrent cache format too, "
-                             "and the handoff moves those pages without conversion",
-        "mamba_ssm_cache_dtype": "requireSameKVCacheFormat compares the SSM cache format too, and "
-                                 "the handoff moves those pages without conversion",
-        "mamba_cache_mode": "requireSameKVCacheFormat compares the recurrent cache mode, which "
-                            "decides the page layout the handoff has to move",
-    }.get(knob, "BLIS requires the two pools to agree on this")
-    return (f"the prefill pool states {knob}={a!r} and the decode pool {knob}={b!r}: {why}")
 
 
 def pd_total_gpus(pd):
@@ -2079,11 +2014,16 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
         cmd = build_cmd(blis, sim_catalog, sim_registry, scenarios_dir, scenario_name, workload,
                         num_requests, seed, horizon, defaults, cli, shape)
     t0 = time.time()
-    try:
-        pr = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=sim_env(data_override))
-        stdout, stderr, rc = pr.stdout, pr.stderr, pr.returncode
-    except subprocess.TimeoutExpired:
-        stdout, stderr, rc = "", "timeout", -1
+    # The start-up rules first (blis run/replay --check): a candidate BLIS refuses is refused with the
+    # message a full run gives, and no simulation is started for it.
+    rc, checked, stderr = blis_cli.check(cmd, timeout, sim_env(data_override))
+    stdout = ""
+    if rc == blis_cli.CHECK_VALID:
+        try:
+            pr = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=sim_env(data_override))
+            stdout, stderr, rc = pr.stdout, pr.stderr, pr.returncode
+        except subprocess.TimeoutExpired:
+            stdout, stderr, rc = "", "timeout", -1
     invalid = result_invalid(blis, stdout) if rc == 0 else None
     doc = _result_doc(stdout) if rc == 0 and not invalid else None
     metrics = parse_metrics(stdout) if rc == 0 and not invalid else {}
@@ -2091,7 +2031,8 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     findings = rule_findings_record(doc) if doc is not None else None
     refusing = findings_of(findings, REFUSING_SEVERITY)
     if rc != 0:
-        error = _failure_line(stderr) or f"rc={rc}"
+        error = (_failure_line(stderr) or ("level=fatal msg=" + json.dumps(checked["refusals"][0])
+                                           if not checked["valid"] and checked["refusals"] else f"rc={rc}"))
     elif invalid:
         error = f"Result refused: {invalid}"
     elif refusing:

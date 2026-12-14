@@ -834,13 +834,15 @@ class ValidatorRejects(unittest.TestCase):
                             "engine": {"speculative": {"num_spec_tokens": [3]}}}])
         self.assertTrue(any("needs both method and num_spec_tokens" in e for e in self.errs(bad)))
 
-    def test_pd_pools_must_share_dp(self):
-        bad = spec()
-        bad["scenario"]["gpus"] = 64
-        bad["sweeps"] = [{"name": "s", "prefill-instances": [2], "decode-instances": [2],
-                          "prefill": {"parallel": {"tp": [8], "dp": [2]}},
-                          "decode": {"parallel": {"tp": [8], "dp": [1]}}}]
-        self.assertTrue(any("ONE replica factor" in e for e in self.errs(bad)))
+    def test_pd_pools_may_differ_in_dp(self):
+        """BLIS sizes each pool by its own data-parallel group (engines/vllm/core/build/pools.go), so
+        a sweep whose pools differ in dp is the simulator's to accept, not refused here."""
+        ok = spec()
+        ok["scenario"]["gpus"] = 48
+        ok["sweeps"] = [{"name": "s", "prefill-instances": [2], "decode-instances": [2],
+                         "prefill": {"parallel": {"tp": [8], "dp": [2]}},
+                         "decode": {"parallel": {"tp": [8], "dp": [1]}}}]
+        self.assertFalse(any("replica factor" in e for e in self.errs(ok)), self.errs(ok))
 
     def test_shared_engine_takes_a_single_value(self):
         bad = spec()
@@ -3888,31 +3890,22 @@ class PdRunner(unittest.TestCase):
         self.assertEqual(64, run_blis.pd_total_gpus(pd))
         self.assertEqual(8, cli["num_instances"], "num_instances is derived from the two counts")
 
-    def test_counts_must_add_up_to_num_instances(self):
-        with self.assertRaises(run_blis.ConfigError) as e:
-            run_blis.classify_config(self.cfg(num_instances=7), V.knob_vocabulary(BLIS))
-        self.assertIn("must add up", str(e.exception))
+    def test_counts_that_do_not_add_up_are_left_to_the_start_up_check(self):
+        """blis run --check refuses them with BLIS's own reason ("the counts must add up")."""
+        _p, _e, cli, _r = run_blis.classify_config(self.cfg(num_instances=7), V.knob_vocabulary(BLIS))
+        self.assertEqual(7, cli["num_instances"])
 
     def test_pool_without_counterpart_is_refused(self):
         with self.assertRaises(run_blis.ConfigError):
             run_blis.classify_config({"prefill_instances": 2, "prefill_tp": 8}, V.knob_vocabulary(BLIS))
 
-    def test_pools_must_agree_on_dp(self):
-        with self.assertRaises(run_blis.ConfigError) as e:
-            run_blis.classify_config(self.cfg(prefill_dp=2, decode_dp=1,
-                                              prefill_instances=1, decode_instances=1), V.knob_vocabulary(BLIS))
-        self.assertIn("replica factor", str(e.exception))
-
-    def test_pools_must_agree_on_block_size(self):
-        with self.assertRaises(run_blis.ConfigError) as e:
-            run_blis.classify_config(self.cfg(prefill_block_size=64, decode_block_size=16), V.knob_vocabulary(BLIS))
-        self.assertIn("whole KV blocks", str(e.exception))
-
-    def test_pools_must_agree_on_cache_dtype(self):
-        with self.assertRaises(run_blis.ConfigError) as e:
-            run_blis.classify_config(self.cfg(prefill_cache_dtype="fp8",
-                                              decode_cache_dtype="auto"), V.knob_vocabulary(BLIS))
-        self.assertIn("cache formats must agree", str(e.exception))
+    def test_what_the_pools_must_agree_on_is_left_to_the_start_up_check(self):
+        """BLIS refuses pools that page or cache differently at start-up, and lets their dp differ
+        (engines/vllm/core/build/pools.go); the runner keeps no copy of either rule."""
+        for over in ({"prefill_dp": 2, "decode_dp": 1}, {"prefill_block_size": 64, "decode_block_size": 16},
+                     {"prefill_cache_dtype": "fp8", "decode_cache_dtype": "auto"}):
+            par, _e, _c, _r = run_blis.classify_config(self.cfg(**over), V.knob_vocabulary(BLIS))
+            self.assertIn("pd", par, over)
 
     def test_only_nixl_connectors_are_accepted(self):
         with self.assertRaises(run_blis.ConfigError) as e:
@@ -4915,18 +4908,18 @@ class Refusals(unittest.TestCase):
 
     def test_the_validator_rejects_a_sweep_whose_every_arm_the_runner_refuses(self):
         doc = spec(sweeps=[{"name": "s", "prefill-instances": [1], "decode-instances": [1],
-                            "prefill": {"parallel": {"tp": [8]}, "engine": {"block_size": [16]}},
-                            "decode": {"parallel": {"tp": [8]}, "engine": {"block_size": [32]}}}])
+                            "prefill": {"parallel": {"tp": [4], "dp": [3]}},
+                            "decode": {"parallel": {"tp": [4]}}}])
         errs = V.validate(doc, BLIS, ROUTING)
-        self.assertTrue(any("refuses every arm" in e and "block_size" in e for e in errs), errs)
+        self.assertTrue(any("refuses every arm" in e and "straddles" in e for e in errs), errs)
 
     def test_the_validator_only_notes_a_partly_refused_sweep(self):
-        doc = spec(sweeps=[{"name": "s", "prefill-instances": [1], "decode-instances": [1],
-                            "prefill": {"parallel": {"tp": [8]}, "engine": {"block_size": [16, 32]}},
-                            "decode": {"parallel": {"tp": [8]}, "engine": {"block_size": [32]}}}])
+        doc = spec(sweeps=[{"name": "s", "prefill-instances": [1], "decode-instances": [1, 3],
+                            "prefill": {"parallel": {"tp": [4], "dp": [1, 3]}},
+                            "decode": {"parallel": {"tp": [4]}}}])
         self.assertEqual([], [e for e in V.validate(doc, BLIS, ROUTING) if "refuses" in e])
         notes = V.refusal_notes(doc, BLIS)
-        self.assertTrue(any("1 of 2" in n and "block_size" in n for n in notes), notes)
+        self.assertTrue(any("1 of 2" in n and "straddles" in n for n in notes), notes)
 
 
 class InteractivityAndFigures(unittest.TestCase):
@@ -5622,10 +5615,12 @@ class SimulatorSwitches(unittest.TestCase):
             self.assertEqual(expect, "--pd-transfer-contention" in cmd)
             self.assertNotIn(str(value), cmd, "a switch takes no value")
 
-    def test_contention_on_a_colocated_run_is_refused(self):
-        with self.assertRaises(run_blis.ConfigError):
-            run_blis.classify_config({"tp": 8, "num_instances": 2, "pd_transfer_contention": True},
-                                     settings.vocabulary(BLIS), 8)
+    def test_contention_on_a_colocated_run_is_left_to_the_start_up_check(self):
+        """blis run --check refuses it ("--pd-transfer-contention needs a disaggregated run"); a value
+        that is no switch is still the runner's to refuse."""
+        _p, _e, cli, _r = run_blis.classify_config({"tp": 8, "num_instances": 2, "pd_transfer_contention": True},
+                                                   settings.vocabulary(BLIS), 8)
+        self.assertTrue(cli["pd_transfer_contention"])
         with self.assertRaises(run_blis.ConfigError):
             run_blis.classify_config({"tp": 8, "num_instances": 2, "pd_transfer_contention": "yes"},
                                      settings.vocabulary(BLIS), 8)

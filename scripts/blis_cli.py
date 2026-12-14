@@ -280,19 +280,47 @@ def registered_kinds(blis):
     return sorted(k.strip() for k in m.group(1).split(",") if k.strip())
 
 
-def engine_refusal(blis, scenario_text, word=None, timeout=120):
-    """What the engine says when it opens the scenario, as its last stderr line, or None if it opens.
+CHECK_VALID, CHECK_REFUSED, CHECK_COULD_NOT_RUN = 0, 1, 2
 
-    `blis fields --scenario` builds the engine the scenario names, so a setting the engine cannot model
-    (an eviction policy it does not simulate) is refused here, as it would be by a run. With `word`, a
-    refusal that does not mention it is not this check's and returns None.
+
+def check(cmd, timeout=120, env=None):
+    """(exit status, check document, stderr) of `cmd` (a `blis run` or `blis replay` command line) with
+    --check: every start-up rule a full run applies, and no simulated step. The document is
+    {"valid", "refusals", "warnings"}; the status is 0 valid, 1 refused, 2 could not run, and -1 with
+stderr "timeout" when the check outlived `timeout`. Raises
+    BlisCommandError when the binary prints no check document (a build before --check).
+    """
+    try:
+        pr = subprocess.run([*cmd, "--check"], capture_output=True, text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        return -1, {"valid": False, "refusals": [], "warnings": []}, "timeout"
+    except OSError as e:
+        raise BlisCommandError(f"`{' '.join(cmd[:2])} --check`: {e}") from e
+    try:
+        doc = json.loads(pr.stdout)
+    except ValueError:
+        doc = None
+    if not (isinstance(doc, dict) and isinstance(doc.get("valid"), bool) and isinstance(doc.get("refusals"), list)
+            and pr.returncode in (CHECK_VALID, CHECK_REFUSED, CHECK_COULD_NOT_RUN)):
+        raise BlisCommandError(f"`{' '.join(cmd[:2])} --check` printed no check document (exit "
+                               f"{pr.returncode}): {_stderr(pr)}; BLIS v0.25.0 or later has --check")
+    return pr.returncode, doc, pr.stderr or ""
+
+
+def engine_refusal(blis, scenario_text, word=None, timeout=120):
+    """Why `blis run --check` refuses the scenario, or None when it is valid.
+
+    The check applies every start-up rule of a run, so a setting the engine cannot model (an eviction
+    policy it does not simulate) is refused as a run would refuse it. With `word`, a refusal that does
+    not mention it is not this check's and returns None.
     """
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         with open(os.path.join(d, "probe.yaml"), "w", encoding="utf-8") as f:
             f.write(scenario_text)
-        pr = _run(blis, ["fields", "--scenario", "probe.yaml", "--scenarios", d], timeout)
-    if pr.returncode == 0:
+        rc, doc, _err = check([blis, "run", "--scenario", "probe.yaml", "--scenarios", d, "--num-requests", "1"],
+                              timeout)
+    if rc == CHECK_VALID:
         return None
-    line = _stderr(pr)
-    return line if word is None or word in (pr.stderr or "") else None
+    line = (doc["refusals"] or [""])[0]
+    return line if word is None or word in line else None

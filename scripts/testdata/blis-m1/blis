@@ -35,6 +35,21 @@ def main(argv):
         doc = read(f"fields-{kind}.json")
         print(json.dumps(doc))
         return
+    if args[:1] in (["run"], ["replay"]) and "--check" in args:
+        # blis run/replay --check (inference-sim#3012): the fixture passes every start-up rule,
+        # except for a scenario that carries the refusal marker below.
+        text = ""
+        if "--scenario" in args and "--scenarios" in args:
+            with open(os.path.join(args[args.index("--scenarios") + 1], args[args.index("--scenario") + 1]),
+                      encoding="utf-8") as f:
+                text = f.read()
+        if "REFUSED-AT-STARTUP" in text:
+            msg = "refused at start-up by the test fixture"
+            print(f'level=fatal msg="{msg}"', file=sys.stderr)
+            print(json.dumps({"valid": False, "refusals": [msg], "warnings": []}))
+            sys.exit(1)
+        print(json.dumps({"valid": True, "refusals": [], "warnings": []}))
+        return
     if args == ["metrics"]:
         print(json.dumps(read("metrics.json")))
         return

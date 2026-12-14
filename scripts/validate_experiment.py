@@ -371,8 +371,7 @@ def _check_gpu_math_colocated(sweep, gpus, where, errs, node_size=None):
 def _check_gpu_math_pd(sweep, gpus, where, errs):
     """A disaggregated sweep's budget counts BOTH pools: prefill GPUs + decode GPUs == gpus.
 
-    BLIS additionally requires the two pools to agree on dp (one replica factor applies to
-    both) and refuses pools that share a node, so this also checks what it can of that.
+    What BLIS requires of the two pools is its own start-up rule (`blis run --check`, run_one).
     """
     pf_i = sweep.get("prefill-instances") or []
     dc_i = sweep.get("decode-instances") or []
@@ -380,12 +379,6 @@ def _check_gpu_math_pd(sweep, gpus, where, errs):
         return
     pf_par = ((sweep.get("prefill") or {}).get("parallel")) or {}
     dc_par = ((sweep.get("decode") or {}).get("parallel")) or {}
-    pf_dp = pf_par.get("dp", [1])
-    dc_dp = dc_par.get("dp", [1])
-    if _is_list(pf_dp) and _is_list(dc_dp) and sorted(map(str, pf_dp)) != sorted(map(str, dc_dp)):
-        errs.append(f"{where}: the prefill pool sweeps dp {list(pf_dp)} and the decode pool "
-                    f"dp {list(dc_dp)}; BLIS applies ONE replica factor to both pools, so "
-                    f"their dp must match")
     ok = []
     for pfp in _parallel_combos(pf_par):
         for dfp in _parallel_combos(dc_par):
@@ -1361,7 +1354,7 @@ def _acceptance_k_mismatch_errors(spec):
 
 
 def offload_policy_errors(spec, blis, fields=None, catalog=None):
-    """Ask the engine whether it models each eviction policy a spec names (`blis fields --scenario` opens it),
+    """Ask the engine whether it models each eviction policy a spec names (`blis run --check` applies its rules),
     on a probe scenario of the spec's own model and hardware. The policy names belong to the engine (CFG-3).
 
     The probe's packaging is the catalog's where it fixes one (and then the scenario states nothing,

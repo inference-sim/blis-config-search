@@ -4,6 +4,7 @@
 Run: python3 -I scripts/test_offload.py
 """
 import copy
+import json
 import os
 import sys
 import unittest
@@ -65,21 +66,27 @@ class SizesAndValidation(unittest.TestCase):
 
 
 def fake_engine(directory, refuses, min_tp=1, packaging=None):
-    """A simulator that opens every scenario except one naming a policy in `refuses` or one with tp below `min_tp`.
-    With `packaging`, a scenario that states `gpus_per_node: N` for another N is refused for its packaging."""
+    """A simulator whose `run --check` passes every scenario except one naming a policy in `refuses` or one
+    with tp below `min_tp`. With `packaging`, a scenario that states `gpus_per_node: N` for another N is
+    refused for its packaging."""
     import stat
     path = os.path.join(directory, "blis-fake")
     real = BLIS
+
+    def refuse(msg):
+        doc = json.dumps({"valid": False, "refusals": [msg], "warnings": []})
+        return f"    echo '{doc}'; exit 1\n"
     with open(path, "w") as f:
         f.write(f"#!/bin/sh\n"
-                f"if [ \"$1\" = fields ] && [ \"$2\" = --scenario ] && grep -q eviction_policy \"$5/$3\"; then\n"
+                f"if [ \"$1\" = run ] && [ \"$2\" = --scenario ] && grep -q eviction_policy \"$5/$3\"; then\n"
                 f"  if [ {min_tp} -gt \"$(sed -n 's/^ *tp: *//p' \"$5/$3\" | head -1)\" ]; then\n"
-                f"    echo 'Error: the model does not fit at this tp' >&2; exit 1\n  fi\n"
+                + refuse("the model does not fit at this tp") + "  fi\n"
                 + (f"  if grep -q 'gpus_per_node:' \"$5/$3\" && ! grep -q 'gpus_per_node: {packaging}$' \"$5/$3\"; then\n"
-                   f"    echo 'Error: cluster: gpus_per_node contradicts the catalog' >&2; exit 1\n  fi\n" if packaging else "") +
+                   + refuse("cluster: gpus_per_node contradicts the catalog") + "  fi\n" if packaging else "") +
                 f"  if grep -q 'eviction_policy: \"{refuses}\"' \"$5/$3\"; then\n"
-                f"    echo 'Error: offloading: eviction_policy \"{refuses}\" is not modelled, only lru' >&2; exit 1\n"
-                f"  fi\n  exit 0\nfi\nexec {real} \"$@\"\n")
+                + refuse(f"offloading: eviction_policy {refuses} is not modelled, only lru") +
+                "  fi\n  echo '{\"valid\": true, \"refusals\": [], \"warnings\": []}'; exit 0\nfi\n"
+                f"exec {real} \"$@\"\n")
     os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR)
     return path
 

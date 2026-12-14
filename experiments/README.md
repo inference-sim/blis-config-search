@@ -625,12 +625,13 @@ varies the P/D policy (the router file). The budget counts both pools together.
   router: {endpoint_picker_config: [pd-always.yaml, pd-prefix-based.yaml]}
 ```
 
-BLIS imposes real constraints on P/D, all checked before any run:
+BLIS imposes real constraints on P/D. The runner applies them with `blis run --check` before any
+run, so a refused arm is reported with BLIS's own reason and never simulated:
 
 - `prefill-instances` + `decode-instances` must equal the total instance count — every instance
   has a role.
-- The two pools must **agree** on `dp` (one replica factor applies to both), `block_size` (a
-  handoff moves whole KV blocks), and KV cache format.
+- The two pools must **agree** on `block_size` (a handoff moves whole KV blocks) and KV cache
+  format. Their `dp` may differ: each pool is sized by its own data-parallel group.
 - Drafting is **one configuration per run**, not per pool.
 - A pool's `engine:` block merges field by field over the shared engine, so a nested block such
   as `compilation` keeps the fields the pool does not state. `speculative` (or a runner-level

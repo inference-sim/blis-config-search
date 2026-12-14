@@ -822,7 +822,7 @@ class EmbeddedData(unittest.TestCase):
         Done.stdout = stdout
 
         def fake(cmd, **k):
-            if cmd[1:2] in (["run"], ["replay"]):
+            if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd:
                 seen.append(cmd)
                 return Done()
             return real(cmd, **k)
@@ -847,6 +847,60 @@ class EmbeddedData(unittest.TestCase):
         self.assertNotIn("--catalog", seen[0])
         self.assertNotIn("--registry", seen[0])
         self.assertNotIn("catalog", rec["pinned_stack"])
+
+    def _checked(self, check_rc, check_out, check_err=""):
+        """run_one with `blis ... --check` answering (check_rc, check_out): (record, full runs started)."""
+        runs = []
+        real = run_blis.subprocess.run
+
+        class Done:
+            def __init__(self, rc, out, err):
+                self.returncode, self.stdout, self.stderr = rc, out, err
+
+        def fake(cmd, **k):
+            if cmd[1:2] in (["run"], ["replay"]):
+                if "--check" in cmd:
+                    return Done(check_rc, check_out, check_err)
+                runs.append(cmd)
+                return Done(0, "", "")
+            return real(cmd, **k)
+        run_blis.subprocess.run = fake
+        try:
+            d = tempfile.mkdtemp()
+            cat = os.path.join(d, "catalog")
+            os.makedirs(os.path.join(cat, "workloads"))
+            with open(os.path.join(cat, "workloads", "chatbot.yaml"), "w") as f:
+                f.write("prompt:\n  tokens: 100\n  tokens_stdev: 10\n  tokens_min: 1\n  tokens_max: 200\n"
+                        "output:\n  tokens: 50\n  tokens_stdev: 5\n  tokens_min: 1\n  tokens_max: 100\n")
+            rec = run_blis.run_one(FIXTURE_BLIS, cat, "/reg", d, "m", "h100", "0.32.0", "chatbot", 10, 0,
+                                   None, {"tp": 8, "concurrency": 4}, gpus_per_node=8)
+        finally:
+            run_blis.subprocess.run = real
+        return rec, runs
+
+    def test_a_candidate_the_start_up_check_refuses_is_never_simulated(self):
+        msg = 'scenario "m-h100-x.yaml" pages the prefill pool in 64-token blocks'
+        rec, runs = self._checked(1, json.dumps({"valid": False, "refusals": [msg], "warnings": []}),
+                                  f'time="t" level=fatal msg="{msg.replace(chr(34), chr(92) + chr(34))}"\n')
+        self.assertEqual([], runs, "a refused candidate must not start a simulation")
+        outcome, refusal = run_blis.outcome_of(rec)
+        self.assertEqual("refused", outcome)
+        self.assertEqual("scenario pages the prefill pool in 64-token blocks", refusal["reason"])
+
+    def test_a_refusal_with_no_log_line_takes_the_check_documents_reason(self):
+        rec, runs = self._checked(1, json.dumps({"valid": False, "refusals": ["no such pool"], "warnings": []}))
+        self.assertEqual([], runs)
+        self.assertEqual(("refused", "no such pool"), (run_blis.outcome_of(rec)[0], run_blis.outcome_of(rec)[1]["reason"]))
+
+    def test_a_valid_candidate_is_simulated(self):
+        _rec, runs = self._checked(0, json.dumps({"valid": True, "refusals": [], "warnings": []}))
+        self.assertEqual(1, len(runs))
+        self.assertNotIn("--check", runs[0])
+
+    def test_a_build_without_check_is_refused_loudly(self):
+        with self.assertRaises(blis_cli.BlisCommandError) as e:
+            self._checked(1, "", 'Error: unknown flag: --check')
+        self.assertIn("--check", str(e.exception))
 
     def test_the_row_records_the_simulator_its_result_names(self):
         """The binary's own version and commit, from the Result's revisions block (#158)."""
@@ -1380,7 +1434,7 @@ class SeparateDrafter(unittest.TestCase):
             returncode, stdout, stderr = 0, "", ""
 
         def fake(cmd, **k):
-            if cmd[1:2] == ["run"]:
+            if cmd[1:2] == ["run"] and "--check" not in cmd:
                 seen.append(cmd)
                 return Done()
             return real(cmd, **k)
@@ -1553,7 +1607,7 @@ class PredictedMemory(unittest.TestCase):
             stdout = json.dumps(doc)
 
         def fake(cmd, **k):
-            return Done() if cmd[1:2] in (["run"], ["replay"]) else real(cmd, **k)
+            return Done() if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd else real(cmd, **k)
         run_blis.subprocess.run = fake
         try:
             with tempfile.TemporaryDirectory() as d:
@@ -1631,7 +1685,7 @@ class SkippedRuleFindings(unittest.TestCase):
             stdout = json.dumps(doc)
 
         def fake(cmd, **k):
-            return Done() if cmd[1:2] in (["run"], ["replay"]) else real(cmd, **k)
+            return Done() if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd else real(cmd, **k)
         run_blis.subprocess.run = fake
         try:
             with tempfile.TemporaryDirectory() as d:
@@ -1791,7 +1845,7 @@ class ServerSeries(unittest.TestCase):
             stdout = json.dumps(doc)
 
         def fake(cmd, **k):
-            if cmd[1:2] in (["run"], ["replay"]):
+            if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd:
                 seen.append(cmd)
                 return Done()
             return real(cmd, **k)

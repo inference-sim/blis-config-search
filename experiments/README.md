@@ -182,11 +182,12 @@ whose deployment schema lets a pool state its own offload (blis-substrate#307); 
 The validator reads every name from the simulator it is given with `--blis` (or `$BLIS`):
 engine settings from `blis fields --scenario` (on a probe of the spec's model and hardware), the engine's field list at the release that
 binary runs, and pool-layout keys from `blis schema deployment`. This repository keeps no list of
-settings (CFG-3). A typo fails before any run, and the message suggests the right name. Four
-engine-block names differ from vLLM's (`cache_dtype` for `kv_cache_dtype`, `cudagraph_mode` for
+settings (CFG-3). A typo fails before any run, and the message suggests the right name. Some
+spec names differ from vLLM's (`cache_dtype` for `kv_cache_dtype`, `cudagraph_mode` for
 `compilation_config.cudagraph_mode`, and the `speculative` block's `method` and
-`num_spec_tokens`); `scripts/settings.py` maps them to their field-list entries until the engine
-block takes vLLM's names.
+`num_spec_tokens`); `scripts/settings.py` maps them to their field-list entries. Where each field
+is written in the scenario is the field list's `write_as`: an engine setting, an environment
+variable, the pool layout, a run option, or nothing. Only the first two are engine settings here.
 
 A swept setting that the field list marks `proven_inert` or `inert_unproven` is refused: every
 arm of the sweep would report the same number. The message quotes the field list's evidence.

@@ -53,6 +53,8 @@ COEFFICIENTS = ["cost-model-primitives", "cost-model-collectives", "cost-model-h
 # does not resolve ("its acceptance does not resolve: ... state one"). So a spec-decode run must
 # also carry the selectors -- see SPECULATIVE_CLI.
 SCENARIO_SPECULATIVE = ("speculative_method", "num_speculative_tokens", "speculative_draft_model")
+# The spec's `speculative` fields these fold into; an engine whose field list lacks them takes no fold.
+SPECULATIVE_FOLD = ("speculative.method", "speculative.num_spec_tokens", "speculative.draft_model")
 # Acceptance selectors / overrides. These are CLI, not scenario: they describe the WORKLOAD's
 # acceptance behaviour, not the deployment.
 SPECULATIVE_CLI = {"speculative_category": "--speculative-category",
@@ -101,8 +103,13 @@ def ask_field_list(blis, catalog, sc):
     def probe():
         stated = (sc.get("cluster") or {}).get("gpus_per_node")
         fixed = blis_cli.chip_packaging(blis, sc.get("hardware"), catalog)["gpus_per_node"]
-        engine = dict(engine_defaults(), **(sc.get("engine") or {}))
+        # No field list yet, so the probe writes the runner's defaults and the shared settings the
+        # spec names as the engine does; a setting under one of the spec's own names waits for the list.
+        aliases = settings.renames_for(settings.ENGINE_KIND)
+        engine = {k: v for k, v in (sc.get("engine") or {}).items()
+                  if k not in aliases and not any(a.startswith(k + ".") for a in aliases)}
         if settings.ENGINE_KIND == "vllm":
+            engine = dict(ENGINE_DEFAULTS, **engine)
             engine.setdefault("block_size", default_block_size(catalog, sc.get("model"), sc.get("hardware")))
         node = int(fixed or stated or 1)
         return scenario_yaml(sc.get("model"), sc.get("hardware"), {"tp": node, "pp": 1, "dp": 1}, engine,
@@ -130,9 +137,9 @@ DEFAULT_FABRIC = "ib-400g"   # InfiniBand NDR 400 Gb/s; the standard H100 multi-
 ENGINE_DEFAULTS = {"max_model_len": 32768}
 
 
-def engine_defaults():
-    """The settings the runner states for the engine kind in use: vLLM's mandatory window; none for SGLang."""
-    return dict(ENGINE_DEFAULTS) if settings.ENGINE_KIND == "vllm" else {}
+def engine_defaults(vocab):
+    """The settings the runner states, each where the engine's field list has the field (vLLM's mandatory window)."""
+    return {k: v for k, v in ENGINE_DEFAULTS.items() if k in vocab.place}
 # A DSA sparse-MLA model's indexer runs on 64-token kernel blocks, so a stated block_size must be a
 # multiple of 64 or the engine refuses the layout at startup (blis-latency-kernel sparse_mla.go,
 # `dsaBlockSize`). vLLM v0.31.0 picks 64 for these models for the same reason.
@@ -246,21 +253,6 @@ class ConfigError(ValueError):
 SCENARIO_OFFLOAD = frozenset({"offload_cpu_bytes", "offload_eviction_policy", "offload_tiers", "offload_p2p"})
 
 
-def merge_nested(base, over):
-    """`over` laid on `base`, a nested block merged field by field rather than replaced whole.
-
-    A block neither side overrides is shared with `base`, not copied (resolve_pd relies on that for
-    `speculative`: the method the runner fills in later reaches both pools).
-    """
-    out = dict(base)
-    for key, value in over.items():
-        if isinstance(value, dict) and isinstance(out.get(key), dict):
-            out[key] = merge_nested(out[key], value)
-        else:
-            out[key] = value
-    return out
-
-
 def classify_config(config, vocab, node_size=None, pool_offload=False):
     """Split a candidate into (parallel, engine, cli, router); raise ConfigError on unknown keys.
 
@@ -278,7 +270,7 @@ def classify_config(config, vocab, node_size=None, pool_offload=False):
     dict, holding each role's resolved layout and engine. See the P/D note at the top of this
     module for the constraints BLIS enforces on it.
     """
-    parallel, engine, cli, router = dict(PARALLEL_DEFAULTS), engine_defaults(), {}, {}
+    parallel, engine, cli, router = dict(PARALLEL_DEFAULTS), engine_defaults(vocab), {}, {}
     spec = {}
     pd_parallel = {r: {} for r in PD_ROLES}
     pd_engine = {r: {} for r in PD_ROLES}
@@ -294,12 +286,12 @@ def classify_config(config, vocab, node_size=None, pool_offload=False):
             # A block is copied: the runner fills its fields (speculative.method) per run.
             engine[k] = dict(v) if isinstance(v, dict) else v
         elif k in SCENARIO_SPECULATIVE:
-            if settings.ENGINE_KIND != "vllm":
-                # These three keys fold into vLLM's nested `speculative` block, which no other engine
-                # takes; folding them would hand SGLang a block it refuses, one run at a time.
+            if not set(SPECULATIVE_FOLD) <= set(vocab.place):
+                # These three keys fold into the spec's `speculative` block, which only an engine whose
+                # field list has its fields takes; folding them elsewhere hands the engine a block it refuses.
                 own = sorted(n for n in vocab.engine_names() if n.startswith("speculative_"))
                 raise ConfigError(
-                    f"{k!r}: the runner's drafting keys are vLLM's; a {settings.ENGINE_KIND} sweep states "
+                    f"{k!r}: the runner's drafting keys are vLLM's; a {vocab.kind} sweep states "
                     f"drafting in the engine's own settings ("
                     f"{', '.join(own) if own else 'none are listed by ' + vocab.source}), "
                     f"each as the engine names it")
@@ -388,7 +380,7 @@ def classify_config(config, vocab, node_size=None, pool_offload=False):
             f"per-instance footprint tp*pp*dp={fp} spans {fp / node_size:.2g} nodes: a "
             f"multi-node instance must fill whole {node_size}-GPU nodes (use a footprint that "
             f"is a multiple of {node_size}, or scale out with num_instances instead)")
-    pd = resolve_pd(cli, pd_parallel, pd_engine, parallel, engine, node_size)
+    pd = resolve_pd(cli, pd_parallel, pd_engine, parallel, engine, vocab, node_size)
     if pd:
         # One block for both pools is the default; a pool's own keys replace it for that pool, and a
         # size of 0 is a pool with no tier. A pool that runs a tier carries NIXL beside it as a
@@ -443,7 +435,7 @@ def _pd_requested(cli, pd_parallel, pd_engine):
                 or any(pd_parallel.values()) or any(pd_engine.values()))
 
 
-def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, node_size=None):
+def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, vocab, node_size=None):
     """Resolve a disaggregated candidate into {role: {parallel, engine, instances}}, or {}.
 
     Each role's layout is the shared `parallel`/`engine` overridden by that role's own
@@ -490,7 +482,7 @@ def resolve_pd(cli, pd_parallel, pd_engine, base_parallel, base_engine, node_siz
         # The shared `speculative` block is already folded into base_engine; a per-role override
         # of it is refused above (one draft width per run). Every other nested block (`eplb`,
         # `dbo`, ...) merges field by field, as the scenario's block and a sweep's do.
-        eng = merge_nested(base_engine, pd_engine[role])
+        eng = settings.merge(base_engine, pd_engine[role], vocab)
         # pp>1 is priced from kernel v0.5.0 on each side of a disaggregated run too; see the
         # colocated site in classify_config for what moved and what still refuses.
         fp = footprint_gpus(par)
@@ -1558,7 +1550,7 @@ def _pool_offload_block(off):
 
 
 def _pd_scenario_yaml(model, hardware, pd, name, block, fabric, router,
-                      node_size, states_node_size, acceptance=None, routing=None):
+                      node_size, states_node_size, acceptance=None, routing=None, kind=None):
     """Render a DISAGGREGATED Scenario+Deployment: one pool per role plus `pd_transfer`.
 
     Pools never share a node (blis-vllm places each role on its own nodes and asserts they do
@@ -1588,7 +1580,7 @@ def _pd_scenario_yaml(model, hardware, pd, name, block, fabric, router,
     return f"""kind: Scenario
 name: {name}
 engine:
-  kind: {settings.ENGINE_KIND}
+  kind: {kind}
 model: {model}
 coefficients: [{", ".join(COEFFICIENTS + (["cost-model-offload-tiers"] if any_offload else []))}]{_pin_block("acceptance", acceptance)}{_pin_block("routing", routing)}
 cluster:
@@ -1605,75 +1597,15 @@ pd_transfer:
 """
 
 
-# The engine block takes vLLM's own names from the pin at inference-sim PR 5 on (the M2 field list): the
-# settings that moved are written under the argument or config object vLLM gives them, and the earlier
-# names are refused ("engine key \"cudagraph_mode\" is now \"compilation_config.cudagraph_mode\"").
-# The run record keeps the sweep's own names; the move happens once, where the scenario is rendered.
-# TEMPORARY copy of the accuracy dashboard's table (settings.VLLM_BLOCK_MOVES) until blis-vllm#93.
-VLLM_BLOCK_MOVES = (
-    ("cudagraph_mode", "compilation_config.cudagraph_mode"),
-    ("decoder_replay_cudagraph_capture_sizes", "compilation_config.decoder_replay_cudagraph_capture_sizes"),
-    ("custom_ops", "compilation_config.custom_ops"),
-    ("use_trtllm_attention", "attention_config.use_trtllm_attention"),
-    ("mla_prefill_backend", "attention_config.mla_prefill_backend"),
-    ("indexer_kv_dtype", "attention_config.indexer_kv_dtype"),
-    ("cache_dtype", "kv_cache_dtype"),
-    ("dbo.enable_dbo", "enable_dbo"),
-    ("dbo.dbo_decode_token_threshold", "dbo_decode_token_threshold"),
-    ("dbo.dbo_prefill_token_threshold", "dbo_prefill_token_threshold"),
-    ("eplb.enable_eplb", "enable_eplb"),
-    ("eplb.num_redundant_experts", "eplb_config.num_redundant_experts"),
-    ("eplb.window_size", "eplb_config.window_size"),
-    ("eplb.step_interval", "eplb_config.step_interval"),
-    ("kv_events.enable_kv_cache_events", "kv_events_config.enable_kv_cache_events"),
-    ("kv_events.publisher", "kv_events_config.publisher"),
-    ("kv_events.topic", "kv_events_config.topic"),
-    ("speculative.method", "speculative_config.method"),
-    ("speculative.num_spec_tokens", "speculative_config.num_speculative_tokens"),
-    ("speculative.draft_model", "speculative_config.model"),
-    ("speculative.kv_cache_dtype", "speculative_config.kv_cache_dtype"),
-    ("speculative.draft_sample_method", "speculative_config.draft_sample_method"),
-    ("speculative.rejection_sample_method", "speculative_config.rejection_sample_method"),
-    ("speculative.synthetic_acceptance_length", "speculative_config.synthetic_acceptance_length"),
-    ("speculative.enable_adaptive_verification", "speculative_config.enable_adaptive_verification"),
-    ("speculative.attention_backend", "speculative_config.attention_backend"),
-)
-
-# The engine block takes the frontend only as the variable vLLM reads ("engine key \"frontend\" is
-# vLLM's environment variable VLLM_USE_RUST_FRONTEND: write env: {VLLM_USE_RUST_FRONTEND: \"1\"}").
-FRONTEND_ENV = {"rust": "1", "python": "0"}
-
-
-def to_vllm_block(eng):
-    """The engine block with its keys in vLLM's names (VLLM_BLOCK_MOVES); a copy. Another engine
-    kind's block already carries that engine's own names and is returned as it is."""
-    out = {k: (dict(v) if isinstance(v, dict) else v) for k, v in (eng or {}).items()}
-    if settings.ENGINE_KIND != "vllm":
-        return out
-    for internal, external in VLLM_BLOCK_MOVES:
-        grp, _, leaf = internal.partition(".")
-        src = out.get(grp) if leaf else out
-        key = leaf or grp
-        if not isinstance(src, dict) or key not in src:
-            continue
-        value = src.pop(key)
-        if leaf and not src:
-            out.pop(grp, None)
-        dgrp, _, dleaf = external.partition(".")
-        if dleaf:
-            out.setdefault(dgrp, {})[dleaf] = value
-        else:
-            out[dgrp] = value
-    if out.get("frontend") in FRONTEND_ENV:
-        out.setdefault("env", {})["VLLM_USE_RUST_FRONTEND"] = FRONTEND_ENV[out.pop("frontend")]
-    return out
-
-
 def scenario_yaml(model, hardware, parallel, engine, name, num_instances=1,
                   fabric=DEFAULT_FABRIC, router=None, node_size=8, states_node_size=True,
-                  acceptance=None, routing=None):
+                  acceptance=None, routing=None, vocab=None):
     """Render a two-doc Scenario+Deployment YAML (no external yaml dep). Omitted engine keys (e.g.
     quantization when unset) let the checkpoint/engine govern.
+
+    `engine` holds the spec's names; each setting is written where the engine's field list says
+    (`vocab`, settings.engine_block). Without a vocabulary each name is written as given, for the
+    engine settings.ENGINE_KIND names: only a probe made before a field list exists does that.
 
     A `pd` block on `parallel` (written by resolve_pd) renders a DISAGGREGATED deployment: two
     role pools plus the `pd_transfer` connector, instead of one colocated pool.
@@ -1696,12 +1628,14 @@ def scenario_yaml(model, hardware, parallel, engine, name, num_instances=1,
             else:
                 out.append(f"{pad}{k}: {json.dumps(v)}")
         return "\n".join(out)
+    vocab = vocab or settings.Vocabulary((), (), {}, None, "the names as given", kind=settings.ENGINE_KIND)
     pd = (parallel or {}).get("pd")
     if pd:
-        pd = {**pd, **{r: {**pd[r], "engine": to_vllm_block(pd[r].get("engine"))} for r in PD_ROLES if r in pd}}
+        pd = {**pd, **{r: {**pd[r], "engine": settings.engine_block(pd[r].get("engine"), vocab)}
+                       for r in PD_ROLES if r in pd}}
         return _pd_scenario_yaml(model, hardware, pd, name, block, fabric, router,
-                                 node_size, states_node_size, acceptance, routing)
-    engine = to_vllm_block(engine)
+                                 node_size, states_node_size, acceptance, routing, vocab.kind)
+    engine = settings.engine_block(engine, vocab)
     nodes = pool_nodes(parallel, num_instances, node_size)
     node_size_line = f"\n  gpus_per_node: {node_size}" if states_node_size else ""
     # A multi-node cluster MUST name a fabric: BLIS resolves cross-node cost from the fabric,
@@ -1723,7 +1657,7 @@ def scenario_yaml(model, hardware, parallel, engine, name, num_instances=1,
     return f"""kind: Scenario
 name: {name}
 engine:
-  kind: {settings.ENGINE_KIND}
+  kind: {vocab.kind}
 model: {model}
 coefficients: [{", ".join(coefficients)}]{_pin_block("acceptance", acceptance)}{_pin_block("routing", routing)}
 cluster:
@@ -1763,7 +1697,7 @@ def scenario_name(model, hardware, engine_version, parallel, engine, num_instanc
 
 def write_scenario(blis, scenarios_dir, model, hardware, engine_version, parallel, engine,
                    num_instances=1, fabric=DEFAULT_FABRIC, router=None, node_size=8,
-                   states_node_size=True, acceptance=None, routing=None):
+                   states_node_size=True, acceptance=None, routing=None, vocab=None):
     """Write a scenario ATOMICALLY (temp + os.replace) so concurrent pool workers never read a
     half-written file for the same hashed deployment; return its file name.
 
@@ -1779,7 +1713,7 @@ def write_scenario(blis, scenarios_dir, model, hardware, engine_version, paralle
     path = os.path.join(scenarios_dir, name + ".yaml")
     if not os.path.exists(path):
         body = scenario_yaml(model, hardware, parallel, engine, name, num_instances,
-                             fabric, router, node_size, states_node_size, acceptance, routing)
+                             fabric, router, node_size, states_node_size, acceptance, routing, vocab)
         fd, tmp = tempfile.mkstemp(dir=scenarios_dir, prefix=".tmp-", suffix=".yaml")
         try:
             with os.fdopen(fd, "w") as f:
@@ -2083,7 +2017,8 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     rec["pinned_stack"] = row_stack(blis, sim_catalog, sim_registry)
     try:
         node_size, states_node_size = cluster_node_size(blis, sim_catalog, hardware, gpus_per_node)
-        parallel, engine, cli, router = classify_config(config, settings.vocabulary(blis, fields), node_size,
+        vocab = settings.vocabulary(blis, fields)
+        parallel, engine, cli, router = classify_config(config, vocab, node_size,
                                                             blis_cli.supports_pool_offload(blis))
         # Resolve the preset's token shape so a closed-loop run actually prices the traffic it
         # names (see WORKLOAD_IGNORED). A replay carries its lengths in the corpus, so no shape.
@@ -2101,9 +2036,9 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     fp = footprint_gpus(parallel)
     # Fill block_size per MODEL when the candidate did not pin one (see default_block_size): the
     # adapter requires a value, and DSA models require it to be a multiple of 64.
-    if settings.ENGINE_KIND == "vllm":
+    if "block_size" in vocab.place:
         engine.setdefault("block_size", default_block_size(catalog, model, hardware))
-    if pd and settings.ENGINE_KIND == "vllm":
+    if pd and "block_size" in vocab.place:
         # Both pools page identically or BLIS refuses the handoff, so ONE resolved value is
         # filled into both rather than each pool defaulting independently.
         for role in PD_ROLES:
@@ -2111,7 +2046,7 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     # Fill the method from the DRAFTER's graph when a candidate asked for drafting without naming
     # one (the engine requires a method; see graph_speculator): the named drafter checkpoint's, else
     # the model's own. One with no speculator is refused here, naming it, not by BLIS.
-    spec = engine.get("speculative") if settings.ENGINE_KIND == "vllm" else None
+    spec = engine.get("speculative") if "speculative.method" in vocab.place else None
     if spec and not spec.get("method"):
         drafter = spec.get("draft_model") or model
         method = graph_speculator(catalog, drafter)
@@ -2130,7 +2065,7 @@ def run_one(blis, catalog, registry, scenarios_dir, model, hardware, engine_vers
     try:
         scenario_name = write_scenario(blis, scenarios_dir, model, hardware, engine_version,
                                        parallel, engine, num_instances, fabric, router,
-                                       node_size, states_node_size, acceptance, routing)
+                                       node_size, states_node_size, acceptance, routing, vocab)
     except blis_cli.DocumentInvalid as e:
         rec.update({"deployment": None, "cmd": None, "returncode": None, "wall_s": 0.0,
                     "metrics": {}, "metrics_all_instances": [],

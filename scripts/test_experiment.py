@@ -1548,7 +1548,7 @@ class KnobSurfaceComesFromTheSimulator(unittest.TestCase):
         config = {f["name"] for f in fields["fields"] if f["source"] == "config"}
         for name in vocab.flat - set(settings.ENGINE_BLOCK_NAMES):
             self.assertIn(name, config, name)
-        self.assertEqual("0.32.0", vocab.release)
+        self.assertEqual("0.35.0+3b3ffc977c2a", vocab.release)
         self.assertIn("blis fields", vocab.source)
 
     def test_renamed_fields_are_known_by_the_engine_block_name_only(self):
@@ -1670,13 +1670,13 @@ class EngineNameChecking(unittest.TestCase):
     def test_an_inert_setting_is_refused_by_its_field_list_status(self):
         """The field list says which settings change no decision (VLM-3 statuses). Sweeping one
         reports the same number in every arm, so the validator refuses it with that status."""
-        status = settings.inert_reason(V.knob_vocabulary(BLIS), "stream_interval")
-        self.assertIsNone(status, "stream_interval is not_modelled in the pinned field list")
+        status = settings.inert_reason(V.knob_vocabulary(BLIS), "all2all_backend")
+        self.assertIsNone(status, "all2all_backend is not_modelled in the pinned field list")
         inert = sorted(n for n, e in V.knob_vocabulary(BLIS).status.items()
-                       if e["status"] == "inert_unproven" and "." not in n)
-        self.assertTrue(inert, "the pinned field list has inert_unproven fields")
+                       if e["status"] in settings.INERT and "." not in n)
+        self.assertTrue(inert, "the pinned field list has inert fields")
         errs = self.errs({inert[0]: [1, 2]})
-        self.assertTrue(any("inert_unproven" in e for e in errs), errs)
+        self.assertTrue(any("marks it proven_inert" in e or "marks it inert_unproven" in e for e in errs), errs)
 
     def test_values_are_left_to_the_engine(self):
         """Value sets are the engine's (X15): it refuses a bad value at start-up with its own

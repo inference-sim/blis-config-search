@@ -399,6 +399,13 @@ def _scenario(run_dir, exp, dep, unset=None):
     states_node_size = dep.get("states_gpus_per_node", True)
     # the engine release the ledger recorded; a ledger that records none cannot be reconstructed
     recorded = (exp.get("pinned_stack") or {}).get("engine_version")
+    # where the pinned simulator writes each setting (knobs/write-as.json); without it there is no text
+    spec_path = os.path.join(run_dir, "spec.yaml")
+    with open(spec_path, encoding="utf-8") if os.path.exists(spec_path) else open(os.devnull) as f:
+        kind = run_blis.settings.spec_engine_kind(yaml.safe_load(f) or {})
+    vocab = run_blis.settings.committed_vocabulary(kind)
+    if vocab is None:
+        return None
     for ev in dict.fromkeys([v for v in (recorded, sc.get("engine_version")) if v]):
         if run_blis.scenario_name(model, hw, ev, dep["parallel"], dep["engine"], dep["num_instances"],
                                   fabric, router, node_size, states_node_size) + ".yaml" != name:
@@ -412,7 +419,7 @@ def _scenario(run_dir, exp, dep, unset=None):
             shown = {"router_config": "__ROUTER__"}
         text = run_blis.scenario_yaml(model, hw, json.loads(json.dumps(dep["parallel"])),
                                       dict(dep["engine"]), name[:-5], dep["num_instances"],
-                                      fabric, shown or None, node_size, states_node_size)
+                                      fabric, shown or None, node_size, states_node_size, vocab=vocab)
         if shown:
             text = text.replace(json.dumps(os.path.abspath("__ROUTER__")), json.dumps("../" + rel))
         return name, _note_unset(text, unset or {})

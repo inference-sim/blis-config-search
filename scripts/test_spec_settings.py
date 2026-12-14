@@ -28,7 +28,7 @@ SHARED = {"max_num_seqs": 64, "speculative": {"kv_cache_dtype": "fp8",
 
 def run_config(shared, cand):
     """The config a run gets: the scenario's engine block under the candidate, nested blocks merged."""
-    return E.merge_nested(shared, cand)
+    return settings.merge(shared, cand, settings.vocabulary(BLIS))
 
 
 class NestedNativeSettings(unittest.TestCase):
@@ -69,8 +69,8 @@ class NestedNativeSettings(unittest.TestCase):
         for name in ("kv_cache_dtype", "draft_sample_method", "rejection_sample_method",
                      "synthetic_acceptance_length", "enable_adaptive_verification"):
             self.assertIn(name, vocab.blocks["speculative"])
-        out = run_blis.to_vllm_block({"speculative": {"method": "dspark", "num_spec_tokens": 3,
-                                                      "synthetic_acceptance_length": 2.5}})
+        out = settings.engine_block({"speculative": {"method": "dspark", "num_spec_tokens": 3,
+                                                     "synthetic_acceptance_length": 2.5}}, vocab)
         self.assertEqual({"speculative_config": {"method": "dspark", "num_speculative_tokens": 3,
                                                  "synthetic_acceptance_length": 2.5}}, out)
 
@@ -279,7 +279,7 @@ class SglangSpeculativeSettings(unittest.TestCase):
         cand = {"speculative_num_steps": 3}
         engine = run_blis.classify_config({"tp": 8, **cand}, self.vocab)[1]
         self.assertEqual(3, engine["speculative_num_steps"])
-        origin = E.engine_origin(E.merge_nested(shared, engine), {(k,) for k in shared},
+        origin = E.engine_origin(settings.merge(shared, engine, self.vocab), {(k,) for k in shared},
                                  {("speculative_num_steps",)})
         self.assertEqual({"speculative_algorithm": "scenario", "chunked_prefill_size": "scenario",
                           "speculative_num_steps": "sweep"}, origin)

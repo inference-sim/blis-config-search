@@ -23,10 +23,12 @@ DEPLOYMENT = {"$ref": "#/$defs/deployment.Deployment", "$defs": {
     "deployment.Parallelism": {"properties": {"tp": {"type": "integer"}, "dp": {"type": "integer"}}},
 }}
 FIELDS = {"kind": "FieldList", "engine": {"kind": "vllm", "version": "0.33.0"}, "fields": [
-    {"name": "block_size", "source": "config", "status": "modelled"},
+    {"name": "block_size", "source": "config", "status": "modelled", "write_as": {"in": "engine", "path": "block_size"}},
     {"name": "moe_backend", "source": "config", "status": "not_modelled",
-     "evidence": {"issue": "inference-sim/blis-vllm#9"}},
-    {"name": "VLLM_X", "source": "env", "status": "not_modelled"},
+     "evidence": {"issue": "inference-sim/blis-vllm#9"}, "write_as": {"in": "engine", "path": "moe_backend"}},
+    {"name": "VLLM_X", "source": "env", "status": "not_modelled", "write_as": {"in": "none"}},
+    {"name": "tensor_parallel_size", "source": "config", "status": "modelled",
+     "write_as": {"in": "pool.parallel", "path": "tp"}},
 ]}
 SPEC = {"$defs": {"sweep": {"properties": {"parallel": {}, "engine": {}, "num-instances": {}}},
                   "scenario": {"properties": {"engine_kind": {}, "model": {}}}}}
@@ -201,6 +203,12 @@ def test_engine_rows_follow_the_field_list_status():
     assert rows["block_size"]["sweep"] == "engine.block_size"
     assert rows["moe_backend"]["sweep"] is None and rows["moe_backend"]["issue"] == "inference-sim/blis-vllm#9"
     assert rows["VLLM_X"]["sweep"] is None and "not_modelled" in rows["VLLM_X"]["reason"]
+
+
+def test_a_field_written_outside_the_engine_block_is_no_engine_setting():
+    table, _ = build()
+    row = {r["setting"]: r for r in table["knobs"] if r["kind"] == "engine"}["tensor_parallel_size"]
+    assert row["sweep"] is None and "parallel.tp" in row["reason"], row
 
 
 def test_a_capability_must_resolve_to_rows_that_are_swept_or_explained():

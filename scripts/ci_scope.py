@@ -148,7 +148,7 @@ def scope(files, pins_moved=False, root=ROOT, workflow_file=None):
         if f.startswith(("experiments/", "knobs/", "routing/", "workloads/")) or f == "pins.env" or f in clo["experiments"]:
             on["experiments"], known = True, True
         if f.startswith(("web/", "reports/", "report/", "experiments/", "routing/", "workloads/")) \
-                or f in ("pins.env", "requirements.txt") or f in clo["web"]:
+                or f in ("pins.env", "requirements.txt", "knobs/write-as.json") or f in clo["web"]:
             on["web"], known = True, True
         if f.startswith(("web/", "report/")) or f in clo["web"]:
             on["pages"] = True

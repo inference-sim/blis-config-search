@@ -182,11 +182,12 @@ whose deployment schema lets a pool state its own offload (blis-substrate#307); 
 The validator reads every name from the simulator it is given with `--blis` (or `$BLIS`):
 engine settings from `blis fields --scenario` (on a probe of the spec's model and hardware), the engine's field list at the release that
 binary runs, and pool-layout keys from `blis schema deployment`. This repository keeps no list of
-settings (CFG-3). A typo fails before any run, and the message suggests the right name. Four
-engine-block names differ from vLLM's (`cache_dtype` for `kv_cache_dtype`, `cudagraph_mode` for
+settings (CFG-3). A typo fails before any run, and the message suggests the right name. Some
+spec names differ from vLLM's (`cache_dtype` for `kv_cache_dtype`, `cudagraph_mode` for
 `compilation_config.cudagraph_mode`, and the `speculative` block's `method` and
-`num_spec_tokens`); `scripts/settings.py` maps them to their field-list entries until the engine
-block takes vLLM's names.
+`num_spec_tokens`); `scripts/settings.py` maps them to their field-list entries. Where each field
+is written in the scenario is the field list's `write_as`: an engine setting, an environment
+variable, the pool layout, a run option, or nothing. Only the first two are engine settings here.
 
 A swept setting that the field list marks `proven_inert` or `inert_unproven` is refused: every
 arm of the sweep would report the same number. The message quotes the field list's evidence.
@@ -624,12 +625,13 @@ varies the P/D policy (the router file). The budget counts both pools together.
   router: {endpoint_picker_config: [pd-always.yaml, pd-prefix-based.yaml]}
 ```
 
-BLIS imposes real constraints on P/D, all checked before any run:
+BLIS imposes real constraints on P/D. The runner applies them with `blis run --check` before any
+run, so a refused arm is reported with BLIS's own reason and never simulated:
 
 - `prefill-instances` + `decode-instances` must equal the total instance count — every instance
   has a role.
-- The two pools must **agree** on `dp` (one replica factor applies to both), `block_size` (a
-  handoff moves whole KV blocks), and KV cache format.
+- The two pools must **agree** on `block_size` (a handoff moves whole KV blocks) and KV cache
+  format. Their `dp` may differ: each pool is sized by its own data-parallel group.
 - Drafting is **one configuration per run**, not per pool.
 - A pool's `engine:` block merges field by field over the shared engine, so a nested block such
   as `compilation` keeps the fields the pool does not state. `speculative` (or a runner-level

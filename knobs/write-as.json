@@ -1,0 +1,457 @@
+{
+ "engines": {
+  "vllm": {
+   "place": {
+    "all2all_backend": {
+     "in": "engine",
+     "path": "all2all_backend"
+    },
+    "async_scheduling": {
+     "in": "engine",
+     "path": "async_scheduling"
+    },
+    "attention_backend": {
+     "in": "engine",
+     "path": "attention_backend"
+    },
+    "attention_config.backend": {
+     "in": "engine",
+     "path": "attention_config.backend"
+    },
+    "attention_config.disable_flashinfer_q_quantization": {
+     "in": "engine",
+     "path": "attention_config.disable_flashinfer_q_quantization"
+    },
+    "block_size": {
+     "in": "engine",
+     "path": "block_size"
+    },
+    "cache_dtype": {
+     "in": "engine",
+     "path": "kv_cache_dtype"
+    },
+    "cp_kv_cache_interleave_size": {
+     "in": "engine",
+     "path": "cp_kv_cache_interleave_size"
+    },
+    "cpu_offload_gb": {
+     "in": "engine",
+     "path": "cpu_offload_gb"
+    },
+    "cudagraph_capture_sizes": {
+     "in": "engine",
+     "path": "cudagraph_capture_sizes"
+    },
+    "cudagraph_mode": {
+     "in": "engine",
+     "path": "compilation_config.cudagraph_mode"
+    },
+    "custom_ops": {
+     "in": "engine",
+     "path": "compilation_config.custom_ops"
+    },
+    "dbo.dbo_decode_token_threshold": {
+     "in": "engine",
+     "path": "dbo_decode_token_threshold"
+    },
+    "dbo.dbo_prefill_token_threshold": {
+     "in": "engine",
+     "path": "dbo_prefill_token_threshold"
+    },
+    "dbo.enable_dbo": {
+     "in": "engine",
+     "path": "enable_dbo"
+    },
+    "dcp_comm_backend": {
+     "in": "engine",
+     "path": "dcp_comm_backend"
+    },
+    "dcp_kv_cache_interleave_size": {
+     "in": "engine",
+     "path": "dcp_kv_cache_interleave_size"
+    },
+    "dcp_q_replicate": {
+     "in": "engine",
+     "path": "dcp_q_replicate"
+    },
+    "decoder_replay_cudagraph_capture_sizes": {
+     "in": "engine",
+     "path": "compilation_config.decoder_replay_cudagraph_capture_sizes"
+    },
+    "disable_custom_all_reduce": {
+     "in": "engine",
+     "path": "disable_custom_all_reduce"
+    },
+    "disable_hybrid_kv_cache_manager": {
+     "in": "engine",
+     "path": "disable_hybrid_kv_cache_manager"
+    },
+    "dp_sync_interval": {
+     "in": "engine",
+     "path": "dp_sync_interval"
+    },
+    "draft_kv_pool": {
+     "in": "engine",
+     "path": "draft_kv_pool"
+    },
+    "draft_kv_pool_cache_fraction": {
+     "in": "engine",
+     "path": "draft_kv_pool_cache_fraction"
+    },
+    "enable_auto_tool_choice": {
+     "in": "engine",
+     "path": "enable_auto_tool_choice"
+    },
+    "enable_batch_sharded_sampling": {
+     "in": "engine",
+     "path": "enable_batch_sharded_sampling"
+    },
+    "enable_chunked_prefill": {
+     "in": "engine",
+     "path": "enable_chunked_prefill"
+    },
+    "enable_extensible_kv_cache": {
+     "in": "engine",
+     "path": "enable_extensible_kv_cache"
+    },
+    "enable_prefix_caching": {
+     "in": "engine",
+     "path": "enable_prefix_caching"
+    },
+    "enable_scale_out": {
+     "in": "engine",
+     "path": "enable_scale_out"
+    },
+    "enforce_eager": {
+     "in": "engine",
+     "path": "enforce_eager"
+    },
+    "engram_config.cpu_offload": {
+     "in": "engine",
+     "path": "engram_config.cpu_offload"
+    },
+    "engram_config.dp_shared_memory": {
+     "in": "engine",
+     "path": "engram_config.dp_shared_memory"
+    },
+    "engram_config.use_thp": {
+     "in": "engine",
+     "path": "engram_config.use_thp"
+    },
+    "env.CUDA_LAUNCH_BLOCKING": {
+     "in": "engine.env",
+     "path": "CUDA_LAUNCH_BLOCKING"
+    },
+    "env.HF_HUB_CACHE": {
+     "in": "engine.env",
+     "path": "HF_HUB_CACHE"
+    },
+    "env.HUGGINGFACE_HUB_CACHE": {
+     "in": "engine.env",
+     "path": "HUGGINGFACE_HUB_CACHE"
+    },
+    "env.NCCL_CUMEM_ENABLE": {
+     "in": "engine.env",
+     "path": "NCCL_CUMEM_ENABLE"
+    },
+    "env.NCCL_MNNVL_ENABLE": {
+     "in": "engine.env",
+     "path": "NCCL_MNNVL_ENABLE"
+    },
+    "env.NCCL_NVLS_ENABLE": {
+     "in": "engine.env",
+     "path": "NCCL_NVLS_ENABLE"
+    },
+    "env.PYTHONHASHSEED": {
+     "in": "engine.env",
+     "path": "PYTHONHASHSEED"
+    },
+    "env.PYTHONUNBUFFERED": {
+     "in": "engine.env",
+     "path": "PYTHONUNBUFFERED"
+    },
+    "env.PYTORCH_CUDA_ALLOC_CONF": {
+     "in": "engine.env",
+     "path": "PYTORCH_CUDA_ALLOC_CONF"
+    },
+    "env.TRANSFORMERS_CACHE": {
+     "in": "engine.env",
+     "path": "TRANSFORMERS_CACHE"
+    },
+    "env.UCX_CUDA_IPC_ENABLE_MNNVL": {
+     "in": "engine.env",
+     "path": "UCX_CUDA_IPC_ENABLE_MNNVL"
+    },
+    "env.VLLM_BEAM_ALWAYS_CONSTRAIN_OUTPUT": {
+     "in": "engine.env",
+     "path": "VLLM_BEAM_ALWAYS_CONSTRAIN_OUTPUT"
+    },
+    "env.VLLM_ENABLE_GEMM_RS": {
+     "in": "engine.env",
+     "path": "VLLM_ENABLE_GEMM_RS"
+    },
+    "env.VLLM_ENGINE_READY_TIMEOUT_S": {
+     "in": "engine.env",
+     "path": "VLLM_ENGINE_READY_TIMEOUT_S"
+    },
+    "env.VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": {
+     "in": "engine.env",
+     "path": "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS"
+    },
+    "env.VLLM_P2P_HANDSHAKE_TIMEOUT_S": {
+     "in": "engine.env",
+     "path": "VLLM_P2P_HANDSHAKE_TIMEOUT_S"
+    },
+    "env.VLLM_P2P_IDLE_TIMEOUT_S": {
+     "in": "engine.env",
+     "path": "VLLM_P2P_IDLE_TIMEOUT_S"
+    },
+    "env.VLLM_P2P_MAX_PEERS": {
+     "in": "engine.env",
+     "path": "VLLM_P2P_MAX_PEERS"
+    },
+    "env.VLLM_P2P_SIDE_CHANNEL_HOST": {
+     "in": "engine.env",
+     "path": "VLLM_P2P_SIDE_CHANNEL_HOST"
+    },
+    "env.VLLM_P2P_SIDE_CHANNEL_PORT": {
+     "in": "engine.env",
+     "path": "VLLM_P2P_SIDE_CHANNEL_PORT"
+    },
+    "env.VLLM_ROUTED_DOWN_PROJ_STREAM_TOKEN_THRESHOLD": {
+     "in": "engine.env",
+     "path": "VLLM_ROUTED_DOWN_PROJ_STREAM_TOKEN_THRESHOLD"
+    },
+    "env.VLLM_USE_FLASHINFER_MOE_FP4": {
+     "in": "engine.env",
+     "path": "VLLM_USE_FLASHINFER_MOE_FP4"
+    },
+    "env.VLLM_USE_V2_MODEL_RUNNER": {
+     "in": "engine.env",
+     "path": "VLLM_USE_V2_MODEL_RUNNER"
+    },
+    "eplb.enable_eplb": {
+     "in": "engine",
+     "path": "enable_eplb"
+    },
+    "eplb.num_redundant_experts": {
+     "in": "engine",
+     "path": "eplb_config.num_redundant_experts"
+    },
+    "eplb.step_interval": {
+     "in": "engine",
+     "path": "eplb_config.step_interval"
+    },
+    "eplb.window_size": {
+     "in": "engine",
+     "path": "eplb_config.window_size"
+    },
+    "frontend": {
+     "in": "engine.env",
+     "path": "VLLM_USE_RUST_FRONTEND"
+    },
+    "gpu_memory_utilization": {
+     "in": "engine",
+     "path": "gpu_memory_utilization"
+    },
+    "indexer_kv_dtype": {
+     "in": "engine",
+     "path": "attention_config.indexer_kv_dtype"
+    },
+    "kv_cache_dtype_skip_layers": {
+     "in": "engine",
+     "path": "kv_cache_dtype_skip_layers"
+    },
+    "kv_cache_memory_bytes": {
+     "in": "engine",
+     "path": "kv_cache_memory_bytes"
+    },
+    "kv_events.enable_kv_cache_events": {
+     "in": "engine",
+     "path": "kv_events_config.enable_kv_cache_events"
+    },
+    "kv_events.publisher": {
+     "in": "engine",
+     "path": "kv_events_config.publisher"
+    },
+    "kv_events.topic": {
+     "in": "engine",
+     "path": "kv_events_config.topic"
+    },
+    "language_model_only": {
+     "in": "engine",
+     "path": "language_model_only"
+    },
+    "linear_backend": {
+     "in": "engine",
+     "path": "linear_backend"
+    },
+    "long_prefill_token_threshold": {
+     "in": "engine",
+     "path": "long_prefill_token_threshold"
+    },
+    "long_prefill_token_threshold_adaptive": {
+     "in": "engine",
+     "path": "long_prefill_token_threshold_adaptive"
+    },
+    "mamba_cache_dtype": {
+     "in": "engine",
+     "path": "mamba_cache_dtype"
+    },
+    "mamba_ssm_cache_dtype": {
+     "in": "engine",
+     "path": "mamba_ssm_cache_dtype"
+    },
+    "max_cpu_loras": {
+     "in": "engine",
+     "path": "max_cpu_loras"
+    },
+    "max_cudagraph_capture_size": {
+     "in": "engine",
+     "path": "max_cudagraph_capture_size"
+    },
+    "max_loras": {
+     "in": "engine",
+     "path": "max_loras"
+    },
+    "max_model_len": {
+     "in": "engine",
+     "path": "max_model_len"
+    },
+    "max_num_active_seqs": {
+     "in": "engine",
+     "path": "max_num_active_seqs"
+    },
+    "max_num_batched_tokens": {
+     "in": "engine",
+     "path": "max_num_batched_tokens"
+    },
+    "max_num_scheduled_tokens": {
+     "in": "engine",
+     "path": "max_num_scheduled_tokens"
+    },
+    "max_num_seqs": {
+     "in": "engine",
+     "path": "max_num_seqs"
+    },
+    "mla_prefill_backend": {
+     "in": "engine",
+     "path": "attention_config.mla_prefill_backend"
+    },
+    "moe_backend": {
+     "in": "engine",
+     "path": "moe_backend"
+    },
+    "override_generation_config": {
+     "in": "engine",
+     "path": "override_generation_config"
+    },
+    "prefill_schedule_interval": {
+     "in": "engine",
+     "path": "prefill_schedule_interval"
+    },
+    "prefix_cache_retention_interval": {
+     "in": "engine",
+     "path": "prefix_cache_retention_interval"
+    },
+    "prefix_match_unit": {
+     "in": "engine",
+     "path": "prefix_match_unit"
+    },
+    "quantization": {
+     "in": "engine",
+     "path": "quantization"
+    },
+    "quantization_config.linear.activation": {
+     "in": "engine",
+     "path": "quantization_config.linear.activation"
+    },
+    "quantization_config.linear.weight": {
+     "in": "engine",
+     "path": "quantization_config.linear.weight"
+    },
+    "quantization_config.moe.activation": {
+     "in": "engine",
+     "path": "quantization_config.moe.activation"
+    },
+    "quantization_config.moe.weight": {
+     "in": "engine",
+     "path": "quantization_config.moe.weight"
+    },
+    "reasoning_parser": {
+     "in": "engine",
+     "path": "reasoning_parser"
+    },
+    "scheduling_policy": {
+     "in": "engine",
+     "path": "scheduling_policy"
+    },
+    "speculative.attention_backend": {
+     "in": "engine",
+     "path": "speculative_config.attention_backend"
+    },
+    "speculative.draft_model": {
+     "in": "engine",
+     "path": "speculative_config.model"
+    },
+    "speculative.draft_sample_method": {
+     "in": "engine",
+     "path": "speculative_config.draft_sample_method"
+    },
+    "speculative.enable_adaptive_verification": {
+     "in": "engine",
+     "path": "speculative_config.enable_adaptive_verification"
+    },
+    "speculative.kv_cache_dtype": {
+     "in": "engine",
+     "path": "speculative_config.kv_cache_dtype"
+    },
+    "speculative.method": {
+     "in": "engine",
+     "path": "speculative_config.method"
+    },
+    "speculative.num_spec_tokens": {
+     "in": "engine",
+     "path": "speculative_config.num_speculative_tokens"
+    },
+    "speculative.rejection_sample_method": {
+     "in": "engine",
+     "path": "speculative_config.rejection_sample_method"
+    },
+    "speculative.synthetic_acceptance_length": {
+     "in": "engine",
+     "path": "speculative_config.synthetic_acceptance_length"
+    },
+    "stream_interval": {
+     "in": "engine",
+     "path": "stream_interval"
+    },
+    "swa_bounded_replay": {
+     "in": "engine",
+     "path": "swa_bounded_replay"
+    },
+    "tool_call_parser": {
+     "in": "engine",
+     "path": "tool_call_parser"
+    },
+    "tool_strict_level": {
+     "in": "engine",
+     "path": "tool_strict_level"
+    },
+    "use_trtllm_attention": {
+     "in": "engine",
+     "path": "attention_config.use_trtllm_attention"
+    },
+    "vllm_build": {
+     "in": "engine",
+     "path": "vllm_build"
+    },
+    "watermark": {
+     "in": "engine",
+     "path": "watermark"
+    }
+   },
+   "release": "0.35.0+3b3ffc977c2a"
+  }
+ }
+}

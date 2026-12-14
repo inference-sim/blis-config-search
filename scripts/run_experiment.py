@@ -125,10 +125,6 @@ def _engine_candidates(engine):
     return out
 
 
-# One definition, in the runner that also merges a pool's block over the shared one.
-merge_nested = run_blis.merge_nested
-
-
 def leaf_paths(tree, prefix=()):
     """The path of every non-mapping value of a nested settings mapping."""
     out = set()
@@ -910,6 +906,7 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
     if not fields:
         run_blis.ask_field_list(blis, catalog, sc)
     engine_version = blis_cli.engine_release(blis, settings.ENGINE_KIND, fields)
+    vocab = settings.vocabulary(blis, fields)
     replay = dict(sc.get("replay") or {}) or None
     # The cluster's inter-node fabric, defaulting to IB so a spec that states none is byte-identical.
     # Only a multi-node run prices cross-node traffic; run_blis ignores it on a single node.
@@ -1028,7 +1025,7 @@ def run_experiment(spec, blis, catalog, registry, out_root, routing_dir=None, dr
             label = label_of(resolved)
             variant = variant_of(cand, router_desc, baseline)
             for c in concurrency:
-                cfg = {**merge_nested(shared_engine, resolved), "concurrency": c}
+                cfg = {**settings.merge(shared_engine, resolved, vocab), "concurrency": c}
                 # Only a drafting candidate needs them; adding them elsewhere would change a
                 # non-drafting run's command line for no reason.
                 if cfg.get("speculative_method"):

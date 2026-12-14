@@ -4,6 +4,7 @@
 Run: python3 -I scripts/test_offload.py
 """
 import copy
+import json
 import os
 import sys
 import unittest
@@ -65,21 +66,27 @@ class SizesAndValidation(unittest.TestCase):
 
 
 def fake_engine(directory, refuses, min_tp=1, packaging=None):
-    """A simulator that opens every scenario except one naming a policy in `refuses` or one with tp below `min_tp`.
-    With `packaging`, a scenario that states `gpus_per_node: N` for another N is refused for its packaging."""
+    """A simulator whose `run --check` passes every scenario except one naming a policy in `refuses` or one
+    with tp below `min_tp`. With `packaging`, a scenario that states `gpus_per_node: N` for another N is
+    refused for its packaging."""
     import stat
     path = os.path.join(directory, "blis-fake")
     real = BLIS
+
+    def refuse(msg):
+        doc = json.dumps({"valid": False, "refusals": [msg], "warnings": []})
+        return f"    echo '{doc}'; exit 1\n"
     with open(path, "w") as f:
         f.write(f"#!/bin/sh\n"
-                f"if [ \"$1\" = fields ] && [ \"$2\" = --scenario ] && grep -q eviction_policy \"$5/$3\"; then\n"
+                f"if [ \"$1\" = run ] && [ \"$2\" = --scenario ] && grep -q eviction_policy \"$5/$3\"; then\n"
                 f"  if [ {min_tp} -gt \"$(sed -n 's/^ *tp: *//p' \"$5/$3\" | head -1)\" ]; then\n"
-                f"    echo 'Error: the model does not fit at this tp' >&2; exit 1\n  fi\n"
+                + refuse("the model does not fit at this tp") + "  fi\n"
                 + (f"  if grep -q 'gpus_per_node:' \"$5/$3\" && ! grep -q 'gpus_per_node: {packaging}$' \"$5/$3\"; then\n"
-                   f"    echo 'Error: cluster: gpus_per_node contradicts the catalog' >&2; exit 1\n  fi\n" if packaging else "") +
+                   + refuse("cluster: gpus_per_node contradicts the catalog") + "  fi\n" if packaging else "") +
                 f"  if grep -q 'eviction_policy: \"{refuses}\"' \"$5/$3\"; then\n"
-                f"    echo 'Error: offloading: eviction_policy \"{refuses}\" is not modelled, only lru' >&2; exit 1\n"
-                f"  fi\n  exit 0\nfi\nexec {real} \"$@\"\n")
+                + refuse(f"offloading: eviction_policy {refuses} is not modelled, only lru") +
+                "  fi\n  echo '{\"valid\": true, \"refusals\": [], \"warnings\": []}'; exit 0\nfi\n"
+                f"exec {real} \"$@\"\n")
     os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR)
     return path
 
@@ -95,6 +102,24 @@ class PolicyNames(unittest.TestCase):
             errs = V.validate(copy.deepcopy(bad), fake, ROUTING)
             self.assertTrue(any("refuses 'arc'" in e and "not modelled" in e for e in errs), errs)
             self.assertFalse(any("refuses 'lru'" in e for e in errs), errs)
+
+    def test_a_check_with_no_verdict_raises_instead_of_accepting_the_policy(self):
+        from unittest import mock
+        no_verdict = [(-1, {"valid": False, "refusals": [], "warnings": []}, "timeout"),
+                      (2, {"valid": False, "refusals": [], "warnings": []}, "could not load the model"),
+                      (1, {"valid": False, "refusals": [], "warnings": []}, "refused, no line")]
+        for result in no_verdict:
+            for word in (None, "eviction_policy"):
+                with self.subTest(rc=result[0], word=word), mock.patch.object(blis_cli, "check", return_value=result):
+                    with self.assertRaisesRegex(blis_cli.BlisCommandError, result[2]):
+                        blis_cli.engine_refusal("blis", "x: 1\n", word=word)
+        refused = (1, {"valid": False, "refusals": ["eviction_policy arc is not modelled"], "warnings": []}, "")
+        with mock.patch.object(blis_cli, "check", return_value=refused):
+            self.assertEqual("eviction_policy arc is not modelled",
+                             blis_cli.engine_refusal("blis", "x: 1\n", word="eviction_policy"))
+            self.assertIsNone(blis_cli.engine_refusal("blis", "x: 1\n", word="block_size"))
+        with mock.patch.object(blis_cli, "check", return_value=(0, {"valid": True, "refusals": [], "warnings": []}, "")):
+            self.assertIsNone(blis_cli.engine_refusal("blis", "x: 1\n", word="eviction_policy"))
 
 
     def test_the_policy_is_probed_at_the_largest_tp_not_the_first(self):

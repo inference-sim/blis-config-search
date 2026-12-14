@@ -116,7 +116,7 @@ the grid anyway, since a refused arm spends a run to learn nothing:
 - EPLB redundancy that keeps expert divisibility (above): an `error`, so refused at the pin.
 - `max_model_len` at most the model's context window: a `warning`, because
   `VLLM_ALLOW_LONG_MAX_MODEL_LEN` admits a longer one. BLIS reports it from the release after
-  v0.22.0, so the pinned v0.24.0 flags it as a warning, which `run_blis.py` shows.
+  v0.22.0, so the pinned v0.25.0 flags it as a warning, which `run_blis.py` shows.
 
 **Run as inert columns.** MoE knobs (`all2all_backend`, `moe_backend`) on a dense model, mamba
 knobs on a non-recurrent one, and `engram_config` on a model without Engram layers run as no-ops:

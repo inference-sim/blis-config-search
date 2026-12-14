@@ -30,6 +30,7 @@ import settings  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COVERAGE = os.path.join(ROOT, "knobs", "coverage.yaml")
 TABLE_MD = os.path.join(ROOT, "knobs", "knob-table.md")
+WRITE_AS = settings.WRITE_AS
 SPEC_SCHEMA = os.path.join(ROOT, "experiments", "schema.json")
 # A guard against a malformed schema only. Nesting is bounded by the schema's own definitions
 # (a definition met again on the way down is a recursion and ends the path); a cap low enough to
@@ -66,6 +67,14 @@ def document_paths(schema):
     return out
 
 
+# Why a field the field list places outside the engine block is no engine row, by its write_as.
+WRITTEN_ELSEWHERE = {
+    "pool.parallel": "the pool layout's parallel.{path} (write_as pool.parallel): a sweep's parallel block",
+    "flag": "a run option, {path} (write_as flag), not an engine setting",
+    "derived": "derived by the simulator from {from} (write_as derived); never written",
+}
+
+
 def engine_rows(kind, field_list, deployment_schema):
     """One row per field-list entry: sweepable (a spec name) or the reason it is not."""
     vocab = settings.vocabulary_from(field_list, deployment_schema, renames=settings.renames_for(kind))
@@ -81,8 +90,11 @@ def engine_rows(kind, field_list, deployment_schema):
             row["sweep"] = f"engine.{spec}"
         else:
             row["sweep"] = None
-            if e["source"] == "env" and not spec:
-                row["reason"] = "a launch environment variable; a spec does not set the environment"
+            where = e.get("write_as") or {}
+            if where.get("in") in WRITTEN_ELSEWHERE:
+                row["reason"] = WRITTEN_ELSEWHERE[where["in"]].format(**where)
+            elif status == "modelled" and where.get("in") == "none":
+                row["reason"] = "modelled, but the field list writes it nowhere (write_as none)"
             elif status == "modelled":
                 row["reason"] = "modelled, but the spec vocabulary does not name it"
             else:
@@ -312,20 +324,24 @@ def main(argv=None):
     if problems:
         return 1
     md = render_md(table, coverage)
+    write_as = json.dumps(settings.write_as_document(lists), indent=1, sort_keys=True) + "\n"
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             f.write(render_json(table))
     if args.write:
         with open(TABLE_MD, "w", encoding="utf-8") as f:
             f.write(md)
-        print(f"wrote {TABLE_MD}: {len(table['knobs'])} knobs")
+        with open(WRITE_AS, "w", encoding="utf-8") as f:
+            f.write(write_as)
+        print(f"wrote {TABLE_MD}: {len(table['knobs'])} knobs, and {WRITE_AS}")
         return 0
     if args.check:
-        have = open(TABLE_MD, encoding="utf-8").read() if os.path.exists(TABLE_MD) else None
-        if have != md:
-            print(f"knob table: {os.path.relpath(TABLE_MD, ROOT)} differs from the generated one; run "
-                  f"`scripts/knob_table.py --write`", file=sys.stderr)
-            return 1
+        for path, text in ((TABLE_MD, md), (WRITE_AS, write_as)):
+            have = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+            if have != text:
+                print(f"knob table: {os.path.relpath(path, ROOT)} differs from the generated one; run "
+                      f"`scripts/knob_table.py --write`", file=sys.stderr)
+                return 1
         print("knob table: matches")
         return 0
     sys.stdout.write(md)

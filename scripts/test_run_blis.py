@@ -486,7 +486,7 @@ class ClassifyConfig(unittest.TestCase):
         cfg = {"tp": 8, "num_instances": 1, "cudagraph_mode": "FULL",
                "max_cudagraph_capture_size": 256, "enable_prefix_caching": False,
                "scheduling_policy": "priority", "async_scheduling": True,
-               "disable_cascade_attn": True,
+               "enforce_eager": True,
                "all2all_backend": "deepep_low_latency", "moe_backend": "triton",
                "long_prefill_token_threshold": 2048}
         _par, engine, _cli, _router = classify(cfg)
@@ -822,7 +822,7 @@ class EmbeddedData(unittest.TestCase):
         Done.stdout = stdout
 
         def fake(cmd, **k):
-            if cmd[1:2] in (["run"], ["replay"]):
+            if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd:
                 seen.append(cmd)
                 return Done()
             return real(cmd, **k)
@@ -847,6 +847,73 @@ class EmbeddedData(unittest.TestCase):
         self.assertNotIn("--catalog", seen[0])
         self.assertNotIn("--registry", seen[0])
         self.assertNotIn("catalog", rec["pinned_stack"])
+
+    def _checked(self, check_rc, check_out, check_err=""):
+        """run_one with `blis ... --check` answering (check_rc, check_out): (record, full runs started)."""
+        runs = []
+        real = run_blis.subprocess.run
+
+        class Done:
+            def __init__(self, rc, out, err):
+                self.returncode, self.stdout, self.stderr = rc, out, err
+
+        def fake(cmd, **k):
+            if cmd[1:2] in (["run"], ["replay"]):
+                if "--check" in cmd:
+                    return Done(check_rc, check_out, check_err)
+                runs.append(cmd)
+                return Done(0, "", "")
+            return real(cmd, **k)
+        run_blis.subprocess.run = fake
+        try:
+            d = tempfile.mkdtemp()
+            cat = os.path.join(d, "catalog")
+            os.makedirs(os.path.join(cat, "workloads"))
+            with open(os.path.join(cat, "workloads", "chatbot.yaml"), "w") as f:
+                f.write("prompt:\n  tokens: 100\n  tokens_stdev: 10\n  tokens_min: 1\n  tokens_max: 200\n"
+                        "output:\n  tokens: 50\n  tokens_stdev: 5\n  tokens_min: 1\n  tokens_max: 100\n")
+            rec = run_blis.run_one(FIXTURE_BLIS, cat, "/reg", d, "m", "h100", "0.32.0", "chatbot", 10, 0,
+                                   None, {"tp": 8, "concurrency": 4}, gpus_per_node=8)
+        finally:
+            run_blis.subprocess.run = real
+        return rec, runs
+
+    def test_a_candidate_the_start_up_check_refuses_is_never_simulated(self):
+        msg = 'scenario "m-h100-x.yaml" pages the prefill pool in 64-token blocks'
+        rec, runs = self._checked(1, json.dumps({"valid": False, "refusals": [msg], "warnings": []}),
+                                  f'time="t" level=fatal msg="{msg.replace(chr(34), chr(92) + chr(34))}"\n')
+        self.assertEqual([], runs, "a refused candidate must not start a simulation")
+        outcome, refusal = run_blis.outcome_of(rec)
+        self.assertEqual("refused", outcome)
+        self.assertEqual("scenario pages the prefill pool in 64-token blocks", refusal["reason"])
+
+    def test_a_refusal_with_no_log_line_takes_the_check_documents_reason(self):
+        rec, runs = self._checked(1, json.dumps({"valid": False, "refusals": ["no such pool"], "warnings": []}))
+        self.assertEqual([], runs)
+        self.assertEqual(("refused", "no such pool"), (run_blis.outcome_of(rec)[0], run_blis.outcome_of(rec)[1]["reason"]))
+
+    def test_a_valid_candidate_is_simulated(self):
+        _rec, runs = self._checked(0, json.dumps({"valid": True, "refusals": [], "warnings": []}))
+        self.assertEqual(1, len(runs))
+        self.assertNotIn("--check", runs[0])
+
+    def test_a_check_that_crashes_is_one_failed_row_not_an_aborted_sweep(self):
+        panic = "panic: runtime error: index out of range [3] with length 3\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:19 +0x58\n"
+        rec, runs = self._checked(2, "", panic)
+        self.assertEqual([], runs, "a crashed check must not start a simulation")
+        self.assertEqual(2, rec["returncode"])
+        self.assertEqual("panic: runtime error: index out of range [3] with length 3", rec["error"])
+
+    def test_a_check_killed_by_a_signal_is_one_failed_row(self):
+        rec, runs = self._checked(-9, "", "")
+        self.assertEqual([], runs)
+        self.assertEqual(-9, rec["returncode"])
+        self.assertEqual("rc=-9", rec["error"])
+
+    def test_a_build_without_check_is_refused_loudly(self):
+        with self.assertRaises(blis_cli.BlisCommandError) as e:
+            self._checked(1, "", 'Error: unknown flag: --check')
+        self.assertIn("--check", str(e.exception))
 
     def test_the_row_records_the_simulator_its_result_names(self):
         """The binary's own version and commit, from the Result's revisions block (#158)."""
@@ -1255,7 +1322,7 @@ class SpeculativeDecoding(unittest.TestCase):
         y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS),
                                    {"block_size": 128,
                                     "speculative": {"method": "dspark", "num_spec_tokens": 5}},
-                                   "n")
+                                   "n", vocab=VOCAB)
         self.assertIn("      speculative_config:\n", y)
         self.assertIn('        method: "dspark"', y)
         self.assertIn("        num_speculative_tokens: 5", y)
@@ -1272,14 +1339,16 @@ class SpeculativeDecoding(unittest.TestCase):
         """The engine block refuses `frontend` ("engine key \"frontend\" is vLLM's environment variable
         VLLM_USE_RUST_FRONTEND: write env: {VLLM_USE_RUST_FRONTEND: \"1\"}"), so the scenario says it so."""
         y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS),
-                                   {"frontend": "rust", "env": {"NCCL_NVLS_ENABLE": "0"}}, "n")
-        self.assertIn('      env:\n        NCCL_NVLS_ENABLE: "0"\n        VLLM_USE_RUST_FRONTEND: "1"', y)
+                                   {"frontend": "rust", "env": {"NCCL_NVLS_ENABLE": "0"}}, "n", vocab=VOCAB)
+        import yaml
+        self.assertEqual({"NCCL_NVLS_ENABLE": "0", "VLLM_USE_RUST_FRONTEND": "1"},
+                         list(yaml.safe_load_all(y))[1]["pools"][0]["engine"]["env"])
         self.assertNotIn("frontend:", y)
-        self.assertEqual({"env": {"VLLM_USE_RUST_FRONTEND": "0"}}, run_blis.to_vllm_block({"frontend": "python"}))
+        self.assertEqual({"env": {"VLLM_USE_RUST_FRONTEND": "0"}}, settings.engine_block({"frontend": "python"}, VOCAB))
 
     def test_the_drafters_attention_backend_is_written_in_vllms_name(self):
-        out = run_blis.to_vllm_block({"speculative": {"method": "dspark", "num_spec_tokens": 8,
-                                                      "attention_backend": "FLASH_ATTN"}})
+        out = settings.engine_block({"speculative": {"method": "dspark", "num_spec_tokens": 8,
+                                                     "attention_backend": "FLASH_ATTN"}}, VOCAB)
         self.assertEqual({"method": "dspark", "num_speculative_tokens": 8, "attention_backend": "FLASH_ATTN"},
                          out["speculative_config"])
 
@@ -1288,7 +1357,7 @@ class SpeculativeDecoding(unittest.TestCase):
         compilation_config.cudagraph_mode"); the move happens where the scenario is rendered."""
         eng = {"cache_dtype": "fp8", "cudagraph_mode": "FULL", "indexer_kv_dtype": "fp8", "block_size": 64,
                "eplb": {"enable_eplb": True, "window_size": 5}, "speculative": {"method": "mtp", "num_spec_tokens": 2}}
-        y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS), eng, "n")
+        y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS), eng, "n", vocab=VOCAB)
         for want in ('      kv_cache_dtype: "fp8"', "      compilation_config:\n", '        cudagraph_mode: "FULL"',
                      "      attention_config:\n", "      enable_eplb: true", "      eplb_config:\n",
                      "      speculative_config:\n", "        num_speculative_tokens: 2", "      block_size: 64"):
@@ -1296,7 +1365,7 @@ class SpeculativeDecoding(unittest.TestCase):
         for old in ("cache_dtype:", "  cudagraph_mode:\n", "num_spec_tokens", "\n      speculative:"):
             self.assertNotIn(old if old != "cache_dtype:" else "\n      cache_dtype:", y)
         self.assertEqual(eng["cache_dtype"], "fp8")             # the caller's block is not changed
-        self.assertEqual(run_blis.to_vllm_block({"block_size": 8}), {"block_size": 8})
+        self.assertEqual(settings.engine_block({"block_size": 8}, VOCAB), {"block_size": 8})
 
     def test_drafter_is_read_from_the_models_own_graph(self):
         """The right drafter is a property of the MODEL (dspark here, mtp on v4-pro), so it is
@@ -1320,6 +1389,37 @@ class SpeculativeDecoding(unittest.TestCase):
             self.assertEqual(run_blis.graph_speculator(d, "m"), "")
 
 
+class WriteAs(unittest.TestCase):
+    """The engine block is written from the field list's write_as, never from a table kept here."""
+
+    def test_each_name_goes_where_write_as_says(self):
+        self.assertEqual({"kind": "engine", "path": "speculative_config.num_speculative_tokens"},
+                         {"kind": VOCAB.place["speculative.num_spec_tokens"]["in"],
+                          "path": VOCAB.place["speculative.num_spec_tokens"]["path"]})
+        self.assertEqual("engine.env", VOCAB.place["env.NCCL_NVLS_ENABLE"]["in"])
+        self.assertEqual({"in": "pool.parallel", "path": "tp"}, VOCAB.elsewhere["tensor_parallel_size"])
+        self.assertNotIn("tensor_parallel_size", VOCAB.engine_names())
+
+    def test_a_name_the_list_does_not_place_is_written_as_named(self):
+        """vLLM's shorthand `moe: mxfp8` names no field of the list: the engine decides."""
+        self.assertEqual({"quantization_config": {"moe": "mxfp8"}},
+                         settings.engine_block({"quantization_config": {"moe": "mxfp8"}}, VOCAB))
+
+    def test_a_field_list_without_write_as_is_refused(self):
+        bare = {"kind": "FieldList", "engine": {"kind": "vllm", "version": "0.1"},
+                "fields": [{"name": "block_size", "source": "config", "status": "modelled"}]}
+        with self.assertRaises(blis_cli.BlisCommandError) as e:
+            settings.placements(bare)
+        self.assertIn("write_as", str(e.exception))
+
+    def test_merge_keeps_a_fields_own_mapping_whole_and_merges_a_block(self):
+        over = {"override_generation_config": {"b": 2}, "speculative": {"kv_cache_dtype": "fp8"}}
+        base = {"override_generation_config": {"a": 1}, "speculative": {"method": "mtp"}}
+        self.assertEqual({"override_generation_config": {"b": 2},
+                          "speculative": {"method": "mtp", "kv_cache_dtype": "fp8"}},
+                         settings.merge(base, over, VOCAB))
+
+
 class SeparateDrafter(unittest.TestCase):
     """A drafting arm may name a separate drafter checkpoint (speculative.draft_model, design D8)."""
 
@@ -1329,7 +1429,7 @@ class SeparateDrafter(unittest.TestCase):
         self.assertEqual(eng["speculative"],
                          {"method": "eagle3", "num_spec_tokens": 3, "draft_model": "m-eagle3"})
         y = run_blis.scenario_yaml("m", "b200", dict(run_blis.PARALLEL_DEFAULTS),
-                                   {"block_size": 128, **eng}, "n")
+                                   {"block_size": 128, **eng}, "n", vocab=VOCAB)
         self.assertIn('        model: "m-eagle3"', y)
 
     def test_a_drafter_with_no_depth_is_refused(self):
@@ -1347,7 +1447,7 @@ class SeparateDrafter(unittest.TestCase):
             returncode, stdout, stderr = 0, "", ""
 
         def fake(cmd, **k):
-            if cmd[1:2] == ["run"]:
+            if cmd[1:2] == ["run"] and "--check" not in cmd:
                 seen.append(cmd)
                 return Done()
             return real(cmd, **k)
@@ -1520,7 +1620,7 @@ class PredictedMemory(unittest.TestCase):
             stdout = json.dumps(doc)
 
         def fake(cmd, **k):
-            return Done() if cmd[1:2] in (["run"], ["replay"]) else real(cmd, **k)
+            return Done() if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd else real(cmd, **k)
         run_blis.subprocess.run = fake
         try:
             with tempfile.TemporaryDirectory() as d:
@@ -1598,7 +1698,7 @@ class SkippedRuleFindings(unittest.TestCase):
             stdout = json.dumps(doc)
 
         def fake(cmd, **k):
-            return Done() if cmd[1:2] in (["run"], ["replay"]) else real(cmd, **k)
+            return Done() if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd else real(cmd, **k)
         run_blis.subprocess.run = fake
         try:
             with tempfile.TemporaryDirectory() as d:
@@ -1648,7 +1748,7 @@ class GeneratedScenario(unittest.TestCase):
         self.assertIn('engine:\n  kind: vllm\nmodel: qwen3-14b\n', y)
         self.assertNotIn("version", y)
         self.assertNotIn("engine_version", y)
-        self.assertEqual("0.32.0", blis_cli.engine_release(FIXTURE_BLIS, "vllm"))
+        self.assertEqual("0.35.0+3b3ffc977c2a", blis_cli.engine_release(FIXTURE_BLIS, "vllm"))
 
     def test_a_refused_scenario_is_never_written(self):
         """write_scenario validates with `blis schema validate scenario` before publishing."""
@@ -1758,7 +1858,7 @@ class ServerSeries(unittest.TestCase):
             stdout = json.dumps(doc)
 
         def fake(cmd, **k):
-            if cmd[1:2] in (["run"], ["replay"]):
+            if cmd[1:2] in (["run"], ["replay"]) and "--check" not in cmd:
                 seen.append(cmd)
                 return Done()
             return real(cmd, **k)

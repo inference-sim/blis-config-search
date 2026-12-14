@@ -28,9 +28,10 @@ BLIS = os.path.join(HERE, "testdata", "blis-m1", "blis")
 ROUTING = os.path.join(ROOT, "routing")
 PENDING = os.path.join(ROOT, "experiments", "pending-pin")
 SGLANG_FIELDS = {"kind": "FieldList", "engine": {"kind": "sglang", "version": "0.5.23"}, "fields": [
-    {"name": n, "source": "config", "status": "modelled"}
+    {"name": n, "source": "config", "status": "modelled", "write_as": {"in": "engine", "path": n}}
     for n in ("chunked_prefill_size", "mem_fraction_static", "context_length", "max_running_requests",
-              "kv_cache_dtype")] + [{"name": "max_num_seqs", "source": "config", "status": "not_modelled"}]}
+              "kv_cache_dtype")] + [{"name": "max_num_seqs", "source": "config", "status": "not_modelled",
+                                     "write_as": {"in": "engine", "path": "max_num_seqs"}}]}
 
 
 def sglang_spec(**engine):
@@ -77,7 +78,7 @@ class EngineKind(unittest.TestCase):
             {"tp": 8, "chunked_prefill_size": 2048, "kv_cache_dtype": "fp8"}, vocab)
         self.assertNotIn("max_model_len", engine)
         self.assertEqual({"chunked_prefill_size": 2048, "kv_cache_dtype": "fp8"}, engine)
-        body = run_blis.scenario_yaml("glm-5", "h200", parallel, engine, "x", node_size=8)
+        body = run_blis.scenario_yaml("glm-5", "h200", parallel, engine, "x", node_size=8, vocab=vocab)
         self.assertIn("kind: sglang", body)
         self.assertNotIn("version", body)
         self.assertIn("kv_cache_dtype: \"fp8\"", body)          # vLLM would have said kv_cache_dtype too; cache_dtype below
@@ -85,11 +86,13 @@ class EngineKind(unittest.TestCase):
         settings.use_engine("vllm")
         self.assertEqual({"max_model_len": 32768}, run_blis.classify_config({"tp": 8}, settings.vocabulary(BLIS))[1])
 
-    def test_vllms_block_renames_do_not_touch_another_engine(self):
+    def test_vllms_spec_names_do_not_touch_another_engine(self):
         settings.use_engine("sglang")
-        self.assertEqual({"cache_dtype": "x"}, run_blis.to_vllm_block({"cache_dtype": "x"}))
+        sglang = settings.vocabulary(BLIS, self.fields)
+        self.assertEqual({"cache_dtype": "x"}, settings.engine_block({"cache_dtype": "x"}, sglang))
         settings.use_engine("vllm")
-        self.assertEqual({"kv_cache_dtype": "x"}, run_blis.to_vllm_block({"cache_dtype": "x"}))
+        vllm = settings.vocabulary(BLIS)
+        self.assertEqual({"kv_cache_dtype": "x"}, settings.engine_block({"cache_dtype": "x"}, vllm))
 
     def test_the_dry_run_carries_the_release_of_the_engines_own_field_list(self):
         """The release in the report is read from the field list the engine's kind supplied: a list at

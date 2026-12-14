@@ -47,6 +47,12 @@ def test_web_only():
     check(on == {"web", "pages"} and not r["smoke"], f"web/ selects web and pages only, got {on}")
 
 
+def test_the_committed_placements_rebuild_the_site():
+    print("test_the_committed_placements_rebuild_the_site")
+    on, _ = jobs(["knobs/write-as.json"])
+    check("web" in on and "experiments" in on, f"knobs/write-as.json is read by the site build and checked, got {on}")
+
+
 def test_preview_is_site_code_only():
     print("test_preview_is_site_code_only")
     for f in ("web/src/App.tsx", "report/lexicon.json", "scripts/build_gallery.py", ".github/workflows/pages.yml"):
@@ -138,6 +144,7 @@ if __name__ == "__main__":
     test_pin_move_and_runner_scripts_select_all_smoke()
     test_default_smoke_is_only_the_core()
     test_closure_follows_imports()
+    test_the_committed_placements_rebuild_the_site()
     test_shared_data_selects_only_its_users()
     test_every_test_file_is_run_by_the_python_job()
     print("failed" if FAIL else "ok")

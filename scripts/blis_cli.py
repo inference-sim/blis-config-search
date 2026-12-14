@@ -312,7 +312,8 @@ def engine_refusal(blis, scenario_text, word=None, timeout=120):
 
     The check applies every start-up rule of a run, so a setting the engine cannot model (an eviction
     policy it does not simulate) is refused as a run would refuse it. With `word`, a refusal that does
-    not mention it is not this check's and returns None.
+    not mention it is not this check's and returns None. Raises BlisCommandError when the check gives
+    no verdict: a timeout, an exit 2 (could not run), or an exit 1 with no refusal line.
     """
     import tempfile
     with tempfile.TemporaryDirectory() as d:
@@ -322,5 +323,8 @@ def engine_refusal(blis, scenario_text, word=None, timeout=120):
                               timeout)
     if rc == CHECK_VALID:
         return None
-    line = (doc["refusals"] or [""])[0]
+    if rc != CHECK_REFUSED or not doc["refusals"]:
+        raise BlisCommandError(f"`{blis} run --check` gave no verdict (exit {rc}): "
+                               f"{(_err or '').strip() or 'no message'}")
+    line = str(doc["refusals"][0])
     return line if word is None or word in line else None

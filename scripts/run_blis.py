@@ -177,8 +177,8 @@ ROUTING_MOVED = (
 #
 # A disaggregated run states TWO pools -- one `role: prefill`, one `role: decode` -- and BLIS
 # routes each request's prefill and decode to the matching pool. What BLIS requires of them (the
-# instance counts add up, a NIXL handoff, the pools agree on dp, block size, cache format and
-# drafting) is its own start-up rule: run_one applies it with `blis run --check` before any run.
+# instance counts add up, a NIXL handoff, the pools agree on block size and cache format) is its
+# own start-up rule: run_one applies it with `blis run --check` before any run.
 # Pools never share a node, so a P/D run always spans >= 2 nodes and needs `cluster.fabric`.
 PD_ROLES = ("prefill", "decode")
 # Per-role layout/engine knobs, as `<role>_<knob>` candidate keys (prefill_tp, decode_block_size).

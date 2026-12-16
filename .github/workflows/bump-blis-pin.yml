@@ -125,11 +125,10 @@ jobs:
           test "$(git -C upstream rev-parse HEAD)" = "$BLIS_SHA" || {
             echo "$BLIS_REF no longer resolves to $BLIS_SHA -- aborting" >&2; exit 1; }
 
-      # The release's own go.mod names its toolchain, so a release that needs a newer Go builds
-      # without anyone editing this file.
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      # The release's own substrate/contracts/toolchain names its Go, so a release that needs a newer
+      # Go builds without anyone editing this file.
+      - uses: ./upstream/.github/actions/go-toolchain
         if: steps.target.outputs.skip == 'false'
-        with: { go-version-file: upstream/go.mod, cache-dependency-path: upstream/go.sum }
 
       - name: Build the release
         if: steps.target.outputs.skip == 'false'

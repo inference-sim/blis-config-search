@@ -541,8 +541,8 @@ def test_workflow_wiring():
     for name, text in (("bump-blis-pin.yml", bump), ("regen-reports.yml", regen)):
         check(sha not in text, f"{name} must read the sha from pins.env, not carry a copy")
         check(". ./pins.env" in text, f"{name} must source pins.env")
-        check("go-version-file: upstream/go.mod" in text,
-              f"{name} must build with the toolchain the release's go.mod names")
+        check("uses: ./upstream/.github/actions/go-toolchain" in text and "actions/setup-go@" not in text,
+              f"{name} must build with the Go the release's substrate/contracts/toolchain names")
     check("$BLIS_SHA" in regen, "regen-reports.yml must refuse a moved tag")
     body = regen.split("cat > /tmp/body.md <<EOF")[1].split("\n          EOF\n")[0]
     check("\n          ## Invariants\n" in body and "- X14" in body,

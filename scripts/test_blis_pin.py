@@ -544,6 +544,13 @@ def test_workflow_wiring():
         check("uses: ./upstream/.github/actions/go-toolchain" in text and "actions/setup-go@" not in text,
               f"{name} must build with the Go the release's substrate/contracts/toolchain names")
     check("$BLIS_SHA" in regen, "regen-reports.yml must refuse a moved tag")
+    # Every job and action installs Go with inference-sim's go-toolchain action (LIF-2).
+    acts = os.path.join(ROOT, ".github", "actions")
+    for d, _, names in list(os.walk(wf)) + list(os.walk(acts)):
+        for n in names:
+            if n.endswith((".yml", ".yaml")):
+                check("actions/setup-go@" not in open(os.path.join(d, n)).read(),
+                      f"{n} installs Go with the go-toolchain action, not actions/setup-go")
     body = regen.split("cat > /tmp/body.md <<EOF")[1].split("\n          EOF\n")[0]
     check("\n          ## Invariants\n" in body and "- X14" in body,
           "the regen PR body names the invariants it touches (X14): the PR check refuses a body without the section")

@@ -1,34 +1,79 @@
 name: blis
 
-# The shared BLIS pull-request checks (design §13.2), called from blis-substrate by commit (X21):
-# workflow lint, version literals, documentation references, the generated AGENTS.md section and
-# pull-request template, the selected-version lint. There is no scheduled run: CI checks product
-# correctness only (M3.2 row 22).
-# The pinned commit still has the description, commit-policy and cited-issue steps, which read the
-# pull request's title and body, so this workflow runs on `edited` (#141: a text check must see a
-# text edit). It is its own workflow, so an edit starts nothing in checks.yml or pin-compat.yml.
-# The pin moves to the substrate release whose shared-pr-checks.yml has dropped those steps; the
-# `edited` type goes with them.
-#
-# The commit is blis-substrate release v0.14.1 (f9f3c93). Since M3.2 the substrate is in-tree in
-# inference-sim and pins.env has no SUBSTRATE_REF, so this commit moves by hand until the shared
-# check is published from the M3.2 tag. v0.14.1's description check accepts a dependency pin written as
-# a release tag ("owner/repo at vX.Y.Z <hash>"), the form the pin-bump PR body uses.
+# The shared BLIS pull-request checks, run with the tools of the inference-sim commit pins.env
+# names, and the design checks (X31): the generated blocks in AGENTS.md and the pull-request
+# template, and blis-design's links and copies checks. No check reads the text of a pull request
+# or an issue (design §4.2).
 
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
 
 jobs:
-  pr:
-    uses: inference-sim/blis-substrate/.github/workflows/shared-pr-checks.yml@f9f3c9327794d543a0915c4deb1259ff9985c753
-    permissions:
-      contents: read
-      pull-requests: write
-      checks: write
+  checks:
+    name: blis checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD }}
+          fetch-depth: 0
+          persist-credentials: false
+      # A dot directory, so render does not read inference-sim's own pages as this repository's.
+      - name: Check out inference-sim at the pin
+        run: |
+          set -euo pipefail
+          set -a; . ./pins.env; set +a
+          git init -q .inference-sim
+          git -C .inference-sim remote add origin https://github.com/inference-sim/inference-sim.git
+          git -C .inference-sim fetch -q --depth 1 origin "$BLIS_REF"
+          git -C .inference-sim checkout -q FETCH_HEAD
+          test "$(git -C .inference-sim rev-parse HEAD)" = "$BLIS_SHA" || {
+            echo "::error::$BLIS_REF no longer resolves to $BLIS_SHA" >&2; exit 1; }
+      - name: Check out the design
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: inference-sim/blis-design
+          path: .blis-design
+          persist-credentials: false
+      - uses: ./.inference-sim/.github/actions/go-toolchain
+      - name: Build the checks
+        working-directory: .inference-sim
+        run: |
+          set -euo pipefail
+          go build -o "$RUNNER_TEMP/bin/" ./substrate/tools/prcheck ./substrate/tools/invariants
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Commit policy (X20)
+        if: ${{ !cancelled() }}
+        run: prcheck commits -base "$BASE" -head "$HEAD"
+      - name: Workflow lint (X21, X22, X16)
+        if: ${{ !cancelled() }}
+        run: prcheck workflows
+      - name: Version literals (X23)
+        if: ${{ !cancelled() }}
+        run: prcheck versions
+      - name: Documentation references (X26)
+        if: ${{ !cancelled() }}
+        run: prcheck docrefs
+      - name: Licence and notice files (X21)
+        if: ${{ !cancelled() }}
+        run: prcheck licence-files -repo-name blis-config-search
+      - name: Generated design links (X31)
+        if: ${{ !cancelled() }}
+        run: invariants render -check -root . -design .blis-design
+
+  # blis-design's shared X31 checks: every rule link goes to its section of the version
+  # design.lock names, and no sentence that cites a rule repeats its statement.
+  x31:
+    uses: inference-sim/blis-design/.github/workflows/x31.yml@a978859558c77b77d80e18871feda8b640b743b9
     with:
-      repo: blis-config-search
-      substrate-ref: f9f3c9327794d543a0915c4deb1259ff9985c753
+      version-file: design.lock
+      design-ref: a978859558c77b77d80e18871feda8b640b743b9

@@ -541,13 +541,20 @@ def test_workflow_wiring():
     for name, text in (("bump-blis-pin.yml", bump), ("regen-reports.yml", regen)):
         check(sha not in text, f"{name} must read the sha from pins.env, not carry a copy")
         check(". ./pins.env" in text, f"{name} must source pins.env")
-        check("go-version-file: upstream/go.mod" in text,
-              f"{name} must build with the toolchain the release's go.mod names")
+        check("uses: ./upstream/.github/actions/go-toolchain" in text and "actions/setup-go@" not in text,
+              f"{name} must build with the Go the release's substrate/contracts/toolchain names")
     check("$BLIS_SHA" in regen, "regen-reports.yml must refuse a moved tag")
+    # Every job and action installs Go with inference-sim's go-toolchain action (LIF-2).
+    acts = os.path.join(ROOT, ".github", "actions")
+    for d, _, names in list(os.walk(wf)) + list(os.walk(acts)):
+        for n in names:
+            if n.endswith((".yml", ".yaml")):
+                check("actions/setup-go@" not in open(os.path.join(d, n)).read(),
+                      f"{n} installs Go with the go-toolchain action, not actions/setup-go")
     body = regen.split("cat > /tmp/body.md <<EOF")[1].split("\n          EOF\n")[0]
     check("\n          ## Invariants\n" in body and "- X14" in body,
-          "the regen PR body names the invariants it touches (X14): the PR check refuses a body without the section")
-    check("::10" not in body, "the regen PR body lists the full 40-character hash: the PR check refuses a short one (X14)")
+          "the regen PR body names the invariants it touches (X14), in the template's section")
+    check("::10" not in body, "the regen PR body lists the full 40-character hash, so it names one commit (X14)")
     check("scripts/blis_pin.py bump" in bump, "the bump PR is written by blis_pin.py")
     check("bump/blis-pin-" in bump and 'gh pr list --head "$branch" --state all' in bump,
           "the daily poll must not open a second PR for a release it already proposed")

@@ -169,8 +169,7 @@ jobs:
           # The tag is not immutable upstream; refuse to build a moved tag (same check as SETUP.md).
           test "$(git -C upstream rev-parse HEAD)" = "$BLIS_SHA" || {
             echo "$BLIS_REF no longer resolves to $BLIS_SHA -- aborting" >&2; exit 1; }
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
-        with: { go-version-file: upstream/go.mod, cache-dependency-path: upstream/go.sum }
+      - uses: ./upstream/.github/actions/go-toolchain
       - run: sh scripts/build_blis.sh upstream
       # Belt and braces for a pins.env that reached main without the pin-compat gate (a direct
       # push, an admin merge): hours of runs on specs that do not fit the stack would

@@ -19,9 +19,9 @@ ref=$(sed -n 's/^BLIS_REF=//p' "$root/pins.env")
 cd "$dir"
 case "$ref" in
   v[0-9]*.[0-9]*.[0-9]*)
-    go build -ldflags "-X github.com/inference-sim/inference-sim/cmd.buildRelease=$ref" -o blis main.go ;;
+    go build -ldflags "-X github.com/inference-sim/inference-sim/cmd.buildRelease=$ref" -o blis . ;;
   *)
     printf '%s\n' "$ref" | grep -Eq '^[0-9a-f]{40}$' || { echo "pins.env BLIS_REF=$ref is neither a plain release tag nor a 40-hex commit" >&2; exit 1; }
     echo "build_blis: BLIS_REF is the commit $ref, not a release tag: the build is unreleased and its reports experimental" >&2
-    go build -o blis main.go ;;
+    go build -o blis . ;;
 esac

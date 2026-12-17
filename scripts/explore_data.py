@@ -240,7 +240,7 @@ def setup(exp, run_dir=None):
         return None
     sh = ["# the stack that priced this report (needs git and Go)"]
     sh += _clone("inference-sim", ps["blis"], commit("blis"), "inference-sim",
-                 "(cd inference-sim && go build -o blis main.go)", 'export PATH="$PWD/inference-sim:$PATH"')
+                 "(cd inference-sim && go build -o blis .)", 'export PATH="$PWD/inference-sim:$PATH"')
     sh.append("")
     if ps.get("substrate") == "in-tree":
         # M3.2 on: the substrate is a directory of inference-sim, so the checkout above holds the data

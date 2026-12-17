@@ -45,21 +45,21 @@
   "model": "muse-spark-open-816b-a42b-nvfp4",
   "objective": "max output tok/s per accelerator subject to the scenario's SLOs",
   "pinned_stack": {
-    "blis": "v0.24.1",
+    "blis": "v0.26.2",
     "data": "embedded",
     "engine_version": "0.35.0+3b3ffc977c2a",
     "kernel": "unpinned",
     "resolved": {
       "blis": {
-        "sha256": "ccf3f40fd55a2493565613536475ae973815b4e07ed088472ba2a730d510a94c",
-        "version": "unknown"
+        "sha256": "be4b84dd5695bb86a2d1801adf033e0168168214df491e41effb94bf441c7d1c",
+        "version": "v0.0.0-20261216230138-06a437c0d1cf"
       }
     },
-    "router": "v1.0.0-blis.6",
+    "router": "v1.1.0-blis.1",
     "router_configs": {
       "resolved": {
         "module": "github.com/llm-d/llm-d-router",
-        "version": "v1.0.0-blis.6"
+        "version": "v1.1.0-blis.1"
       }
     },
     "substrate": "in-tree"

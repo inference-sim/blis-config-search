@@ -1063,11 +1063,15 @@ def test_build_script_stamps_the_pinned_release_tag():
         check(os.path.realpath(where) == os.path.realpath(up), "the build runs inside the simulator checkout")
         check("-X github.com/inference-sim/inference-sim/cmd.buildRelease=v1.2.3" in args,
               f"the build stamps pins.env's BLIS_REF: {args}")
-        check(args.endswith("-o blis main.go"), f"the binary is DIR/blis: {args}")
+        # The package, not main.go: a file-list build carries no module information, and the
+        # simulator refuses to run without it.
+        check(args.endswith("-o blis ."), f"the binary is DIR/blis, built as a package: {args}")
         r = build("a" * 40)
         check(r.returncode == 0 and "unreleased" in r.stderr, f"a commit pin builds, and says it is unreleased: {r.stderr}")
         with open(log) as f:
-            check("buildRelease" not in f.read(), "no release tag is invented for a commit")
+            args = f.read().splitlines()[1]
+        check("buildRelease" not in args, "no release tag is invented for a commit")
+        check(args.endswith("-o blis ."), f"a commit pin builds the package too: {args}")
         check(build("main").returncode != 0, "a branch name is neither a tag nor a commit: refused")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

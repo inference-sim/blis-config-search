@@ -547,7 +547,13 @@ KNOWN_KERNEL_ISSUES = ()
 # above: the pair must still measure identically, and the entry must still match a pair smoke
 # picks; either failing fails the job, so the entry cannot outlive the fact. `config` is a subset
 # match on the knob row's config. This does not touch the SILENT rule for any other knob or row.
-KNOWN_NON_BINDING_KNOBS = ()
+KNOWN_NON_BINDING_KNOBS = (
+    {"report": "muse-spark-open-816b-a42b-h100-agentx-8gpu", "knob": "max_num_seqs",
+     "config": {"max_num_seqs": 8, "max_num_batched_tokens": 2048, "concurrency": 4},
+     "reason": "at four replay lanes no more than 8 sequences run at once from v0.26.2 on, so 8 and 16 "
+               "measure the same (94.8 tok/s, no preemption); the knob still binds below it (4: 93.2, "
+               "2: 76.3, 1: 50.5)"},
+)
 
 
 def _non_binding(run_id, knob, cfg):

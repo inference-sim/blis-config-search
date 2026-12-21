@@ -130,7 +130,10 @@ knobs:
       - scenario:workload.trace.header.kv_offload.block_size
       - scenario:workload.trace.header.kv_offload.blocks_per_chunk
       - scenario:workload.trace.header.kv_offload.cpu_bytes_to_use
+      - scenario:workload.trace.header.kv_offload.disk_capacity_bytes
+      - scenario:workload.trace.header.kv_offload.disk_device_class
       - scenario:workload.trace.header.kv_offload.eviction_policy
+      - scenario:workload.trace.header.kv_offload.kv_offload_backend
       - scenario:workload.trace.header.kv_offload.lazy_offload
       - scenario:workload.trace.header.kv_offload.offload_prompt_only
       - scenario:workload.trace.header.kv_offload.per_block_bytes
@@ -219,12 +222,13 @@ knobs:
   deployment:offload.tiers[].tier:
     sweep: "sweeps[].offload.tiers[].tier (the CPU tier is implied by cpu_bytes)"
   deployment:offload.*:
-    reason: "the connector, its spec and the prefetch depth take the simulator's defaults; connector_options is opened by the engine, its p2p secondary tier exposed as sweeps[].offload.p2p"
+    reason: "the connector, its spec, the prefetch depth and a tier's direct_io take the simulator's defaults; connector_options is opened by the engine, its p2p secondary tier exposed as sweeps[].offload.p2p"
     covers:
       - deployment:offload.connector
       - deployment:offload.connector_options
       - deployment:offload.prefetch_depth
       - deployment:offload.spec
+      - deployment:offload.tiers[].direct_io
   deployment:pools[].offload.tiers[].bytes:
     sweep: "sweeps[].offload.cpu_bytes (a disaggregated sweep: the default for both pools), sweeps[].prefill.offload.cpu_bytes, sweeps[].decode.offload.cpu_bytes (0 is a pool with no tier); the primary CPU tier only -- a secondary fs/obj tier (sweeps[].offload.tiers[].bytes) on a disaggregated pool is refused at validate (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector)"
     optional: true
@@ -235,13 +239,14 @@ knobs:
     sweep: "sweeps[].offload.tiers[].tier (the CPU tier is implied by cpu_bytes); refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses a secondary tier beside the pool's NIXL connector)"
     optional: true
   deployment:pools[].offload.*:
-    reason: "the connector, its spec and the prefetch depth take the simulator's defaults; connector_options' p2p secondary tier (sweeps[].offload.p2p) is refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector)"
+    reason: "the connector, its spec, the prefetch depth and a tier's direct_io take the simulator's defaults; connector_options' p2p secondary tier (sweeps[].offload.p2p) is refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector)"
     optional: true
     covers:
       - deployment:pools[].offload.connector
       - deployment:pools[].offload.connector_options
       - deployment:pools[].offload.prefetch_depth
       - deployment:pools[].offload.spec
+      - deployment:pools[].offload.tiers[].direct_io
   deployment:pools[].pd_transfer.connector:
     reason: "derived from the pool: a pool with a CPU tier runs NIXL as a MultiConnector, any other pool the deployment's connector"
     optional: true

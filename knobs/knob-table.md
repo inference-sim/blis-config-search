@@ -13,7 +13,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `deployment:control_loops` | 1 |  | the autoscaler, node pools, instance lifecycle and preemption are a dynamic cluster's control loops; a search prices a fixed deployment |
 | `deployment:kind` | 1 |  | the document's kind |
 | `deployment:name` | 1 |  | the document's identity, derived from the arm |
-| `deployment:offload.*` | 4 |  | the connector, its spec and the prefetch depth take the simulator's defaults; connector_options is opened by the engine, its p2p secondary tier exposed as sweeps[].offload.p2p |
+| `deployment:offload.*` | 5 |  | the connector, its spec, the prefetch depth and a tier's direct_io take the simulator's defaults; connector_options is opened by the engine, its p2p secondary tier exposed as sweeps[].offload.p2p |
 | `deployment:offload.eviction_policy` | 1 | `sweeps[].offload.eviction_policy` |  |
 | `deployment:offload.tiers[].bytes` | 1 | `sweeps[].offload.cpu_bytes (0 is the control), sweeps[].offload.tiers[].bytes` |  |
 | `deployment:offload.tiers[].tier` | 1 | `sweeps[].offload.tiers[].tier (the CPU tier is implied by cpu_bytes)` |  |
@@ -24,7 +24,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `deployment:pools[].instances` | 1 | `sweeps[].num-instances (passed as --num-instances until the option leaves the command line)` |  |
 | `deployment:pools[].labels` | 1 |  | router selectors are derived from the pool's role |
 | `deployment:pools[].nodes` | 1 | `sweeps[].num-instances (nodes follow the layout)` |  |
-| `deployment:pools[].offload.*` | 4 |  | the connector, its spec and the prefetch depth take the simulator's defaults; connector_options' p2p secondary tier (sweeps[].offload.p2p) is refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector) |
+| `deployment:pools[].offload.*` | 5 |  | the connector, its spec, the prefetch depth and a tier's direct_io take the simulator's defaults; connector_options' p2p secondary tier (sweeps[].offload.p2p) is refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector) |
 | `deployment:pools[].offload.eviction_policy` | 1 | `sweeps[].offload.eviction_policy, sweeps[].prefill.offload.eviction_policy, sweeps[].decode.offload.eviction_policy` |  |
 | `deployment:pools[].offload.tiers[].bytes` | 1 | `sweeps[].offload.cpu_bytes (a disaggregated sweep: the default for both pools), sweeps[].prefill.offload.cpu_bytes, sweeps[].decode.offload.cpu_bytes (0 is a pool with no tier); the primary CPU tier only -- a secondary fs/obj tier (sweeps[].offload.tiers[].bytes) on a disaggregated pool is refused at validate (blis-config-search#94: the pinned simulator's MultiConnector refuses it beside the pool's NIXL connector)` |  |
 | `deployment:pools[].offload.tiers[].tier` | 1 | `sweeps[].offload.tiers[].tier (the CPU tier is implied by cpu_bytes); refused at validate on a disaggregated pool (blis-config-search#94: the pinned simulator's MultiConnector refuses a secondary tier beside the pool's NIXL connector)` |  |
@@ -60,7 +60,7 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 | `scenario:model` | 1 |  | one model per experiment (experiments/README.md); a second model is a second experiment |
 | `scenario:name` | 1 |  | the document's identity, derived from the experiment name |
 | `scenario:routing.*` | 6 | `scenario.routing (a Pin passed through whole -- a profile set or an inline value)` |  |
-| `scenario:workload.*` | 113 |  | one workload per experiment (experiments/README.md); the replay's constants come from scenario.replay and the workload descriptor |
+| `scenario:workload.*` | 116 |  | one workload per experiment (experiments/README.md); the replay's constants come from scenario.replay and the workload descriptor |
 
 ## Engine settings: vllm 0.35.0+3b3ffc977c2a
 

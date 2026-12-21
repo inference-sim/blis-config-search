@@ -66,11 +66,11 @@ One row for each coverage entry; `knob_table.py --json FILE` writes every proper
 
 | source | status | sweepable | settings |
 |---|---|---|---|
-| config | inert_unproven | no | 111 |
+| config | inert_unproven | no | 109 |
 | config | modelled | no | 14 |
 | config | modelled | yes | 57 |
-| config | not_modelled | no | 444 |
-| config | proven_inert | no | 5 |
+| config | not_modelled | no | 445 |
+| config | proven_inert | no | 6 |
 | env | inert_unproven | no | 2 |
 | env | modelled | yes | 11 |
 | env | not_modelled | no | 522 |

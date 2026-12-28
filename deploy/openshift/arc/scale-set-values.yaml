@@ -4,25 +4,28 @@ githubConfigUrl: https://github.com/inference-sim/blis-config-search
 githubConfigSecret: blis-config-search-runner-token   # key: github_token
 runnerScaleSetName: blis-bigmem                       # what `runs-on` names
 minRunners: 0
-maxRunners: 16                                        # REGEN_MAX_PARALLEL's default; jchen has no quota
+maxRunners: 16                                        # REGEN_MAX_PARALLEL's default; the namespace has no quota
 
 controllerServiceAccount:
-  namespace: jchen
-  name: arc-gha-rs-controller
+  namespace: blis-config-search
+  name: arc-blis-config-search-gha-rs-controller
 
 template:
   spec:
-    # The chart's own runner SA may not use anyuid; jchen's `default` SA already may.
-    serviceAccountName: default
     automountServiceAccountToken: false   # jobs never need the k8s API; keep the SA token out
     securityContext:
-      runAsUser: 1001          # the image's `runner` user; needs the anyuid SCC
+      runAsNonRoot: true
+      runAsUser: 1001          # the image's `runner` user; the nonroot-v2 SCC allows it (README.md, step 3)
       runAsGroup: 1001
       fsGroup: 1001
+      seccompProfile: {type: RuntimeDefault}
     containers:
       - name: runner
         image: ghcr.io/actions/actions-runner:2.338.2
         command: ["/home/runner/run.sh"]
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
         # Go sizes its scheduler from the node's 224 cores, not the cgroup; one run uses ~1.1 cores.
         env:
           - {name: GOMAXPROCS, value: "2"}

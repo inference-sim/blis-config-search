@@ -1,0 +1,67 @@
+# The blis-config-search namespace's network, the same as accuracy-dashboard's blis-accuracy and inference-sim's blis.
+# Ingress is denied; runner pods reach only DNS and public HTTPS/HTTP (GitHub, PyPI, Hugging Face, the Go downloads).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: blis-config-search
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-and-public-web
+  namespace: blis-config-search
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: openshift-dns
+      ports:
+        - {protocol: UDP, port: 5353}
+        - {protocol: TCP, port: 5353}
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+              - 127.0.0.0/8
+              - 9.0.0.0/8   # the hosting organization's intranet, on public addresses
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 80}
+---
+# Only the ARC controller and its listener may call the API server (service address and its endpoints:
+# `oc get svc,endpoints kubernetes -n default`); runner pods carry neither label.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-arc-api-server
+  namespace: blis-config-search
+spec:
+  podSelector:
+    matchExpressions:
+      - {key: app.kubernetes.io/component, operator: In, values: [controller-manager, runner-scale-set-listener]}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock: {cidr: 172.30.0.1/32}
+      ports:
+        - {protocol: TCP, port: 443}
+    - to:
+        - ipBlock: {cidr: 192.168.98.146/32}
+        - ipBlock: {cidr: 192.168.98.147/32}
+        - ipBlock: {cidr: 192.168.98.148/32}
+      ports:
+        - {protocol: TCP, port: 6443}

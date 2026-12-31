@@ -21,7 +21,7 @@ template:
       seccompProfile: {type: RuntimeDefault}
     containers:
       - name: runner
-        image: ghcr.io/actions/actions-runner:2.338.2
+        image: ghcr.io/actions/actions-runner:2.338.2@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300   # by digest, so the tag cannot move under us
         command: ["/home/runner/run.sh"]
         securityContext:
           allowPrivilegeEscalation: false

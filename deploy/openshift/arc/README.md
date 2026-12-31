@@ -6,8 +6,9 @@ GitHub's actions-runner-controller (`gha-runner-scale-set`) in the `blis-config-
 which holds only this repo's controller and scale set.
 
 ```sh
-# 0. The namespace
+# 0. The namespace and its network policies (ingress denied; egress only to DNS and public HTTPS/HTTP)
 oc new-project blis-config-search
+oc apply -f deploy/openshift/arc/network.yaml
 
 # 1. A PAT with `repo` scope (or fine-grained "Administration: write" on this repo)
 oc create secret generic blis-config-search-runner-token -n blis-config-search --from-literal=github_token=<PAT>
